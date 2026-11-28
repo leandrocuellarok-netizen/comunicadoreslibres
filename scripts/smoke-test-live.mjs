@@ -67,7 +67,7 @@ const scienceArticle = findArticle('ciencia-ia');
 const businessArticle = findArticle('empresas-negocios');
 assert.ok(agendaArticle, 'Sitemap must include a real Agenda política article');
 assert.ok(businessArticle, 'Sitemap must include a real Empresas y negocios article');
-if (!scienceArticle) console.warn('SKIP Ciencia e IA article: no published CMS article URL exists in the sitemap; the category page will be checked as an empty section.');
+if (!scienceArticle) console.warn('SKIP Ciencia e IA article: no published article URL is present in the sitemap; the category page will be checked as an empty section.');
 
 const routeChecks = [
   { name: 'Agenda category', path: '/agenda/', type: 'category' },
