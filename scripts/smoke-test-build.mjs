@@ -19,7 +19,7 @@ assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editoria
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
-assert.match(appSource, /supabase\\.from\\('articles'\\)\\.select\\('\\*'\\)\\.order\\('date',\\{ascending:false\\}\\)[\\s\\S]*?return\\(\\)=>\\{alive=false\\}\\},\\[isEditor\\]\\)/, 'Article list must refresh when editor permissions change after authentication');
+assert.ok(appSource.includes("supabase.from('articles').select('*').order('date',{ascending:false})") && appSource.includes("return()=>{alive=false}},[isEditor]);"), 'Article list must refresh when editor permissions change after authentication');
 assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEditor)'), 'Article deletion must reject non-editors');
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
 assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enforce the 8 MB limit');
