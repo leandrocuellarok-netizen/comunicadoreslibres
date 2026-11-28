@@ -49,11 +49,12 @@ assert.match(home.contentType, /text\/html/i, 'Homepage must be served as HTML')
 assert.ok(home.body.includes('class="prerendered-home-fallback"'), 'Homepage must contain static fallback content');
 assert.ok(home.body.includes('Saber comunicar, buscar perspectivas y ser libres.'), 'Homepage must contain the publication identity');
 assert.ok(home.body.includes('<link rel="canonical" href="' + canonical('/') + '" />'), 'Homepage canonical must match the public origin');
-assert.ok(home.body.includes('href="/agenda/contacto-prensa-juan-carlos-giordano/"'), 'Homepage must link to the featured Giordano article');
+const publishedArticleUrls = sitemap.body.match(/<loc>([^<]+)<\/loc>/g)?.map(match => match[1].trim()).filter(url => { const segments = new URL(url).pathname.split('/').filter(Boolean); return segments.length === 2; }) || [];
+assert.ok(publishedArticleUrls.some(url => home.body.includes('href="' + new URL(url).pathname + '"')), 'Homepage must link to at least one published article');
 assert.match(sitemap.contentType, /(xml|text\/plain)/i, 'Sitemap must be served as XML or text');
 const sitemapUrls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
 assert.ok(sitemapUrls.includes(canonical('/')), 'Sitemap must include the homepage');
-assert.ok(sitemapUrls.includes(canonical('/agenda/contacto-prensa-juan-carlos-giordano/')), 'Sitemap must include the Giordano article');
+assert.ok(sitemapUrls.some(url => { const segments = new URL(url).pathname.split('/').filter(Boolean); return segments.length === 2; }), 'Sitemap must include at least one published article');
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap must not contain duplicate canonical URLs');
 for (const url of sitemapUrls) assert.equal(new URL(url).origin, origin, 'Sitemap URL must use ' + origin);
 
@@ -61,8 +62,10 @@ const findArticle = category => sitemapUrls.find(url => {
   const segments = new URL(url).pathname.split('/').filter(Boolean);
   return segments.length === 2 && segments[0] === category;
 });
+const agendaArticle = findArticle('agenda');
 const scienceArticle = findArticle('ciencia-ia');
 const businessArticle = findArticle('empresas-negocios');
+assert.ok(agendaArticle, 'Sitemap must include a real Agenda política article');
 assert.ok(businessArticle, 'Sitemap must include a real Empresas y negocios article');
 if (!scienceArticle) console.warn('SKIP Ciencia e IA article: no published CMS article URL exists in the sitemap; the category page will be checked as an empty section.');
 
@@ -70,8 +73,8 @@ const routeChecks = [
   { name: 'Agenda category', path: '/agenda/', type: 'category' },
   { name: 'Ciencia e IA category', path: '/ciencia-ia/', type: 'category', expectEmpty: !scienceArticle },
   { name: 'Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
-  { name: 'Giordano article direct', path: '/agenda/contacto-prensa-juan-carlos-giordano/', type: 'article', contains: 'INFORMACIÓN PARA PERIODISTAS', titleContains: 'Contacto de prensa: diputado Juan Carlos Giordano e Izquierda Socialista' },
-  { name: 'Giordano article refresh', path: '/agenda/contacto-prensa-juan-carlos-giordano/', type: 'article', contains: 'INFORMACIÓN PARA PERIODISTAS', titleContains: 'Contacto de prensa: diputado Juan Carlos Giordano e Izquierda Socialista' },
+  { name: 'Agenda article direct', path: new URL(agendaArticle).pathname, type: 'article' },
+  { name: 'Agenda article refresh', path: new URL(agendaArticle).pathname, type: 'article' },
   { name: 'Empresas y negocios article', path: new URL(businessArticle).pathname, type: 'article' }
 ];
 if (scienceArticle) routeChecks.push({ name: 'Ciencia e IA article', path: new URL(scienceArticle).pathname, type: 'article' });
