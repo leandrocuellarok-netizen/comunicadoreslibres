@@ -14,6 +14,16 @@ assert.match(home, /class="prerendered-card"/, 'Homepage fallback must include p
 assert.ok(home.includes('href="/agenda/"'), 'Homepage fallback must link to a section');
 const mainEntry = await fs.readFile(path.resolve('src/main.tsx'), 'utf8');
 assert.ok(mainEntry.includes("root.querySelector('.prerendered-home-fallback')"), 'Startup failure must preserve the homepage fallback');
+const appSource = await fs.readFile(path.resolve('src/App.tsx'), 'utf8');
+assert.match(appSource, /const isAdminRoute=parts\\[0\\]==='admin'/, 'Editorial route must be recognized from #/admin');
+assert.match(appSource, /window\\.location\\.hash='#\\/admin'/, 'Editorial access must navigate to the persistent #/admin route');
+assert.match(appSource, /const isEditor = session\\?\\.user\\?\\.app_metadata\\?\\.role === 'editor'/, 'Editorial controls must depend on the editor app_metadata role');
+assert.match(appSource, /const persistArticle=async\\(item:Article\\)=>\\{if\\(!isEditor\\)/, 'Article persistence must reject non-editors');
+assert.match(appSource, /const deleteArticle=async\\(id:string\\)=>\\{if\\(!isEditor\\)/, 'Article deletion must reject non-editors');
+assert.match(appSource, /const uploadArticleImage=async\\(file:File\\)=>\\{if\\(!isEditor\\)/, 'Image uploads must reject non-editors');
+assert.match(appSource, /file\\.size>8\\*1024\\*1024/, 'Image uploads must enforce the 8 MB limit');
+assert.match(appSource, /supabase\\.storage\\.from\\('cl-article-images'\\)\\.upload/, 'Article images must use the configured storage bucket');
+assert.doesNotMatch(appSource, /desde el CMS/i, 'The interface must not describe the integrated editorial panel as a CMS');
 assert.match(home, /<link rel="canonical" href="https:\/\/libres\.sbs\/"\s*\/>/, 'Homepage canonical must be present');
 
 const sitemap = await read('sitemap.xml');
