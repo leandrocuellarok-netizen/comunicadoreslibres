@@ -100,4 +100,4 @@ for (const result of results) {
   console.log('PASS ' + check.name + ': HTTP ' + page.status + '; final=' + page.finalUrl + '; redirected=' + page.redirected);
 }
 const articleRequests = routeChecks.filter(check => check.type === 'article').length;
-console.log('PASS live smoke tests: HTTPS origin ' + origin + '; homepage; sitemap (' + sitemapUrls.length + ' URLs); 3 categories; ' + articleRequests + ' article requests including direct refresh where published CMS content exists.');
+console.log('PASS live smoke tests: HTTPS origin ' + origin + '; homepage; sitemap (' + sitemapUrls.length + ' URLs); 3 categories; ' + articleRequests + ' article requests including direct refresh where published article pages are present.');
