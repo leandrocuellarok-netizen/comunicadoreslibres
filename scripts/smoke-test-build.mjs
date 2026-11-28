@@ -20,6 +20,11 @@ assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial acces
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
 assert.ok(appSource.includes("supabase.from('articles').select('*').order('date',{ascending:false})") && appSource.includes("return()=>{alive=false}},[isEditor]);"), 'Article list must refresh when editor permissions change after authentication');
+assert.ok(appSource.includes("const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids'"), 'Known CMS article IDs must have a persistent cache marker');
+assert.ok(appSource.includes('const knownCmsIds = new Set(readKnownCmsArticleIds())'), 'Cached browser articles must exclude previously identified CMS records');
+assert.ok(appSource.includes('const knownCmsIds=new Set([...readKnownCmsArticleIds(),...cmsIds])'), 'CMS article IDs must be retained as tombstones across refreshes');
+assert.ok(appSource.includes('current.filter(a=>!knownCmsIds.has(a.id))'), 'Deleted CMS records must not be merged back from browser cache');
+assert.ok(appSource.includes('articles.filter(a=>!cmsIds.has(a.id))'), 'Only local-only articles may be persisted in the browser cache');
 assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEditor)'), 'Article deletion must reject non-editors');
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
 assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enforce the 8 MB limit');
