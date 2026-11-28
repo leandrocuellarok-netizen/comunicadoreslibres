@@ -88,7 +88,7 @@ for (const result of results) {
   if (check.type === 'category') {
     assert.ok(page.body.includes('class="prerendered-category"'), check.name + ' must have static category markup');
     assert.ok(page.body.includes('<link rel="canonical" href="' + canonical(check.path) + '" />'), check.name + ' canonical must match its URL');
-    if (check.expectEmpty) assert.ok(page.body.includes('Esta sección todavía no tiene publicaciones disponibles.'), check.name + ' must disclose that no CMS articles are currently published');
+    if (check.expectEmpty) assert.ok(page.body.includes('Esta sección todavía no tiene publicaciones disponibles.'), check.name + ' must disclose that no published articles are currently available');
   } else {
     assert.ok(page.body.includes('class="prerendered-article"'), check.name + ' must have static article markup');
     assert.ok(page.body.includes('<link rel="canonical" href="' + canonical(check.path) + '" />'), check.name + ' canonical must match its URL');
