@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { applyUploadedImage } from '../src/lib/editorial-image.js';
+
+test('applies an uploaded image to the article that started the upload', () => {
+  const current = {
+    id: 'article-a',
+    title: 'Article A',
+    image: 'https://example.test/old.jpg',
+    imageAlt: 'Old description'
+  };
+
+  assert.deepEqual(
+    applyUploadedImage(current, 'article-a', 'https://example.test/new.webp'),
+    {
+      ...current,
+      image: 'https://example.test/new.webp',
+      imageAlt: ''
+    }
+  );
+});
+
+test('does not attach a late upload to a different article selected meanwhile', () => {
+  const newlySelectedArticle = {
+    id: 'article-b',
+    title: 'Article B',
+    image: 'https://example.test/article-b.jpg',
+    imageAlt: 'Article B image'
+  };
+
+  assert.equal(
+    applyUploadedImage(newlySelectedArticle, 'article-a', 'https://example.test/article-a.webp'),
+    newlySelectedArticle
+  );
+});
