@@ -22,6 +22,10 @@ const slugify = value => String(value || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
+const isHiddenArticle = article => HIDDEN_ARTICLE_IDS.has(article.id) ||
+  (article.slug || slugify(article.title)) === 'contacto-prensa-juan-carlos-giordano';
+
 const articleUrl = article => {
   const category = CATEGORY_PATHS[article.category] || slugify(article.category);
   const slug = article.slug || slugify(article.title);
@@ -37,7 +41,7 @@ const response = await fetch(
   { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
 );
 if (!response.ok) throw new Error(`Supabase articles query failed: ${response.status} ${await response.text()}`);
-const articles = await response.json();
+const articles = (await response.json()).filter(article => !isHiddenArticle(article));
 const baseHtml = await fs.readFile('dist/index.html', 'utf8');
 const generatedUrls = [];
 

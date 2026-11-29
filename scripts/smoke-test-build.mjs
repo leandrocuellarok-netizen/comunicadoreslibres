@@ -15,6 +15,7 @@ assert.ok(home.includes('href="/agenda/"'), 'Homepage fallback must link to a se
 const mainEntry = await fs.readFile(path.resolve('src/main.tsx'), 'utf8');
 assert.ok(mainEntry.includes("root.querySelector('.prerendered-home-fallback')"), 'Startup failure must preserve the homepage fallback');
 const appSource = await fs.readFile(path.resolve('src/App.tsx'), 'utf8');
+const prerenderSource = await fs.readFile(path.resolve('scripts/prerender-articles.mjs'), 'utf8');
 assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editorial route must be recognized from #/admin');
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
@@ -25,6 +26,10 @@ assert.ok(appSource.includes('const knownCmsIds = new Set(readKnownCmsArticleIds
 assert.ok(appSource.includes('const knownCmsIds=new Set([...readKnownCmsArticleIds(),...cmsIds])'), 'CMS article IDs must be retained as tombstones across refreshes');
 assert.ok(appSource.includes('current.filter(a=>!knownCmsIds.has(a.id))'), 'Deleted CMS records must not be merged back from browser cache');
 assert.ok(appSource.includes('articles.filter(a=>!cmsIds.has(a.id))'), 'Only local-only articles may be persisted in the browser cache');
+assert.ok(appSource.includes('articles.filter(a=>a.published&&!isHiddenArticle(a))'), 'Hidden articles must be excluded from public client-side lists');
+assert.ok(appSource.includes('articles.find(a=>!isHiddenArticle(a)&&articleSlug(a)===routeSlug)'), 'Hidden articles must not open through a stale public article route');
+assert.ok(prerenderSource.includes("const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026'])"), 'Static rendering must share the hidden Giordano article ID');
+assert.ok(prerenderSource.includes('.filter(article => !isHiddenArticle(article))'), 'Static pages and sitemap inputs must exclude hidden articles');
 assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEditor)'), 'Article deletion must reject non-editors');
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
 assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enforce the 8 MB limit');
@@ -44,6 +49,7 @@ for (const category of ['agenda', 'ciencia-ia', 'empresas-negocios']) {
   assert.ok(html.includes('href="' + url + '"'), category + ' must declare its canonical URL');
 }
 
+assert.ok(!urls.some(url => url.includes('/contacto-prensa-juan-carlos-giordano/')), 'Sitemap must never expose the hidden Giordano article');
 assert.ok(urls.some(url => /^https:\/\/libres\.sbs\/[^/]+\/[^/]+\/$/.test(url)), 'Sitemap must include at least one published article page');
 
 let articleCount = 0;

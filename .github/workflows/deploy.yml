@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Detailed dependency audit (non-blocking)
         if: github.event_name != 'schedule'
         continue-on-error: true
