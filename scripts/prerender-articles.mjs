@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { normalizeArticleSources } from '../src/lib/article-sources.js';
 
 // Ensure embedded editorial images are emitted as local assets during each clean deployment.
 const SITE = 'https://libres.sbs';
@@ -91,8 +92,9 @@ for (const article of articles) {
   if (!published) delete schema.datePublished;
   if (!schema.keywords) delete schema.keywords;
 
-  const sourceLinks = Array.isArray(article.sources) && article.sources.length
-    ? `<section><h2>Fuentes</h2><ul>${article.sources.map(source => `<li><a href="${escapeHtml(source)}" rel="nofollow noopener">${escapeHtml(source)}</a></li>`).join('')}</ul></section>`
+  const normalizedSources = normalizeArticleSources(article.sources);
+  const sourceLinks = normalizedSources.length
+    ? `<section><h2>Fuentes</h2><ul>${normalizedSources.map(source => `<li><a href="${escapeHtml(source.url)}" rel="nofollow noopener">${escapeHtml(source.title)}</a></li>`).join('')}</ul></section>`
     : '';
   const articleHtml = `<div id="root"><main class="prerendered-article">
     <header class="prerendered-header">
