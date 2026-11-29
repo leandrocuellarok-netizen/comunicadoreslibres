@@ -22,7 +22,7 @@ const slugify = value => String(value || '').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
+const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026', 'contacto-prensa-juan-carlos-giordano']);
 const isHiddenArticle = article => HIDDEN_ARTICLE_IDS.has(article.id) ||
   (article.slug || slugify(article.title)) === 'contacto-prensa-juan-carlos-giordano';
 
