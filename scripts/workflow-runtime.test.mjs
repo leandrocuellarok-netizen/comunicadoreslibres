@@ -18,8 +18,13 @@ const expectedMajors = new Map([
 test('GitHub workflows use the verified Node 24-compatible action releases', () => {
   const references = workflowFiles.flatMap(file => {
     const source = readFileSync(file, 'utf8');
-    return [...source.matchAll(/^\\s*uses:\\s*(actions\\/[a-z-]+)@v(\\d+)(?:\\s|$)/gm)]
-      .map(([, action, major]) => ({ action, major: Number(major), file: file.pathname }));
+    return source.split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(line => line.startsWith('uses: actions/'))
+      .map(line => {
+        const [action, version] = line.slice('uses: '.length).split('@');
+        return { action, major: Number(version?.slice(1).split('.')[0]), file: file.pathname };
+      });
   });
 
   assert.ok(references.length > 0, 'Workflow action references must be present');
