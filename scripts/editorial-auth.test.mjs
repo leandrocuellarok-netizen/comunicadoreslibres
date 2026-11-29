@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { requestPasswordSession } from '../src/lib/editorial-auth.js';
 
 const credentials = { email: 'editor@example.test', password: 'test-password' };
@@ -87,4 +88,29 @@ test('returns stored-session recovery errors to the caller', async () => {
   const error = new Error('Session storage unavailable');
   const auth = { async getSession() { return { data: { session: null }, error }; } };
   assert.deepEqual(await restoreStoredSession(auth), { session: null, error });
+});
+
+
+test('editorial login is a native form and submits through the sign-in handler', () => {
+  const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(
+    appSource,
+    /<form className="login" onSubmit=\{e=>\{e\.preventDefault\(\);void signIn\(\)\}\}>/,
+    'The login controls must be inside a form so Enter submits the credentials'
+  );
+  assert.match(
+    appSource,
+    /<button className="cta" type="submit" disabled=\{busy\}>/,
+    'The login action must be the form submit button'
+  );
+  assert.match(
+    appSource,
+    /<input type="email" autoComplete="username"[^>]*required/,
+    'The email field must use native required validation'
+  );
+  assert.match(
+    appSource,
+    /<input type="password" autoComplete="current-password"[^>]*required/,
+    'The password field must use native required validation'
+  );
 });
