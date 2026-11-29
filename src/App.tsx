@@ -12,7 +12,7 @@ type Article = { id: string; title: string; category: string; author: string; da
 const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Turismo, estilo de vida y gastronomía':'turismo-estilo-gourmet','Ciencia, tecnología e IA':'ciencia-ia','Empresas y negocios':'empresas-negocios','Economía y finanzas':'economia-finanzas','Libertad de expresión':'comunicacion-medios'};
 const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
-const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026','contacto-prensa-juan-carlos-giordano']);
+const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
 const isHiddenArticle = (a:Article) => HIDDEN_ARTICLE_IDS.has(a.id) || articleSlug(a) === 'contacto-prensa-juan-carlos-giordano';
 const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids';
 const readKnownCmsArticleIds = (): string[] => {
