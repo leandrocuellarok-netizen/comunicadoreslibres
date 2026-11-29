@@ -35,6 +35,7 @@ assert.ok(prerenderSource.includes('.filter(article => !isHiddenArticle(article)
 assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEditor)'), 'Article deletion must reject non-editors');
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
 assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enforce the 8 MB limit');
+assert.ok(appSource.includes("const input=e.currentTarget;const file=input.files?.[0];input.value='';if(file)void uploadArticleImage(file)"), 'Image picker must reset after selection so the same file can be retried');
 assert.ok(appSource.includes("supabase.storage.from('cl-article-images').upload"), 'Article images must use the configured storage bucket');
 assert.doesNotMatch(appSource, /desde el CMS/i, 'The interface must not describe the integrated editorial panel as a CMS');
 assert.match(home, /<link rel="canonical" href="https:\/\/libres\.sbs\/"\s*\/>/, 'Homepage canonical must be present');
