@@ -36,7 +36,7 @@ assert.ok(appSource.includes('current.filter(a=>!knownCmsIds.has(a.id))'), 'Dele
 assert.ok(appSource.includes('articles.filter(a=>!cmsIds.has(a.id))'), 'Only local-only articles may be persisted in the browser cache');
 assert.ok(appSource.includes('articles.filter(a=>a.published&&!isHiddenArticle(a))'), 'Hidden articles must be excluded from public client-side lists');
 assert.ok(appSource.includes('articles.find(a=>!isHiddenArticle(a)&&articleSlug(a)===routeSlug)'), 'Hidden articles must not open through a stale public article route');
-assert.ok(prerenderSource.includes("const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026'])"), 'Static rendering must share the hidden Giordano article ID');
+assert.ok(prerenderSource.includes("const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026', 'contacto-prensa-juan-carlos-giordano'])"), 'Static rendering must share the hidden Giordano article IDs');
 assert.ok(prerenderSource.includes('.filter(article => !isHiddenArticle(article))'), 'Static pages and sitemap inputs must exclude hidden articles');
 assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEditor)'), 'Article deletion must reject non-editors');
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
@@ -98,5 +98,10 @@ for (const url of urls) {
     assert.ok(schemas.some(schema => schema['@type'] === 'CollectionPage'), 'CollectionPage schema must exist: ' + url);
   }
 }
+const apanneArticleUrl = SITE + '/agenda/discapacidad-apanne-lla-escobar-milei/';
+assert.ok(urls.includes(apanneArticleUrl), 'The published APANNE article must be present in the sitemap');
+const apanneHtml = await read('agenda/discapacidad-apanne-lla-escobar-milei/index.html');
+assert.ok(apanneHtml.includes('<h1>La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar</h1>'), 'The APANNE article must be statically readable at its canonical URL');
+assert.ok(apanneHtml.includes('APANNE'), 'The APANNE article body must be present in the static page');
 assert.ok(articleCount >= 1, 'Sitemap must include published article pages');
 console.log('Smoke tests passed: homepage, 3 required category routes, ' + articleCount + ' article URLs, sitemap canonicals, and JSON-LD.');
