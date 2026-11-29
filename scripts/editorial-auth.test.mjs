@@ -53,3 +53,38 @@ test('handles a successful response that contains no session', async () => {
     error: null
   });
 });
+
+
+test('restores the stored session without forcing an unnecessary token refresh', async () => {
+  const session = { access_token: 'stored-token', user: { id: 'editor-id' } };
+  let getSessionCalls = 0;
+  let refreshCalls = 0;
+  const { restoreStoredSession } = await import('../src/lib/editorial-auth.js');
+  const auth = {
+    async getSession() {
+      getSessionCalls += 1;
+      return { data: { session }, error: null };
+    },
+    async refreshSession() {
+      refreshCalls += 1;
+      throw new Error('The bootstrap must not force a refresh');
+    }
+  };
+
+  assert.deepEqual(await restoreStoredSession(auth), { session, error: null });
+  assert.equal(getSessionCalls, 1);
+  assert.equal(refreshCalls, 0);
+});
+
+test('keeps a signed-out state when no stored session exists', async () => {
+  const { restoreStoredSession } = await import('../src/lib/editorial-auth.js');
+  const auth = { async getSession() { return { data: { session: null }, error: null }; } };
+  assert.deepEqual(await restoreStoredSession(auth), { session: null, error: null });
+});
+
+test('returns stored-session recovery errors to the caller', async () => {
+  const { restoreStoredSession } = await import('../src/lib/editorial-auth.js');
+  const error = new Error('Session storage unavailable');
+  const auth = { async getSession() { return { data: { session: null }, error }; } };
+  assert.deepEqual(await restoreStoredSession(auth), { session: null, error });
+});
