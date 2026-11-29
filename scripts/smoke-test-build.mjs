@@ -17,9 +17,11 @@ assert.ok(mainEntry.includes("root.querySelector('.prerendered-home-fallback')")
 const appSource = await fs.readFile(path.resolve('src/App.tsx'), 'utf8');
 const prerenderSource = await fs.readFile(path.resolve('scripts/prerender-articles.mjs'), 'utf8');
 const articleSourcesSource = await fs.readFile(path.resolve('src/lib/article-sources.js'), 'utf8');
+const articleSourcesTypes = await fs.readFile(path.resolve('src/lib/article-sources.d.ts'), 'utf8');
 assert.ok(appSource.includes("import { normalizeArticleSources } from './lib/article-sources.js';"), 'Client article rendering must normalize legacy and structured source records');
 assert.ok(prerenderSource.includes("import { normalizeArticleSources } from '../src/lib/article-sources.js';"), 'Static article rendering must use the same source normalizer');
 assert.ok(articleSourcesSource.includes('export function normalizeArticleSources'), 'The source normalizer must be available to both renderers');
+assert.ok(articleSourcesTypes.includes('normalizeArticleSources(sources: unknown): NormalizedArticleSource[]'), 'The shared source normalizer must expose a TypeScript declaration for strict client compilation');
 assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editorial route must be recognized from #/admin');
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
