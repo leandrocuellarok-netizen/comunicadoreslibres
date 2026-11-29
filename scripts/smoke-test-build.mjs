@@ -20,6 +20,8 @@ assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editoria
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
+assert.ok(appSource.includes("const signIn=async()=>{setBusy(true);setAuthError('');try{"), 'Editorial sign-in must handle rejected authentication requests');
+assert.ok(appSource.includes("}catch{setAuthError('No se pudo completar el ingreso. Revisá la conexión e intentá nuevamente.');}finally{setBusy(false)}};"), 'Editorial sign-in must always release the busy state');
 assert.ok(appSource.includes("supabase.from('articles').select('*').order('date',{ascending:false})") && appSource.includes("return()=>{alive=false}},[isEditor]);"), 'Article list must refresh when editor permissions change after authentication');
 assert.ok(appSource.includes("const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids'"), 'Known CMS article IDs must have a persistent cache marker');
 assert.ok(appSource.includes('const [cmsSyncReady,setCmsSyncReady]=useState(false)') && appSource.includes('setCmsSyncReady(true)'), 'Browser cache writes must wait until the first successful Supabase article sync');
