@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { requestPasswordSession } from '../src/lib/editorial-auth.js';
+
+const credentials = { email: 'editor@example.test', password: 'test-password' };
+
+test('uses the session returned by password sign-in without a second refresh request', async () => {
+  const session = { access_token: 'test-token', user: { id: 'editor-id' } };
+  let signInCalls = 0;
+  let refreshCalls = 0;
+  const auth = {
+    async signInWithPassword(receivedCredentials) {
+      signInCalls += 1;
+      assert.deepEqual(receivedCredentials, credentials);
+      return { data: { session }, error: null };
+    },
+    async refreshSession() {
+      refreshCalls += 1;
+      throw new Error('A second refresh should not be required');
+    }
+  };
+
+  const result = await requestPasswordSession(auth, credentials);
+
+  assert.deepEqual(result, { session, error: null });
+  assert.equal(signInCalls, 1);
+  assert.equal(refreshCalls, 0);
+});
+
+test('returns provider authentication errors without inventing a session', async () => {
+  const error = new Error('Invalid login credentials');
+  const auth = {
+    async signInWithPassword() {
+      return { data: { session: null }, error };
+    }
+  };
+
+  assert.deepEqual(await requestPasswordSession(auth, credentials), {
+    session: null,
+    error
+  });
+});
+
+test('handles a successful response that contains no session', async () => {
+  const auth = {
+    async signInWithPassword() {
+      return { data: { session: null }, error: null };
+    }
+  };
+
+  assert.deepEqual(await requestPasswordSession(auth, credentials), {
+    session: null,
+    error: null
+  });
+});
