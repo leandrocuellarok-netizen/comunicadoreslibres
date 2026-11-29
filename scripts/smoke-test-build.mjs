@@ -22,6 +22,8 @@ assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
 assert.ok(appSource.includes("supabase.from('articles').select('*').order('date',{ascending:false})") && appSource.includes("return()=>{alive=false}},[isEditor]);"), 'Article list must refresh when editor permissions change after authentication');
 assert.ok(appSource.includes("const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids'"), 'Known CMS article IDs must have a persistent cache marker');
+assert.ok(appSource.includes('const [cmsSyncReady,setCmsSyncReady]=useState(false)') && appSource.includes('setCmsSyncReady(true)'), 'Browser cache writes must wait until the first successful Supabase article sync');
+assert.ok(appSource.includes('useEffect(()=>{if(!cmsSyncReady)return;try{const cmsIds=new Set(cmsArticleIds);') && appSource.includes('},[articles,cmsArticleIds,cmsSyncReady]);'), 'Browser cache persistence must remain disabled until CMS article IDs are known');
 assert.ok(appSource.includes('const knownCmsIds = new Set(readKnownCmsArticleIds())'), 'Cached browser articles must exclude previously identified CMS records');
 assert.ok(appSource.includes('const knownCmsIds=new Set([...readKnownCmsArticleIds(),...cmsIds])'), 'CMS article IDs must be retained as tombstones across refreshes');
 assert.ok(appSource.includes('current.filter(a=>!knownCmsIds.has(a.id))'), 'Deleted CMS records must not be merged back from browser cache');
