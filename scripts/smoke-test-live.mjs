@@ -62,6 +62,9 @@ const findArticle = category => sitemapUrls.find(url => {
   const segments = new URL(url).pathname.split('/').filter(Boolean);
   return segments.length === 2 && segments[0] === category;
 });
+const apanneArticlePath = '/agenda/discapacidad-apanne-lla-escobar-milei/';
+const apanneArticleUrl = canonical(apanneArticlePath);
+assert.ok(sitemapUrls.includes(apanneArticleUrl), 'Sitemap must include the published APANNE article');
 const agendaArticle = findArticle('agenda');
 const scienceArticle = findArticle('ciencia-ia');
 const businessArticle = findArticle('empresas-negocios');
@@ -73,6 +76,7 @@ const routeChecks = [
   { name: 'Agenda category', path: '/agenda/', type: 'category' },
   { name: 'Ciencia e IA category', path: '/ciencia-ia/', type: 'category', expectEmpty: !scienceArticle },
   { name: 'Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
+  { name: 'APANNE article direct', path: apanneArticlePath, type: 'article', titleContains: 'La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar', contains: 'APANNE' },
   { name: 'Agenda article direct', path: new URL(agendaArticle).pathname, type: 'article' },
   { name: 'Agenda article refresh', path: new URL(agendaArticle).pathname, type: 'article' },
   { name: 'Empresas y negocios article', path: new URL(businessArticle).pathname, type: 'article' }
