@@ -44,6 +44,8 @@ test('creates distinct sanitized storage paths for uploads with the same filenam
   assert.notEqual(first, second);
 
   const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const imageTypes = readFileSync(new URL('../src/lib/editorial-image.d.ts', import.meta.url), 'utf8');
   assert.ok(appSource.includes('createImageObjectPath(file.name,crypto.randomUUID())'));
+  assert.match(imageTypes, /createImageObjectPath\(fileName: string, uniqueId: string\): string/);
   assert.doesNotMatch(appSource, /Date\.now\(\)\+'-'\+safe/);
 });
