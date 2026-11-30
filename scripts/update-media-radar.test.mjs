@@ -2,15 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseTrendsFeed, rankTrends } from './update-media-radar.mjs';
 
-test('parseTrendsFeed extrae términos y volumen aproximado, sin duplicados', () => {
+test('parseTrendsFeed extrae términos y tráfico aproximado, sin duplicados', () => {
   const xml = '<rss><channel>' +
-    '<item><title>Inflación</title><ht:approx_traffic>200000+</ht:approx_traffic></item>' +
+    '<item><title>Inflación</title><ht:approx_traffic>200K+</ht:approx_traffic></item>' +
     '<item><title>Selección Argentina</title><ht:approx_traffic>100000+</ht:approx_traffic></item>' +
-    '<item><title>Inflación</title><ht:approx_traffic>200000+</ht:approx_traffic></item>' +
+    '<item><title>Inflación</title><ht:approx_traffic>200K+</ht:approx_traffic></item>' +
+    '<item><title>IA</title><ht:approx_traffic>1.2M+</ht:approx_traffic></item>' +
     '</channel></rss>';
   assert.deepEqual(parseTrendsFeed(xml), [
     { term: 'Inflación', volume: 200000 },
-    { term: 'Selección Argentina', volume: 100000 }
+    { term: 'Selección Argentina', volume: 100000 },
+    { term: 'IA', volume: 1200000 }
   ]);
 });
 
