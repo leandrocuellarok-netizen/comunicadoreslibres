@@ -99,3 +99,25 @@ using (
   bucket_id = 'cl-article-images'
   and (select auth.jwt() -> 'app_metadata' ->> 'role') = 'editor'
 );
+
+
+-- Argentina trend radar: GitHub Actions writes each six-hour snapshot.
+create table if not exists public.trend_snapshots (
+  id bigint generated always as identity primary key,
+  captured_at timestamptz not null,
+  source text not null default 'Google Trends Argentina',
+  trends jsonb not null check (jsonb_typeof(trends) = 'array'),
+  created_at timestamptz not null default now()
+);
+create index if not exists trend_snapshots_captured_at_idx
+  on public.trend_snapshots (captured_at desc);
+alter table public.trend_snapshots enable row level security;
+drop policy if exists "Public can read Argentina trend snapshots" on public.trend_snapshots;
+create policy "Public can read Argentina trend snapshots"
+  on public.trend_snapshots for select to anon, authenticated using (true);
+revoke all on table public.trend_snapshots from anon, authenticated;
+grant usage on schema public to anon, authenticated;
+grant select on table public.trend_snapshots to anon, authenticated;
+grant usage, select on sequence public.trend_snapshots_id_seq to anon, authenticated;
+comment on table public.trend_snapshots is
+  'Historical snapshots of Argentina search trends collected by GitHub Actions and displayed by Comunicadores Libres.';
