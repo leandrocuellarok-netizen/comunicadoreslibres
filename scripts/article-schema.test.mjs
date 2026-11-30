@@ -11,32 +11,37 @@ assert.notEqual(payloadEnd, -1, 'The editorial persistence payload must have a c
 const payload = appSource.slice(payloadStart, payloadEnd);
 
 const metadataColumns = [
-  { name: 'seo_title', type: 'text' },
-  { name: 'seo_description', type: 'text' },
-  { name: 'slug', type: 'text' },
-  { name: 'keywords', type: 'text\\[\\]' },
-  { name: 'og_image', type: 'text' },
-  { name: 'geo_region', type: 'text' },
-  { name: 'geo_place', type: 'text' }
+  { name: 'seo_title', sqlType: 'text' },
+  { name: 'seo_description', sqlType: 'text' },
+  { name: 'slug', sqlType: 'text' },
+  { name: 'keywords', sqlType: 'text[]' },
+  { name: 'og_image', sqlType: 'text' },
+  { name: 'geo_region', sqlType: 'text' },
+  { name: 'geo_place', sqlType: 'text' }
 ];
 
 test('the editor persistence payload and Supabase bootstrap schema share all metadata columns', () => {
-  for (const { name, type } of metadataColumns) {
-    assert.match(payload, new RegExp('\\\\b' + name + '\\\\s*:'), 'The editor payload must persist ' + name);
-    assert.match(
-      schema,
-      new RegExp('add column if not exists\\\\s+' + name + '\\\\s+' + type + '(?=\\\\s|,)', 'i'),
+  for (const { name, sqlType } of metadataColumns) {
+    assert.ok(payload.includes(name + ':'), 'The editor payload must persist ' + name);
+    assert.ok(
+      schema.includes('add column if not exists ' + name + ' ' + sqlType),
       'The bootstrap schema must add ' + name + ' idempotently'
     );
   }
 });
 
-test('the metadata schema update is additive and does not alter article or storage policies', () => {
-  assert.match(schema, /alter table public\\.articles[\\s\\S]*?add column if not exists seo_title/i);
-  assert.match(schema, /alter table public\\.articles[\\s\\S]*?add column if not exists geo_place/i);
-  assert.match(schema, /create policy "Public can read published articles"/);
-  assert.match(schema, /create policy "Authenticated editors can insert articles"/);
-  assert.match(schema, /create policy "Authenticated editors can update articles"/);
-  assert.match(schema, /create policy "Authenticated editors can delete articles"/);
-  assert.match(schema, /create policy "Authenticated editors can upload article images"/);
+test('the metadata schema update is additive and preserves the existing access policies', () => {
+  assert.ok(schema.includes('alter table public.articles'));
+  for (const policy of [
+    'Public can read published articles',
+    'Authenticated editors can insert articles',
+    'Authenticated editors can update articles',
+    'Authenticated editors can delete articles',
+    'Public can view article images',
+    'Authenticated editors can upload article images',
+    'Authenticated editors can update article images',
+    'Authenticated editors can delete article images'
+  ]) {
+    assert.ok(schema.includes('create policy "' + policy + '"'), 'Missing existing policy: ' + policy);
+  }
 });
