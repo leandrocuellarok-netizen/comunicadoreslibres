@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
+import { getLatestTrendSnapshot } from './lib/trend-snapshot.js';
 import './MediaRadarLive.css';
 
 type Trend = { term: string; volume: number; growthPct: number | null; rankScore: number };
@@ -10,15 +11,17 @@ export function MediaRadarLive() {
   const [error, setError] = useState('');
   useEffect(() => {
     let active = true;
-    supabase
-      .from('trend_snapshots')
-      .select('captured_at, source, trends')
-      .order('captured_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-      .then(({ data: snapshot, error: queryError }) => {
+    void (async () => {
+      try {
+        const snapshot = await getLatestTrendSnapshot(() =>
+          supabase
+            .from('trend_snapshots')
+            .select('captured_at, source, trends')
+            .order('captured_at', { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        );
         if (!active) return;
-        if (queryError) throw queryError;
         if (!snapshot) {
           setError('Esperando la primera medición de tendencias de Argentina');
           return;
@@ -29,10 +32,10 @@ export function MediaRadarLive() {
           source: snapshot.source,
           trends: snapshot.trends as Trend[]
         });
-      })
-      .catch(() => {
+      } catch {
         if (active) setError('No se pudo consultar la última medición de tendencias.');
-      });
+      }
+    })();
     return () => { active = false; };
   }, []);
 
