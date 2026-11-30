@@ -9,7 +9,12 @@ test('pull requests run the full build workflow', () => {
 });
 
 test('pull request validation cannot deploy to GitHub Pages', () => {
-  assert.match(workflow, /^  deploy:\n    if: github\.event_name != 'pull_request'$/m);
+  assert.match(workflow, /^  deploy:\n    if: github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main'$/m);
+});
+
+test('manual dispatches from non-main branches cannot deploy to production', () => {
+  const deployJob = workflow.match(/^  deploy:\n([\s\S]*)$/m)?.[1] ?? '';
+  assert.match(deployJob, /github\.ref == 'refs\/heads\/main'/);
 });
 
 test('Pages write and OIDC permissions are limited to the deploy job', () => {
