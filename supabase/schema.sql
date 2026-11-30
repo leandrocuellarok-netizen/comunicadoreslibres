@@ -19,6 +19,17 @@ create table if not exists public.articles (
   updated_at timestamptz not null default now()
 );
 
+-- Keep the bootstrap schema aligned with the metadata fields written by src/App.tsx.
+-- IF NOT EXISTS makes this safe to run against databases that already have these columns.
+alter table public.articles
+  add column if not exists seo_title text,
+  add column if not exists seo_description text,
+  add column if not exists slug text,
+  add column if not exists keywords text[] not null default '{}',
+  add column if not exists og_image text,
+  add column if not exists geo_region text,
+  add column if not exists geo_place text;
+
 alter table public.articles enable row level security;
 
 drop policy if exists "Public can read published articles" on public.articles;
