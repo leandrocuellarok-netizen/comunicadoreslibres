@@ -5,7 +5,7 @@ const SUPPORTED_IMAGE_MIME_TYPES = new Set([
   'image/avif'
 ]);
 
-/** Verify that an uploaded public image can be retrieved with its declared MIME type. */
+/** Verify a public image with a one-byte ranged GET. Supabase public objects do not expose HEAD routes. */
 export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fetch) {
   let parsedUrl;
   try {
@@ -20,11 +20,14 @@ export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fe
 
   try {
     const response = await fetchImpl(parsedUrl.href, {
-      method: 'HEAD',
+      method: 'GET',
+      headers: { Range: 'bytes=0-0' },
       cache: 'no-store',
       redirect: 'error'
     });
-    if (!response.ok) return false;
+    // Supabase's public-object route disables automatic HEAD handling. Require
+    // 206 so a server that ignores Range cannot download the full image.
+    if (response.status !== 206 || !response.ok) return false;
 
     const actualMimeType = response.headers?.get('content-type')
       ?.split(';', 1)[0]
