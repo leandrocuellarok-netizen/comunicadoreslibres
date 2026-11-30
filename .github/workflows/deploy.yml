@@ -78,31 +78,19 @@ jobs:
           }
           if (report.error) console.log('npm audit error:', JSON.stringify(report.error));
           NODE
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Unit tests
         run: npm test
 
-      - name: Restore previous Google Trends snapshot
+      - name: Refresh Argentina trends in Supabase
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/restore@v4
-        with:
-          path: .cache/trends-history.json
-          key: trends-history-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            trends-history-
-
-      - name: Refresh Argentina trends
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SUPABASE_URL: https://mwnvsquprizeolucggod.supabase.co
+          SUPABASE_SECRET_KEY: \${{ secrets.SUPABASE_SECRET_KEY }}
         run: node scripts/update-media-radar.mjs
-
-      - name: Save Google Trends snapshot
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v4
-        with:
-          path: .cache/trends-history.json
-          key: trends-history-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build
         run: npm run build
@@ -111,7 +99,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: github-pages-\${{ github.run_id }}-\${{ github.run_attempt }}
 
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -123,21 +111,21 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: github-pages-\${{ github.run_id }}-\${{ github.run_attempt }}
 
       - name: Checkout live smoke test
-        uses: actions/checkout@v7
+        uses: actions/checkout@v5
 
       - name: Verify deployed public routes
         timeout-minutes: 5
         env:
           SITE_URL: https://libres.sbs/
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGES_URL: \${{ steps.deployment.outputs.page_url }}
         run: node scripts/smoke-test-live.mjs
