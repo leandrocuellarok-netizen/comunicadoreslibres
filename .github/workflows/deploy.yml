@@ -5,20 +5,23 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
 
     steps:
       - name: Checkout
@@ -75,6 +78,7 @@ jobs:
           }
           if (report.error) console.log('npm audit error:', JSON.stringify(report.error));
           NODE
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -91,8 +95,13 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy:
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

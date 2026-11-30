@@ -7,3 +7,5 @@ export function applyUploadedImage<T extends {
   expectedArticleId: string,
   imageUrl: string
 ): T;
+
+export function createImageObjectPath(fileName: string, uniqueId: string): string;

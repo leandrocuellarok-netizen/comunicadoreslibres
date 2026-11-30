@@ -51,6 +51,9 @@ assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enfor
 assert.ok(appSource.includes("const input=e.currentTarget;const file=input.files?.[0];input.value='';if(file)void uploadArticleImage(file)"), 'Image picker must reset after selection so the same file can be retried');
 assert.ok(appSource.includes("supabase.storage.from('cl-article-images').upload"), 'Article images must use the configured storage bucket');
 assert.ok(appSource.includes("import { hasSupportedImageSignature } from './lib/image-validation.js';") && appSource.includes('hasSupportedImageSignature(file.type,signature)'), 'Image uploads must verify file signatures before sending bytes to public storage');
+const publicImageUploadSource = await fs.readFile(path.resolve('src/lib/public-image-upload.js'), 'utf8');
+assert.ok(appSource.includes("import { verifyUploadedPublicImage } from './lib/public-image-upload.js';") && appSource.includes('const verification=await verifyUploadedPublicImage(data.publicUrl,file.type,path,supabase.storage.from(\'cl-article-images\'))'), 'Uploaded images must be verified before being attached to an article');
+assert.ok(publicImageUploadSource.includes('storage.remove([path])'), 'A newly uploaded image that fails verification must be removed to avoid orphaned storage objects');
 assert.ok(appSource.includes('const uploadTargetId=form.id;') && appSource.includes('applyUploadedImage(old,uploadTargetId,data.publicUrl)'), 'An asynchronous image upload must only update the article form that started it');
 assert.ok(appSource.includes('<button disabled={uploadingImage} onClick={()=>setForm(a)}>EDITAR</button>'), 'Article switching must be disabled while an image upload is in progress');
 assert.doesNotMatch(appSource, /desde el CMS/i, 'The interface must not describe the integrated editorial panel as a CMS');
