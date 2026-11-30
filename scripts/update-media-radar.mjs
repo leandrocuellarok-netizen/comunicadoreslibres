@@ -13,7 +13,7 @@ export function decodeXml(value = '') {
 }
 
 function tag(block, name) {
-  const expression = String.raw`<(?:[\\w.-]+:)?${name}\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${name}\\s*>`;
+  const expression = String.raw`<(?:[\w.-]+:)?${name}\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?${name}\s*>`;
   return decodeXml(block.match(new RegExp(expression, 'i'))?.[1] || '');
 }
 
