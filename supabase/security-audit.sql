@@ -8,8 +8,11 @@ with anonymous_write_policies as (
     (schemaname = 'public' and tablename = 'articles')
     or (schemaname = 'storage' and tablename = 'objects')
   )
-    and cmd in ('INSERT', 'UPDATE', 'DELETE')
-    and 'anon' = any(roles)
+    and upper(cmd) in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+    and (
+      'anon' = any(roles)
+      or 'public' = any(roles)
+    )
 ),
 article_table as (
   select coalesce((
@@ -41,7 +44,7 @@ select
   case when count(*) = 0 then 'PASS' else 'FAIL' end as status,
   coalesce(
     string_agg(format('%s.%s: %s (%s)', schemaname, tablename, policyname, cmd), '; '),
-    'No anonymous write policies found on articles or storage objects.'
+    'No anonymous or PUBLIC write policies found on articles or storage objects.'
   ) as detail
 from anonymous_write_policies
 union all
