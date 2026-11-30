@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './MediaRadarLive.css';
 
 type Trend = { term: string; volume: number; growthPct: number | null; rankScore: number };
 type TrendsData = { generatedAt: string | null; source: string; trends: Trend[] };
