@@ -2,15 +2,15 @@ name: Deploy to GitHub Pages
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '0 */6 * * *'
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,6 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
 
     steps:
       - name: Checkout
@@ -75,11 +78,19 @@ jobs:
           }
           if (report.error) console.log('npm audit error:', JSON.stringify(report.error));
           NODE
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Unit tests
         run: npm test
+
+      - name: Refresh Argentina trends in Supabase
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SUPABASE_URL: https://mwnvsquprizeolucggod.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/update-media-radar.mjs
 
       - name: Build
         run: npm run build
@@ -91,7 +102,12 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

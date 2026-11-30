@@ -18,6 +18,7 @@ const expectedMajors = new Map([
 test('GitHub workflows use the verified Node 24-compatible action releases', () => {
   const references = workflowFiles.flatMap(file => {
     const source = readFileSync(file, 'utf8');
+    assert.ok(!source.includes('\\${{'), 'GitHub expressions must not be prefixed with a literal backslash');
     return source.split(/\r?\n/)
       .map(line => line.trim())
       .filter(line => line.startsWith('uses: actions/'))

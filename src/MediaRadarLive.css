@@ -1,0 +1,9 @@
+.media-radar.trends-only{padding:0;background:#641f32;border:0;overflow:hidden}
+.trends-marquee{position:relative;overflow:hidden;min-height:58px;display:flex;align-items:center;background:#641f32;color:#f7eee1}
+.trends-track{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:argentina-trends-scroll 52s linear infinite}
+.trends-marquee:hover .trends-track{animation-play-state:paused}
+.trends-term{display:inline-flex;align-items:center;gap:30px;padding:0 22px;font:700 13px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.trends-term:after{content:'◆';font-size:7px;color:#d6b77f}
+.trends-status{padding:18px 5%;font:600 11px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f7eee1}
+@keyframes argentina-trends-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.trends-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}}
