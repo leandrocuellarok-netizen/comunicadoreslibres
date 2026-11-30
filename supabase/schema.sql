@@ -118,6 +118,5 @@ create policy "Public can read Argentina trend snapshots"
 revoke all on table public.trend_snapshots from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on table public.trend_snapshots to anon, authenticated;
-grant usage, select on sequence public.trend_snapshots_id_seq to anon, authenticated;
 comment on table public.trend_snapshots is
   'Historical snapshots of Argentina search trends collected by GitHub Actions and displayed by Comunicadores Libres.';
