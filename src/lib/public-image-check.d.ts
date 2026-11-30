@@ -1,2 +1,2 @@
-/** Verify that a public image URL is reachable and serves the expected supported image MIME type. */
-export function verifyPublicImage(url: string, mimeType: string, fetchImpl?: typeof fetch): Promise<boolean>;
+/** Verify a public image URL with a one-byte range request and bounded response time. */
+export function verifyPublicImage(url: string, mimeType: string, fetchImpl?: typeof fetch, timeoutMs?: number): Promise<boolean>;

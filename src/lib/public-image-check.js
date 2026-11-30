@@ -5,8 +5,8 @@ const SUPPORTED_IMAGE_MIME_TYPES = new Set([
   'image/avif'
 ]);
 
-/** Verify a public image with a one-byte ranged GET without retaining the response stream. */
-export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fetch) {
+/** Verify a public image with a one-byte ranged GET and a bounded response time. */
+export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fetch, timeoutMs = 10_000) {
   let parsedUrl;
   try {
     parsedUrl = new URL(url);
@@ -18,6 +18,9 @@ export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fe
   if (parsedUrl.protocol !== 'https:' || !SUPPORTED_IMAGE_MIME_TYPES.has(normalizedMimeType)) return false;
   if (typeof fetchImpl !== 'function') return false;
 
+  const timeoutDuration = Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 10_000;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutDuration);
   let response;
   let reader;
   try {
@@ -25,7 +28,8 @@ export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fe
       method: 'GET',
       headers: { Range: 'bytes=0-0' },
       cache: 'no-store',
-      redirect: 'error'
+      redirect: 'error',
+      signal: controller.signal
     });
     // Supabase's public-object route disables automatic HEAD handling. Require
     // 206 and consume only the requested byte; reject servers that ignore Range.
@@ -44,8 +48,9 @@ export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fe
   } catch {
     return false;
   } finally {
-    // Always release the stream, including on 200 responses that ignored Range
-    // and on MIME mismatches, so the browser does not continue downloading it.
+    clearTimeout(timeoutId);
+    // Always release the stream, including on 200 responses that ignored Range,
+    // MIME mismatches, and timeout aborts, so the browser cannot hang on a request.
     try {
       if (reader) await reader.cancel();
       else if (typeof response?.body?.cancel === 'function') await response.body.cancel();

@@ -91,3 +91,59 @@ test('rejects unsupported MIME types without making a request', async () => {
 test('treats network and CORS failures as unverified images', async () => {
   assert.equal(await verifyPublicImage('https://project.supabase.co/photo.avif', 'image/avif', async () => { throw new Error('Failed to fetch'); }), false);
 });
+
+test('aborts a public image request that does not respond before the timeout', async () => {
+  let requestSignal;
+  const result = await verifyPublicImage(
+    'https://project.supabase.co/slow.png',
+    'image/png',
+    async (_url, options) => {
+      requestSignal = options.signal;
+      return new Promise((_resolve, reject) => {
+        requestSignal.addEventListener('abort', () => {
+          const error = new Error('Request aborted');
+          error.name = 'AbortError';
+          reject(error);
+        }, { once: true });
+      });
+    },
+    5
+  );
+
+  assert.equal(result, false);
+  assert.equal(requestSignal.aborted, true);
+});
+
+test('aborts a stalled image response body and releases its reader', async () => {
+  let requestSignal;
+  let cancelled = false;
+  const result = await verifyPublicImage(
+    'https://project.supabase.co/stalled.png',
+    'image/png',
+    async (_url, options) => {
+      requestSignal = options.signal;
+      return {
+        status: 206,
+        ok: true,
+        headers: { get: () => 'image/png' },
+        body: {
+          getReader: () => ({
+            read: () => new Promise((_resolve, reject) => {
+              requestSignal.addEventListener('abort', () => {
+                const error = new Error('Body read aborted');
+                error.name = 'AbortError';
+                reject(error);
+              }, { once: true });
+            }),
+            cancel: async () => { cancelled = true; }
+          })
+        }
+      };
+    },
+    5
+  );
+
+  assert.equal(result, false);
+  assert.equal(requestSignal.aborted, true);
+  assert.equal(cancelled, true);
+});
