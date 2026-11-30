@@ -14,6 +14,16 @@ with anonymous_write_policies as (
       or 'public' = any(roles)
     )
 ),
+anonymous_write_grants as (
+  select grantee, table_schema, table_name, privilege_type
+  from information_schema.role_table_grants
+  where lower(grantee) in ('anon', 'public')
+    and (
+      (table_schema = 'public' and table_name = 'articles')
+      or (table_schema = 'storage' and table_name = 'objects')
+    )
+    and upper(privilege_type) in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'TRIGGER')
+),
 article_table as (
   select coalesce((
     select c.relrowsecurity
@@ -47,6 +57,15 @@ select
     'No anonymous or PUBLIC write policies found on articles or storage objects.'
   ) as detail
 from anonymous_write_policies
+union all
+select
+  'anonymous_write_grants',
+  case when count(*) = 0 then 'PASS' else 'FAIL' end,
+  coalesce(
+    string_agg(format('%s.%s: %s granted to %s', table_schema, table_name, privilege_type, grantee), '; '),
+    'No anonymous or PUBLIC write privileges found on articles or storage objects.'
+  )
+from anonymous_write_grants
 union all
 select
   'articles_rls',
