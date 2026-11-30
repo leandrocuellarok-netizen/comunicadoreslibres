@@ -4,10 +4,11 @@ import test from 'node:test';
 
 const audit = readFileSync(new URL('../supabase/security-audit.sql', import.meta.url), 'utf8');
 
-test('live Supabase audit detects anonymous write policies on editorial tables and storage', () => {
+test('live Supabase audit detects anonymous and PUBLIC write policies, including ALL commands', () => {
   assert.match(audit, /pg_catalog\.pg_policies/i);
-  assert.match(audit, /cmd\s+in\s*\(\s*'INSERT'\s*,\s*'UPDATE'\s*,\s*'DELETE'\s*\)/i);
+  assert.match(audit, /upper\(cmd\)\s+in\s*\(\s*'INSERT'\s*,\s*'UPDATE'\s*,\s*'DELETE'\s*,\s*'ALL'\s*\)/i);
   assert.match(audit, /'anon'\s*=\s*any\(roles\)/i);
+  assert.match(audit, /'public'\s*=\s*any\(roles\)/i);
   assert.match(audit, /schemaname\s*=\s*'public'\s+and\s+tablename\s*=\s*'articles'/i);
   assert.match(audit, /schemaname\s*=\s*'storage'\s+and\s+tablename\s*=\s*'objects'/i);
 });
