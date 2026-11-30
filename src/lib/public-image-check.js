@@ -49,11 +49,16 @@ export async function verifyPublicImage(url, mimeType, fetchImpl = globalThis.fe
     return false;
   } finally {
     clearTimeout(timeoutId);
-    // Always release the stream, including on 200 responses that ignored Range,
-    // MIME mismatches, and timeout aborts, so the browser cannot hang on a request.
+    // Abort any remaining transfer, then request stream cancellation without
+    // awaiting it: a stalled underlying source must not hold up the editor UI.
+    controller.abort();
     try {
-      if (reader) await reader.cancel();
-      else if (typeof response?.body?.cancel === 'function') await response.body.cancel();
+      const cancellation = reader
+        ? reader.cancel()
+        : typeof response?.body?.cancel === 'function'
+          ? response.body.cancel()
+          : null;
+      void Promise.resolve(cancellation).catch(() => {});
     } catch {
       // A completed or already-aborted stream needs no further action.
     }
