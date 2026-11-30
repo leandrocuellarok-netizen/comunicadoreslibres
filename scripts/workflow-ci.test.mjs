@@ -8,6 +8,10 @@ test('pull requests run the full build workflow', () => {
   assert.match(workflow, /^  pull_request:\n    branches: \[main\]$/m);
 });
 
+test('manual workflow dispatch is declared as a valid YAML event', () => {
+  assert.match(workflow, /^  workflow_dispatch:$/m);
+});
+
 test('pull request validation cannot deploy to GitHub Pages', () => {
   assert.match(workflow, /^  deploy:\n    if: \$\{\{ github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main' \}\}$/m);
 });
