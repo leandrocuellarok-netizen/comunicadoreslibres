@@ -84,9 +84,25 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: Refresh media radar from public RSS feeds
+      - name: Restore previous Google Trends snapshot
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/trends-history.json
+          key: trends-history-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            trends-history-
+
+      - name: Refresh Argentina trends
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: node scripts/update-media-radar.mjs
+
+      - name: Save Google Trends snapshot
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/trends-history.json
+          key: trends-history-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Build
         run: npm run build
