@@ -62,8 +62,9 @@ export function MediaRadarLive() {
         setData(payload);
         setError('');
       })
-      .catch(reason => {
-        if (reason?.name !== 'AbortError') setError('No se pudo consultar la última actualización del radar.');
+      .catch((reason: unknown) => {
+        if (reason && typeof reason === 'object' && 'name' in reason && reason.name === 'AbortError') return;
+        setError('No se pudo consultar la última actualización del radar.');
       });
     return () => controller.abort();
   }, []);
