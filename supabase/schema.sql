@@ -85,6 +85,9 @@ on storage.objects for select
 to anon, authenticated
 using (bucket_id = 'cl-article-images');
 
+-- Remove the legacy one-file anonymous upload exception; editor uploads use the authenticated policy below.
+drop policy if exists "Allow upload of syscom deepfake note image" on storage.objects;
+
 drop policy if exists "Authenticated editors can upload article images" on storage.objects;
 create policy "Authenticated editors can upload article images"
 on storage.objects for insert
