@@ -15,6 +15,42 @@ test('applies an uploaded image to the article that started the upload', () => {
     {
       ...current,
       image: 'https://example.test/new.webp',
+      imageAlt: '',
+      og_image: 'https://example.test/new.webp'
+    }
+  );
+});
+
+test('updates the social preview when it previously followed the cover image', () => {
+  const current = {
+    id: 'article-a',
+    image: 'https://example.test/old.jpg',
+    og_image: 'https://example.test/old.jpg'
+  };
+
+  assert.deepEqual(
+    applyUploadedImage(current, 'article-a', 'https://example.test/new.webp'),
+    {
+      ...current,
+      image: 'https://example.test/new.webp',
+      imageAlt: '',
+      og_image: 'https://example.test/new.webp'
+    }
+  );
+});
+
+test('preserves a deliberately separate social preview image', () => {
+  const current = {
+    id: 'article-a',
+    image: 'https://example.test/old.jpg',
+    og_image: 'https://example.test/social-card.png'
+  };
+
+  assert.deepEqual(
+    applyUploadedImage(current, 'article-a', 'https://example.test/new.webp'),
+    {
+      ...current,
+      image: 'https://example.test/new.webp',
       imageAlt: ''
     }
   );
