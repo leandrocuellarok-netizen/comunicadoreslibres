@@ -50,6 +50,13 @@ test('article and image writes are restricted to authenticated editor claims', (
   }
 });
 
+test('the canonical schema explicitly removes the legacy anonymous image-upload exception', () => {
+  assert.match(
+    schema,
+    /drop\\s+policy\\s+if\\s+exists\\s+"Allow upload of syscom deepfake note image"\\s+on\\s+storage\\.objects/i
+  );
+});
+
 test('public reads expose only published articles and public article images', () => {
   const articleRead = findPolicy('Public can read published articles', 'public.articles', 'select');
   assert.ok(articleRead);
