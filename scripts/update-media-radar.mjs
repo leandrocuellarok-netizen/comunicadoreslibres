@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 const feeds = [
   { source: 'La Nación', url: 'https://www.lanacion.com.ar/arc/outboundfeeds/rss/' },
   { source: 'Infobae', url: 'https://www.infobae.com/arc/outboundfeeds/rss/' },
-  { source: 'Página/12', url: 'https://www.pagina12.com.ar/rss/portada' },
+  { source: 'Página/12', url: 'https://www.pagina12.com.ar/arc/outboundfeeds/rss/portada' },
   { source: 'Ámbito', url: 'https://www.ambito.com/rss/pages/home.xml' },
 ];
 
