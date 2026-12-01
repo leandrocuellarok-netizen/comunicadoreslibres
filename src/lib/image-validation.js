@@ -20,3 +20,15 @@ export function hasSupportedImageSignature(mimeType, input) {
   }
   return false;
 }
+
+
+const IMAGE_EXTENSIONS = Object.freeze({
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/avif': 'avif'
+});
+
+export function imageExtensionForMimeType(mimeType) {
+  return IMAGE_EXTENSIONS[mimeType] ?? null;
+}
