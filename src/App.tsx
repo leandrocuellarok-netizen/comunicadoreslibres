@@ -62,7 +62,6 @@ const cities = [{name:'ARGENTINA',zone:'America/Argentina/Buenos_Aires'},{name:'
 function WorldClock(){const [now,setNow]=useState(new Date());useEffect(()=>{const id=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(id)},[]);return <section className="clock-panel"><div className="widget-title"><span>RELOJ INTERNACIONAL</span><small>HORARIOS EN TIEMPO REAL</small></div><div className="clock-grid">{cities.map(c=><div className="clock-city" key={c.name}><span>{c.name}</span><strong>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)}</strong><small>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,day:'2-digit',month:'short'}).format(now)}</small></div>)}</div></section>}
 type RadarItem = { term: string; note: string; url?: string; source?: string };
 type RadarLiveData = { updatedAt: string; windowStart: string; totalItems: number; politics: RadarItem[]; other: RadarItem[]; feeds: Array<{source:string;count:number;ok:boolean}> };
-const radarMainstream: RadarItem[] = [];
 const radarUndercovered = [
   { term:'INDEPENDENCIA JUDICIAL Y CONSEJO DE LA MAGISTRATURA', note:'Designación, disciplina y remoción de magistrados; composición, transparencia y funcionamiento del Consejo de la Magistratura. Seguir decisiones, expedientes y actores documentados.' },
   { term:'CORRUPCIÓN Y ORGANISMOS DE CONTROL', note:'Capacidad, autonomía y resultados de SIGEN, AGN, OA y UIF; auditorías, investigaciones, contrataciones públicas y seguimiento de responsabilidades institucionales.' },
@@ -71,7 +70,6 @@ const radarUndercovered = [
   { term:'SISTEMA PREVISIONAL, SALUD Y EDUCACIÓN', note:'Sostenibilidad previsional, cobertura y financiamiento sanitario, salarios y condiciones educativas; impacto concreto de las reformas sobre población y servicios.' },
   { term:'ECONOMÍA PRODUCTIVA FEDERAL', note:'Construcción, comercio, pesca e industria fuera del AMBA: empleo, inversión, costos, exportaciones, proveedores PyME y diferencias territoriales.' }
 ];
-const radarStreaming: RadarItem[] = [];
 function RadarLane({number,title,subtitle,items,kind}:{number:string;title:string;subtitle:string;items:RadarItem[];kind:string}) {
   return <section className={"radar-lane " + kind} aria-label={title}>
     <div className="radar-lane-title"><span className="radar-lane-number">{number}</span><div><h3>{title}</h3><p>{subtitle}</p></div><span className="radar-lane-count">{items.length} EJES</span></div>
