@@ -629,3 +629,14 @@ nav button,
   .radar-subscribe-field button { width: 100%; }
   .radar-subscribe-credit { grid-column: 1; }
 }
+
+.radar-subscribe-capacity {
+  display: inline-flex;
+  margin: 0 0 14px;
+  padding: 6px 9px;
+  color: #f1d8aa;
+  border: 1px solid rgba(223,193,142,.5);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
