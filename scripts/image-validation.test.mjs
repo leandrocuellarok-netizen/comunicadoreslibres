@@ -20,3 +20,18 @@ test('rejects spoofed MIME types and content that is not an image', () => {
   assert.equal(hasSupportedImageSignature('image/avif', bytes([0, 1, 2, 3, 4, 5])), false);
   assert.equal(hasSupportedImageSignature('image/svg+xml', html), false);
 });
+
+
+test('maps supported image MIME types to matching static asset extensions', async () => {
+  const { imageExtensionForMimeType } = await import('../src/lib/image-validation.js');
+  assert.equal(imageExtensionForMimeType('image/jpeg'), 'jpg');
+  assert.equal(imageExtensionForMimeType('image/png'), 'png');
+  assert.equal(imageExtensionForMimeType('image/webp'), 'webp');
+  assert.equal(imageExtensionForMimeType('image/avif'), 'avif');
+});
+
+test('does not assign a misleading extension to unsupported image MIME types', async () => {
+  const { imageExtensionForMimeType } = await import('../src/lib/image-validation.js');
+  assert.equal(imageExtensionForMimeType('image/gif'), null);
+  assert.equal(imageExtensionForMimeType('image/svg+xml'), null);
+});
