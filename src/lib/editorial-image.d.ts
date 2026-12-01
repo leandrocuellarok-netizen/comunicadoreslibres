@@ -5,5 +5,6 @@ export function applyUploadedImage<T extends {
 }>(
   current: T,
   expectedArticleId: string,
-  imageUrl: string
+  imageUrl: string,
+  imageAltAtUploadStart?: string
 ): T;

@@ -69,3 +69,39 @@ test('does not attach a late upload to a different article selected meanwhile', 
     newlySelectedArticle
   );
 });
+
+test('preserves alt text entered while the image is uploading', () => {
+  const current = {
+    id: 'article-a',
+    image: 'https://example.test/old.jpg',
+    imageAlt: 'A red bicycle beside a tree'
+  };
+
+  assert.deepEqual(
+    applyUploadedImage(current, 'article-a', 'https://example.test/new.webp', 'Old description'),
+    {
+      ...current,
+      image: 'https://example.test/new.webp',
+      imageAlt: 'A red bicycle beside a tree',
+      og_image: 'https://example.test/new.webp'
+    }
+  );
+});
+
+test('preserves an intentional empty alt text entered while the image is uploading', () => {
+  const current = {
+    id: 'article-a',
+    image: 'https://example.test/old.jpg',
+    imageAlt: ''
+  };
+
+  assert.deepEqual(
+    applyUploadedImage(current, 'article-a', 'https://example.test/new.webp', 'Old description'),
+    {
+      ...current,
+      image: 'https://example.test/new.webp',
+      imageAlt: '',
+      og_image: 'https://example.test/new.webp'
+    }
+  );
+});
