@@ -59,28 +59,28 @@ const read = (): Article[] => { try { const v = localStorage.getItem('cl_article
 const cities = [{name:'ARGENTINA',zone:'America/Argentina/Buenos_Aires'},{name:'VENEZUELA',zone:'America/Caracas'},{name:'MÉXICO',zone:'America/Mexico_City'},{name:'EE.UU.',zone:'America/New_York'},{name:'CHINA',zone:'Asia/Shanghai'},{name:'FRANCIA',zone:'Europe/Paris'}];
 function WorldClock(){const [now,setNow]=useState(new Date());useEffect(()=>{const id=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(id)},[]);return <section className="clock-panel"><div className="widget-title"><span>RELOJ INTERNACIONAL</span><small>HORARIOS EN TIEMPO REAL</small></div><div className="clock-grid">{cities.map(c=><div className="clock-city" key={c.name}><span>{c.name}</span><strong>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)}</strong><small>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,day:'2-digit',month:'short'}).format(now)}</small></div>)}</div></section>}
 const radarMainstream = [
-  { term:'FALLO DEL TRIBUNAL DEL MAR POR MALVINAS', note:'El rechazo al pedido argentino reabrió el debate sobre la estrategia diplomática y petrolera · Clarín / La Nación / Perfil' },
-  { term:'LEY MALVINAS Y SESIONES EXTRAORDINARIAS', note:'El Gobierno busca acelerar el tratamiento legislativo tras el fallo · Clarín / La Nación' },
-  { term:'MILEI Y LULA: TENSIÓN DIPLOMÁTICA', note:'Cruces presidenciales y expectativas ante la próxima cumbre del Mercosur · Página/12 / La Nación' },
-  { term:'TEMARIO DE LAS EXTRAORDINARIAS', note:'El Ejecutivo convocó al Congreso para tratar once iniciativas · El Cronista / Infobae / Ámbito' },
-  { term:'PROTESTA DE ATE Y DESPIDOS ESTATALES', note:'La convocatoria al molinetazo puso en agenda los contratos no renovados y el acceso a edificios públicos · Clarín' },
-  { term:'PAMI Y PRESTACIONES DE SALUD', note:'La nueva conducción enfrenta cuestionamientos por la situación financiera y la cobertura · Página/12' },
-  { term:'AFA Y NEGOCIOS DE ENTRADAS', note:'La participación de una firma vinculada a familiares de dirigentes quedó bajo escrutinio · Página/12' },
-  { term:'ELECCIONES EN ESPAÑA', note:'La disputa entre PP, Vox y PSOE concentra la atención internacional · Clarín / La Nación' },
-  { term:'ANSES Y JUBILACIÓN DE PRIVILEGIO', note:'La prestación otorgada al expresidente Alberto Fernández generó repercusiones · Clarín' },
-  { term:'REFORMA POLÍTICA Y REGLAS DE 2027', note:'La suspensión de las PASO y el debate sobre el sistema electoral siguen en el centro de la agenda · TN / Perfil' }
+  { term:'ARGENTINA LNG: MEGAPROYECTO ENERGÉTICO', note:'La firma del acuerdo de inversión de YPF y socios internacionales domina la agenda económica; cobertura sobre exportaciones, empleo y proveedores PyME · Clarín / Infobae / La Nación / Perfil / Ámbito' },
+  { term:'MALVINAS Y EL PROYECTO SEA LION', note:'El fallo del Tribunal del Mar, sus alcances jurídicos y el impacto sobre la explotación petrolera británica · Página/12 / Clarín / Infobae / Perfil' },
+  { term:'SESIONES EXTRAORDINARIAS: PRESUPUESTO 2027', note:'El temario de diciembre y la negociación por partidas, universidades, discapacidad y gobernadores · Página/12 / Cenital / La Nación / Infobae' },
+  { term:'REFORMA ELECTORAL Y SUSPENSIÓN DE LAS PASO', note:'La estrategia oficialista para modificar las reglas electorales de cara a 2027 · Página/12 / Cenital / Infobae' },
+  { term:'MERCADOS, RIESGO PAÍS Y RECESIÓN', note:'La evolución de bonos y acciones convive con señales de debilidad de la actividad y nuevas proyecciones privadas · Ámbito / La Nación / Infobae' },
+  { term:'COSTO DE VIDA Y AUMENTOS DE DICIEMBRE', note:'Tarifas, transporte, prepagas, alquileres y bonos previsionales en el centro de la cobertura de servicio · La Nación / Clarín / Ámbito' },
+  { term:'AFA: INVESTIGACIONES Y PATRIMONIO', note:'La cobertura judicial sobre propiedades y vínculos empresariales de dirigentes del fútbol · La Nación / Perfil / Ámbito' },
+  { term:'INDUSTRIA, PAUNY Y EMPLEO', note:'La crisis de una fábrica nacional de tractores y las tensiones por salarios y continuidad productiva · La Nación / Clarín' },
+  { term:'PARO AEROPORTUARIO Y CONFLICTO ESTATAL', note:'ATE-ANAC anunció medidas de fuerza y posibles demoras en vuelos durante diciembre · Perfil / La Nación' },
+  { term:'INTELIGENCIA ARTIFICIAL: TRABAJO Y CULTURA', note:'Debate por el impacto de la IA en la política, la programación y los derechos de artistas · Infobae / Clarín / Perfil' }
 ];
 const radarStreaming = [
-  { term:'SOBERANÍA Y ESTRATEGIA POR MALVINAS', note:'El fallo internacional, la respuesta diplomática y el debate sobre la Ley Malvinas · Eje de conversación política' },
-  { term:'MILEI, LULA Y EL MERCOSUR', note:'Tensión bilateral, alineamientos regionales y política exterior · Debate político digital' },
-  { term:'SESIONES EXTRAORDINARIAS', note:'Once iniciativas y negociaciones parlamentarias de cara al cierre del año · Agenda legislativa' },
-  { term:'DESPIDOS ESTATALES Y PROTESTA DE ATE', note:'Contratos no renovados, empleo público y conflicto sindical · Debate público' },
-  { term:'PAMI Y ACCESO A LA SALUD', note:'Prestaciones, financiamiento y responsabilidades de gestión · Agenda social' },
-  { term:'TRANSPARENCIA EN EL FÚTBOL', note:'AFA, comercialización de entradas y vínculos empresariales · Conversación deportiva y política' },
-  { term:'ELECCIONES ESPAÑOLAS Y DERECHA EUROPEA', note:'PP, Vox y PSOE: impacto regional y posicionamientos argentinos · Agenda internacional' },
-  { term:'REFORMA ELECTORAL 2027', note:'Suspensión de las PASO, Ficha Limpia y reglas de competencia · Debate institucional' },
-  { term:'PUBLICIDAD DE APUESTAS Y MENORES', note:'Regulación de plataformas, clubes e influencers · Debate sobre responsabilidad digital' },
-  { term:'UNIVERSIDADES Y PRESUPUESTO PÚBLICO', note:'Financiamiento educativo y prioridades del gasto estatal · Conversación política' }
+  { term:'ARGENTINA LNG: ¿OPORTUNIDAD O DEPENDENCIA?', note:'Debate sobre inversión extranjera, soberanía energética, infraestructura, empleo y participación de proveedores locales · Eje para contrastar en streams' },
+  { term:'MALVINAS: FALLO, SOBERANÍA Y PETRÓLEO', note:'Diferencias entre la lectura jurídica, la respuesta diplomática y el impacto económico del proyecto Sea Lion · Eje para contrastar en streams' },
+  { term:'PRESUPUESTO 2027 Y NEGOCIACIÓN POLÍTICA', note:'Universidades, discapacidad, provincias y prioridades fiscales durante las extraordinarias · Eje para contrastar en streams' },
+  { term:'PASO 2027 Y REGLAS ELECTORALES', note:'Gobernabilidad, internas partidarias y estrategia de oficialismo y oposición · Eje para contrastar en streams' },
+  { term:'RECESIÓN, SALARIOS Y CONSUMO', note:'Contraste entre indicadores financieros, actividad industrial y economía cotidiana · Eje para contrastar en streams' },
+  { term:'AFA Y CONTROL DE LOS NEGOCIOS DEL FÚTBOL', note:'Responsabilidades dirigenciales, investigaciones judiciales y transparencia institucional · Eje para contrastar en streams' },
+  { term:'EMPLEO PÚBLICO Y CONFLICTO SINDICAL', note:'Medidas de fuerza, despidos, servicios y negociación colectiva · Eje para contrastar en streams' },
+  { term:'PYMES Y CADENAS DE PROVEEDORES', note:'Financiamiento, plazos de pago y oportunidades reales alrededor de las grandes inversiones · Eje para contrastar en streams' },
+  { term:'INTELIGENCIA ARTIFICIAL Y DERECHOS DE AUTOR', note:'Uso de obras, empleo creativo, regulación y responsabilidades de las plataformas · Eje para contrastar en streams' },
+  { term:'DICIEMBRE: TARIFAS Y PODER ADQUISITIVO', note:'Aumentos, bonos, jubilaciones y capacidad de consumo de los hogares · Eje para contrastar en streams' }
 ];
 function RadarLane({number,title,subtitle,items,kind}:{number:string;title:string;subtitle:string;items:{term:string;note:string}[];kind:string}) {
   return <section className={"radar-lane " + kind} aria-label={title}>
@@ -92,19 +92,25 @@ function RadarLane({number,title,subtitle,items,kind}:{number:string;title:strin
     </div></div>
   </section>;
 }
+function radarWindowLabel(){
+  const end = new Date();
+  const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+  const format = new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});
+  return format.format(start).toUpperCase() + ' — ' + format.format(end).toUpperCase();
+}
 function MediaRadar(){
   return <section className="media-radar" aria-labelledby="media-radar-title">
     <div className="media-radar-frame">
       <div className="media-radar-header">
         <div className="media-radar-brandline"><span>VILANOVA AI SOLUTION</span><i>INTELIGENCIA MEDIÁTICA</i></div>
-        <div className="media-radar-headrow"><div><p className="media-radar-kicker">COMUNICADORES LIBRES · OBSERVATORIO DE AGENDA</p><h2 id="media-radar-title">RADAR DE MEDIOS</h2><p className="media-radar-subtitle">INICIATIVA DE VILANOVA GROUP</p></div><div className="media-radar-window"><span className="media-radar-live"><b></b> VENTANA ANALIZADA · 24 H</span><strong>28 NOV · 14:00 — 29 NOV · 14:00</strong><small>HORA ARGENTINA (UTC−3)</small></div></div>
+        <div className="media-radar-headrow"><div><p className="media-radar-kicker">COMUNICADORES LIBRES · OBSERVATORIO DE AGENDA</p><h2 id="media-radar-title">RADAR DE MEDIOS</h2><p className="media-radar-subtitle">INICIATIVA DE VILANOVA GROUP</p></div><div className="media-radar-window"><span className="media-radar-live"><b></b> VENTANA ANALIZADA · 24 H</span><strong>{radarWindowLabel()}</strong><small>HORA ARGENTINA (UTC−3)</small></div></div>
       </div>
       <div className="media-radar-body">
         <div className="media-radar-tracked"><b>CONGLOMERADOS OBSERVADOS</b><span>Grupo Clarín · Grupo América · Grupo Indalo · S.A. La Nación · Grupo Octubre · Editorial Perfil · TXH Medios</span></div>
         <RadarLane number="01" title="GRANDES MEDIOS" subtitle="Conglomerados, portales y señales informativas del período" items={radarMainstream} kind="radar-mainstream"/>
         <RadarLane number="02" title="STREAMS POLÍTICOS" subtitle="Actualidad, debate e ideología · Gelatina, Blender, Neura y Carajo" items={radarStreaming} kind="radar-streaming"/>
         <div className="media-radar-footer"><span>OBSERVACIÓN EDITORIAL · NO ES UN RANKING DE AUDIENCIA</span><div><a href="https://www.clarin.com/" target="_blank" rel="noreferrer">CLARÍN / TN</a><a href="https://www.americatv.com.ar/" target="_blank" rel="noreferrer">AMÉRICA / A24</a><a href="https://www.c5n.com/" target="_blank" rel="noreferrer">C5N / ÁMBITO</a><a href="https://www.lanacion.com.ar/" target="_blank" rel="noreferrer">LA NACIÓN</a><a href="https://www.cronista.com/" target="_blank" rel="noreferrer">EL CRONISTA</a><a href="https://www.pagina12.com.ar/" target="_blank" rel="noreferrer">PÁGINA|12</a><a href="https://www.perfil.com/" target="_blank" rel="noreferrer">PERFIL</a><a href="https://www.cronica.com.ar/" target="_blank" rel="noreferrer">CRÓNICA</a><a href="https://prim.profblu.com/c/gelatina" target="_blank" rel="noreferrer">GELATINA</a><a href="https://prim.profblu.com/c/blender" target="_blank" rel="noreferrer">BLENDER</a><a href="https://www.youtube.com/@NeuraMedia" target="_blank" rel="noreferrer">NEURA</a><a href="https://www.carajostream.tv/" target="_blank" rel="noreferrer">CARAJO</a></div></div>
-        <p className="media-radar-method">Ventana de análisis: 28/11/2026 14:00 a 29/11/2026 14:00, hora argentina. El carril de grandes medios reúne asuntos respaldados por titulares y publicaciones fechadas en el período. El carril de debate digital organiza ejes relevantes para el ecosistema de streams; no afirma un conteo de menciones ni sustituye la verificación de cada emisión. Orden editorial cualitativo: no es un ranking estadístico ni de audiencia.</p>
+        <p className="media-radar-method">Ventana móvil de 24 horas, hora argentina. El relevamiento del 1/12/2026 detecta convergencias en Argentina LNG, Malvinas, Presupuesto 2027 y reforma electoral. Se observan diferencias de encuadre: parte de la cobertura económica prioriza inversión y exportaciones; otras publicaciones ponen el foco en soberanía, condiciones fiscales, impacto social y negociación política. Los ejes de streams son líneas de seguimiento editorial, no un conteo de menciones ni una afirmación sobre emisiones concretas. Orden cualitativo: no es un ranking estadístico ni de audiencia. Fuentes de contraste: <a href="https://www.pagina12.com.ar/2026/11/30/el-ejecutivo-convoco-a-sesiones-extraordinarias-del-congreso-los-proyectos-que-incluyo/" target="_blank" rel="noreferrer">Página/12 · extraordinarias</a>, <a href="https://www.pagina12.com.ar/2026/11/28/el-tribunal-del-mar-rechazo-el-pedido-argentino-para-frenar-la-explotacion-petrolera-en-malvinas/" target="_blank" rel="noreferrer">Página/12 · Malvinas</a>, <a href="https://cenital.com/media-sancion-a-la-reforma-politica-y-es-ley-el-proyecto-para-prevenir-la-ludopatia/" target="_blank" rel="noreferrer">Cenital · Congreso y agenda pública</a> y <a href="https://cenital.com/sesiona-diputados-y-tambien-el-senado/" target="_blank" rel="noreferrer">Cenital · sesiones legislativas</a>.</p>
       </div>
     </div>
   </section>;
