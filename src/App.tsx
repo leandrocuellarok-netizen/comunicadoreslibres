@@ -156,7 +156,7 @@ function RadarSubscribe({ compact = false }: { compact?: boolean }) {
  };
  return <section id={compact ? undefined : 'radar-suscripcion'} className={`radar-subscribe ${compact ? 'radar-subscribe-compact' : ''}`} aria-labelledby={compact ? 'radar-subscribe-compact-title' : 'radar-subscribe-title'}>
   <div className="radar-subscribe-copy">
-   <p className="radar-subscribe-kicker">COMUNICADORES LIBRES · INFORME SEMANAL</p>
+   <p className="radar-subscribe-kicker">COMUNICADORES LIBRES · INFORME SEMANAL</p><span className="radar-subscribe-capacity">ETAPA INICIAL · 20 PERIODISTAS</span>
    <h2 id={compact ? 'radar-subscribe-compact-title' : 'radar-subscribe-title'}>{compact ? 'Prepará tu semana antes de que empiece.' : 'La semana empieza antes de que lleguen las noticias.'}</h2>
    <p>Un radar privado y gratuito para periodistas: agenda, tendencias, oportunidades, tecnología e IA, y temas importantes que dejaron de ocupar titulares.</p>
    {!compact && <ul><li>Qué temas pueden marcar la agenda.</li><li>Qué historias merecen volver a investigarse.</li><li>Qué herramientas y oportunidades conviene conocer.</li></ul>}
