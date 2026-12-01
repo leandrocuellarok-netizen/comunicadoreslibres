@@ -60,18 +60,9 @@ const importedArticles: Article[] = [
 const read = (): Article[] => { try { const v = localStorage.getItem('cl_articles'); const saved: Article[] = v ? JSON.parse(v) : []; const knownCmsIds = new Set(readKnownCmsArticleIds()); return [...saved.filter(a=>!isHiddenArticle(a)&&!knownCmsIds.has(a.id)&&a.id!=='t2'&&!seed.some(s=>s.id===a.id)&&!importedArticles.some(s=>s.id===a.id)), ...importedArticles.filter(a=>!isHiddenArticle(a)), ...seed.filter(a=>!isHiddenArticle(a))]; } catch { return [...importedArticles.filter(a=>!isHiddenArticle(a)),...seed.filter(a=>!isHiddenArticle(a))]; } };
 const cities = [{name:'ARGENTINA',zone:'America/Argentina/Buenos_Aires'},{name:'VENEZUELA',zone:'America/Caracas'},{name:'MÉXICO',zone:'America/Mexico_City'},{name:'EE.UU.',zone:'America/New_York'},{name:'CHINA',zone:'Asia/Shanghai'},{name:'FRANCIA',zone:'Europe/Paris'}];
 function WorldClock(){const [now,setNow]=useState(new Date());useEffect(()=>{const id=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(id)},[]);return <section className="clock-panel"><div className="widget-title"><span>RELOJ INTERNACIONAL</span><small>HORARIOS EN TIEMPO REAL</small></div><div className="clock-grid">{cities.map(c=><div className="clock-city" key={c.name}><span>{c.name}</span><strong>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now)}</strong><small>{new Intl.DateTimeFormat('es-AR',{timeZone:c.zone,day:'2-digit',month:'short'}).format(now)}</small></div>)}</div></section>}
-const radarMainstream = [
-  { term:'ARGENTINA LNG: MEGAPROYECTO ENERGÉTICO', note:'La firma del acuerdo de inversión de YPF y socios internacionales domina la agenda económica; cobertura sobre exportaciones, empleo y proveedores PyME · Clarín / Infobae / La Nación / Perfil / Ámbito' },
-  { term:'MALVINAS Y EL PROYECTO SEA LION', note:'El fallo del Tribunal del Mar, sus alcances jurídicos y el impacto sobre la explotación petrolera británica · Página/12 / Clarín / Infobae / Perfil' },
-  { term:'SESIONES EXTRAORDINARIAS: PRESUPUESTO 2027', note:'El temario de diciembre y la negociación por partidas, universidades, discapacidad y gobernadores · Página/12 / Cenital / La Nación / Infobae' },
-  { term:'REFORMA ELECTORAL Y SUSPENSIÓN DE LAS PASO', note:'La estrategia oficialista para modificar las reglas electorales de cara a 2027 · Página/12 / Cenital / Infobae' },
-  { term:'MERCADOS, RIESGO PAÍS Y RECESIÓN', note:'La evolución de bonos y acciones convive con señales de debilidad de la actividad y nuevas proyecciones privadas · Ámbito / La Nación / Infobae' },
-  { term:'COSTO DE VIDA Y AUMENTOS DE DICIEMBRE', note:'Tarifas, transporte, prepagas, alquileres y bonos previsionales en el centro de la cobertura de servicio · La Nación / Clarín / Ámbito' },
-  { term:'AFA: INVESTIGACIONES Y PATRIMONIO', note:'La cobertura judicial sobre propiedades y vínculos empresariales de dirigentes del fútbol · La Nación / Perfil / Ámbito' },
-  { term:'INDUSTRIA, PAUNY Y EMPLEO', note:'La crisis de una fábrica nacional de tractores y las tensiones por salarios y continuidad productiva · La Nación / Clarín' },
-  { term:'PARO AEROPORTUARIO Y CONFLICTO ESTATAL', note:'ATE-ANAC anunció medidas de fuerza y posibles demoras en vuelos durante diciembre · Perfil / La Nación' },
-  { term:'INTELIGENCIA ARTIFICIAL: TRABAJO Y CULTURA', note:'Debate por el impacto de la IA en la política, la programación y los derechos de artistas · Infobae / Clarín / Perfil' }
-];
+type RadarItem = { term: string; note: string; url?: string; source?: string };
+type RadarLiveData = { updatedAt: string; windowStart: string; totalItems: number; politics: RadarItem[]; other: RadarItem[]; feeds: Array<{source:string;count:number;ok:boolean}> };
+const radarMainstream: RadarItem[] = [];
 const radarUndercovered = [
   { term:'INDEPENDENCIA JUDICIAL Y CONSEJO DE LA MAGISTRATURA', note:'Designación, disciplina y remoción de magistrados; composición, transparencia y funcionamiento del Consejo de la Magistratura. Seguir decisiones, expedientes y actores documentados.' },
   { term:'CORRUPCIÓN Y ORGANISMOS DE CONTROL', note:'Capacidad, autonomía y resultados de SIGEN, AGN, OA y UIF; auditorías, investigaciones, contrataciones públicas y seguimiento de responsabilidades institucionales.' },
@@ -80,49 +71,49 @@ const radarUndercovered = [
   { term:'SISTEMA PREVISIONAL, SALUD Y EDUCACIÓN', note:'Sostenibilidad previsional, cobertura y financiamiento sanitario, salarios y condiciones educativas; impacto concreto de las reformas sobre población y servicios.' },
   { term:'ECONOMÍA PRODUCTIVA FEDERAL', note:'Construcción, comercio, pesca e industria fuera del AMBA: empleo, inversión, costos, exportaciones, proveedores PyME y diferencias territoriales.' }
 ];
-const radarStreaming = [
-  { term:'GELATINA · MILEI Y EL ESCENARIO POLÍTICO', note:'Tugo publicó “Milei respira tras un aluvión de buenas noticias” (30/11); Industria Nacional reunió a Pedro Rosemblat, Marcos Aramburu, Lía Copello y Matías Mowszet. Seguimiento: lectura del oficialismo y agenda política · Fuente: Prim' },
-  { term:'GELATINA · ESPAÑA Y LA ULTRADERECHA', note:'Demasiada Presión abordó el debut de la ultraderecha en el gobierno español (30/11), con Flor Halfon, Gabriela Vulcano y Diego Geddes · Fuente: Prim' },
-  { term:'BLENDER · LEY DE LUDOPATÍA Y PASO', note:'Qué Día! trató la ley de ludopatía, los “nepobabys” y la discusión sobre las PASO (27/11). Ejes: regulación, juventudes y reforma electoral · Fuente: Prim' },
-  { term:'BLENDER · RECESIÓN Y POLÍTICA ECONÓMICA', note:'Qué Día! puso en agenda la recesión, las declaraciones de Caputo y el debate público sobre la economía (25/11) · Fuente: Prim' },
-  { term:'CARAJO · MALVINAS Y DEFENSA', note:'Línea Roja abordó Malvinas y el gasto de defensa de Japón (27/11). Eje: soberanía, geopolítica y política exterior · Fuente: La Nueva Tele' },
-  { term:'CARAJO · RIESGO PAÍS, DÓLAR Y PASO', note:'La Misa trató la baja del riesgo país y del dólar, las PASO y la Boleta Única (27/11) · Fuente: La Nueva Tele' },
-  { term:'CARAJO · LUDOPATÍA Y MENORES', note:'La Fuerza abordó la ludopatía en menores y la responsabilidad por el problema (27/11) · Fuente: La Nueva Tele' },
-  { term:'CARAJO · CAMPAÑAS POLÍTICAS EN EL EXTERIOR', note:'Informe de Kalina publicó un segmento sobre una campaña contra Milei en el exterior (28/11). Se registra como enfoque editorial del canal, no como hecho corroborado por el Radar · Fuente: La Nueva Tele' },
-  { term:'NEURA · SIN REGISTRO TEMÁTICO VERIFICABLE', note:'No se encontró un registro público reciente y suficientemente detallado de emisiones para atribuirle temas concretos en esta ventana. Se mantiene en observación, sin completar con inferencias · Fuente: búsqueda pública' },
-  { term:'LECTURA COMPARADA · TEMAS QUE SE REPITEN', note:'En los registros revisados aparecen reforma electoral, economía, Malvinas, ludopatía y política internacional. La selección es cualitativa y no representa un conteo total de emisiones ni una medición de audiencia · Corte: 1/12/2026' }
-];
-function RadarLane({number,title,subtitle,items,kind}:{number:string;title:string;subtitle:string;items:{term:string;note:string}[];kind:string}) {
+const radarStreaming: RadarItem[] = [];
+function RadarLane({number,title,subtitle,items,kind}:{number:string;title:string;subtitle:string;items:RadarItem[];kind:string}) {
   return <section className={"radar-lane " + kind} aria-label={title}>
     <div className="radar-lane-title"><span className="radar-lane-number">{number}</span><div><h3>{title}</h3><p>{subtitle}</p></div><span className="radar-lane-count">{items.length} EJES</span></div>
     <div className="radar-marquee"><div className="radar-track">
       {[0,1].map(copy=><div className="radar-track-group" key={copy} aria-hidden={copy===1}>
-        {items.map((item,index)=><span className="radar-term" key={item.term}><b>{String(index+1).padStart(2,'0')}</b><strong>{item.term}</strong><small>{item.note}</small></span>)}
+        {items.map((item,index)=><span className="radar-term" key={item.term}><b>{String(index+1).padStart(2,'0')}</b><strong>{item.term}</strong><small>{item.note}</small>{item.url && <a href={item.url} target="_blank" rel="noreferrer" className="radar-term-source">{item.source || 'FUENTE'} ↗</a>}</span>)}
       </div>)}
     </div></div>
   </section>;
 }
-function radarWindowLabel(){
-  const end = new Date();
-  const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+function radarWindowLabel(updatedAt?: string){
+  const end = updatedAt ? new Date(updatedAt) : new Date();
+  const start = new Date(end.getTime() - 36 * 60 * 60 * 1000);
   const format = new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});
   return format.format(start).toUpperCase() + ' — ' + format.format(end).toUpperCase();
 }
 function MediaRadar(){
+  const [liveData,setLiveData] = useState<RadarLiveData | null>(null);
+  useEffect(()=>{
+    let active = true;
+    fetch('/data/radar-live.json',{cache:'no-store'})
+      .then(response=>{if(!response.ok) throw new Error('Radar feed unavailable'); return response.json();})
+      .then((data:RadarLiveData)=>{if(active && data && Array.isArray(data.politics) && Array.isArray(data.other)) setLiveData(data);})
+      .catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
+  const politics = liveData?.politics ?? [];
+  const other = liveData?.other ?? [];
+  const updatedLabel = liveData?.updatedAt ? new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(liveData.updatedAt)).toUpperCase() : 'ESPERANDO PRIMERA ACTUALIZACIÓN';
   return <section className="media-radar" aria-labelledby="media-radar-title">
     <div className="media-radar-frame">
       <div className="media-radar-header">
         <div className="media-radar-brandline"><span>VILANOVA AI SOLUTIONS</span><i>INTELIGENCIA MEDIÁTICA</i></div>
-        <div className="media-radar-headrow"><div><p className="media-radar-kicker">COMUNICADORES LIBRES · OBSERVATORIO DE AGENDA</p><h2 id="media-radar-title">RADAR DE MEDIOS</h2><p className="media-radar-subtitle">INICIATIVA DE VILANOVA GROUP®</p></div><div className="media-radar-window"><span className="media-radar-live"><b></b> VENTANA ANALIZADA · 24 H</span><strong>{radarWindowLabel()}</strong><small>HORA ARGENTINA (UTC−3)</small></div></div>
+        <div className="media-radar-headrow"><div><p className="media-radar-kicker">COMUNICADORES LIBRES · OBSERVATORIO DE AGENDA</p><h2 id="media-radar-title">RADAR DE MEDIOS</h2><p className="media-radar-subtitle">INICIATIVA DE VILANOVA GROUP®</p></div><div className="media-radar-window"><span className="media-radar-live"><b></b> VENTANA ANALIZADA · 36 H</span><strong>{radarWindowLabel(liveData?.updatedAt)}</strong><small>ACTUALIZADO · {updatedLabel} · ARGENTINA (UTC−3)</small></div></div>
       </div>
       <div className="media-radar-body">
-        <div className="media-radar-tracked"><b>CONGLOMERADOS OBSERVADOS</b><span>Grupo Clarín · Grupo América · Grupo Indalo · S.A. La Nación · Grupo Octubre · Editorial Perfil · TXH Medios</span></div>
-        <RadarLane number="01" title="GRANDES MEDIOS" subtitle="Conglomerados, portales y señales informativas del período" items={radarMainstream} kind="radar-mainstream"/>
-        <RadarLane number="02" title="STREAMS POLÍTICOS" subtitle="Actualidad, debate e ideología · Gelatina, Blender, Neura y Carajo" items={radarStreaming} kind="radar-streaming"/>
-        <RadarLane number="03" title="AGENDA SUBREPRESENTADA" subtitle="Problemas estructurales con menor presencia en la conversación mediática" items={radarUndercovered} kind="radar-undercovered"/>
-        <p className="media-radar-method-note">AGENDA SUBREPRESENTADA: selección editorial de asuntos estructurales para monitorear. Su inclusión no implica que estén ausentes de todos los medios ni constituye una medición estadística de cobertura; cada actualización deberá distinguir hechos verificados, denuncias, declaraciones y análisis.</p>
-        <div className="media-radar-footer"><span>OBSERVACIÓN EDITORIAL · NO ES UN RANKING DE AUDIENCIA</span><div><a href="https://www.clarin.com/" target="_blank" rel="noreferrer">CLARÍN / TN</a><a href="https://www.americatv.com.ar/" target="_blank" rel="noreferrer">AMÉRICA / A24</a><a href="https://www.c5n.com/" target="_blank" rel="noreferrer">C5N / ÁMBITO</a><a href="https://www.lanacion.com.ar/" target="_blank" rel="noreferrer">LA NACIÓN</a><a href="https://www.cronista.com/" target="_blank" rel="noreferrer">EL CRONISTA</a><a href="https://www.pagina12.com.ar/" target="_blank" rel="noreferrer">PÁGINA|12</a><a href="https://www.perfil.com/" target="_blank" rel="noreferrer">PERFIL</a><a href="https://www.cronica.com.ar/" target="_blank" rel="noreferrer">CRÓNICA</a><a href="https://prim.profblu.com/c/gelatina" target="_blank" rel="noreferrer">GELATINA</a><a href="https://prim.profblu.com/c/blender" target="_blank" rel="noreferrer">BLENDER</a><a href="https://www.youtube.com/@NeuraMedia" target="_blank" rel="noreferrer">NEURA</a><a href="https://www.carajostream.tv/" target="_blank" rel="noreferrer">CARAJO</a></div></div>
-        <p className="media-radar-method">Ventana móvil de 24 horas, hora argentina. El relevamiento del 1/12/2026 detecta convergencias en Argentina LNG, Malvinas, Presupuesto 2027 y reforma electoral. Se observan diferencias de encuadre: parte de la cobertura económica prioriza inversión y exportaciones; otras publicaciones ponen el foco en soberanía, condiciones fiscales, impacto social y negociación política. Los ejes de streams son líneas de seguimiento editorial, no un conteo de menciones ni una afirmación sobre emisiones concretas. Orden cualitativo: no es un ranking estadístico ni de audiencia. Fuentes de contraste: <a href="https://www.pagina12.com.ar/2026/11/30/el-ejecutivo-convoco-a-sesiones-extraordinarias-del-congreso-los-proyectos-que-incluyo/" target="_blank" rel="noreferrer">Página/12 · extraordinarias</a>, <a href="https://www.pagina12.com.ar/2026/11/28/el-tribunal-del-mar-rechazo-el-pedido-argentino-para-frenar-la-explotacion-petrolera-en-malvinas/" target="_blank" rel="noreferrer">Página/12 · Malvinas</a>, <a href="https://cenital.com/media-sancion-a-la-reforma-politica-y-es-ley-el-proyecto-para-prevenir-la-ludopatia/" target="_blank" rel="noreferrer">Cenital · Congreso y agenda pública</a> y <a href="https://cenital.com/sesiona-diputados-y-tambien-el-senado/" target="_blank" rel="noreferrer">Cenital · sesiones legislativas</a>.Fuentes para el carril de streams: <a href="https://prim.profblu.com/c/gelatina" target="_blank" rel="noreferrer">Gelatina · episodios</a>, <a href="https://prim.profblu.com/c/blender" target="_blank" rel="noreferrer">Blender · episodios</a> y <a href="https://lanuevatele.com.ar/carajo" target="_blank" rel="noreferrer">Carajo · emisiones</a>. </p>
+        <div className="media-radar-tracked"><b>FUENTES ABIERTAS MONITOREADAS</b><span>La Nación · Infobae · Página/12 · Ámbito · Selección automática por actualidad y relevancia temática</span></div>
+        {politics.length>0 ? <RadarLane number="01" title="POLÍTICA Y ECONOMÍA" subtitle="Noticias recientes detectadas en fuentes periodísticas abiertas" items={politics} kind="radar-mainstream"/> : <p className="media-radar-method-note">La actualización automática todavía no reunió noticias verificables para esta sección.</p>}
+        {other.length>0 ? <RadarLane number="02" title="SOCIEDAD, TECNOLOGÍA Y CULTURA" subtitle="Novedades recientes y temas de interés público" items={other} kind="radar-streaming"/> : <p className="media-radar-method-note">Esta sección se completará cuando las fuentes publiquen novedades dentro de la ventana observada.</p>}
+        <RadarLane number="03" title="AGENDA SUBREPRESENTADA" subtitle="Problemas estructurales que requieren seguimiento editorial" items={radarUndercovered} kind="radar-undercovered"/>
+        <p className="media-radar-method-note">METODOLOGÍA: recopilación automática de titulares y descripciones RSS, deduplicación y clasificación temática por reglas. La inclusión de una noticia no implica verificación independiente de su contenido ni medición estadística de cobertura. Consultá siempre la fuente original.</p>
+        <div className="media-radar-footer"><span>OBSERVACIÓN EDITORIAL · NO ES UN RANKING DE AUDIENCIA</span><div><a href="https://www.lanacion.com.ar/" target="_blank" rel="noreferrer">LA NACIÓN</a><a href="https://www.infobae.com/" target="_blank" rel="noreferrer">INFOBAE</a><a href="https://www.pagina12.com.ar/" target="_blank" rel="noreferrer">PÁGINA/12</a><a href="https://www.ambito.com/" target="_blank" rel="noreferrer">ÁMBITO</a></div></div>
       </div>
     </div>
   </section>;
