@@ -640,3 +640,16 @@ nav button,
   font-weight: 800;
   letter-spacing: .13em;
 }
+
+
+/* Editorial dashboard: live CMS counts, with explicit loading and error states. */
+.editorial-dashboard{margin:0 0 32px;padding:24px 28px;background:#e9dfd1;border-left:4px solid #a77a42}
+.editorial-dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.editorial-dashboard h2{font:700 28px/1.2 'Playfair Display';color:#641f32;margin:0}
+.editorial-sync{font:700 10px 'DM Sans';letter-spacing:.08em;color:#78634d}
+.editorial-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.editorial-stat{min-width:0;padding:16px;background:#fffdf8;border:1px solid #ded4c7}
+.editorial-stat span{display:block;font:700 9px/1.4 'DM Sans';letter-spacing:.12em;color:#8d633c}
+.editorial-stat strong{display:block;margin-top:8px;font:700 32px/1 'Playfair Display';font-variant-numeric:tabular-nums;color:#641f32}
+.editorial-dashboard-note{margin:16px 0 0;color:#5e5148;font-size:13px;line-height:1.6}
+@media(max-width:650px){.editorial-dashboard{padding:20px}.editorial-dashboard-heading{align-items:flex-start;flex-direction:column;gap:8px}.editorial-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-stat{padding:13px}.editorial-stat strong{font-size:28px}}
