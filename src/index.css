@@ -421,3 +421,44 @@ footer .institutional-card p{margin:.7rem 0 0;font:400 13px/1.6 'DM Sans',sans-s
 
 .prerendered-home-section { margin: 42px auto; }
 .prerendered-home-section > h2 { margin: 8px 0 22px; color: #641f32; font: 700 clamp(26px, 3.5vw, 38px)/1.15 'Playfair Display', serif; }
+
+/* Ajuste sutil de legibilidad: conserva la identidad editorial */
+.article .bodycopy,
+.prerendered-article p {
+  font-weight: 500;
+}
+
+.article .lead {
+  font-weight: 600;
+}
+
+.article-card p,
+.prerendered-card__copy > p:not(.prerendered-card__meta) {
+  font-weight: 500;
+}
+
+.prerendered-card__copy > p:not(.prerendered-card__meta) {
+  font-size: 15px;
+}
+
+nav button,
+.prerendered-header nav a {
+  font-weight: 600;
+}
+
+.eyebrow,
+.article .byline,
+.topline,
+.read,
+.prerendered-card__meta {
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .prerendered-article p {
+    font-size: 16px;
+  }
+  .prerendered-card__copy > p:not(.prerendered-card__meta) {
+    font-size: 15px;
+  }
+}
