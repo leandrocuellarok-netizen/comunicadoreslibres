@@ -57,6 +57,7 @@ for (const article of articles) {
   const title = article.seo_title || article.title;
   const description = article.seo_description || article.excerpt || article.title;
   let image = article.og_image || article.image || `${SITE}/comunicadores-libres.png`;
+  if (!/^https?:\/\//i.test(image)) image = `${SITE}/${String(image).replace(/^\/+/, '')}`;
   let articleImage = article.image || '';
   if (typeof article.image === 'string' && article.image.startsWith('data:image/')) {
     const match = article.image.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
@@ -130,6 +131,10 @@ for (const article of articles) {
     '<meta name="twitter:title" content="' + escapeHtml(title) + '" />\n' +
     '<meta name="twitter:description" content="' + escapeHtml(description) + '" />\n' +
     '<meta name="twitter:image" content="' + escapeHtml(image) + '" />\n' +
+    '<meta name="twitter:image:alt" content="' + escapeHtml(article.imageAlt || article.title) + '" />\n' +
+    '<meta property="og:image:alt" content="' + escapeHtml(article.imageAlt || article.title) + '" />\n' +
+    '<meta property="og:image:width" content="1200" />\n' +
+    '<meta property="og:image:height" content="630" />\n' +
     (published ? '<meta property="article:published_time" content="' + published + '" />\n' : '') +
     '<meta property="article:section" content="' + escapeHtml(article.category) + '" />';
   html = html.replace('</head>', socialMetadata + '\n  </head>');
