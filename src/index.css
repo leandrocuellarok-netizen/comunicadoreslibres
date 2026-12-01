@@ -462,3 +462,170 @@ nav button,
     font-size: 15px;
   }
 }
+
+
+/* Radar semanal: captación privada de suscriptores */
+.radar-subscribe {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
+  gap: 28px 42px;
+  align-items: center;
+  width: min(100% - 40px, 1180px);
+  margin: 34px auto 42px;
+  padding: clamp(24px, 4vw, 46px);
+  overflow: hidden;
+  color: #f5eee5;
+  background: linear-gradient(125deg, #101b30 0%, #19283d 62%, #3b1c2a 100%);
+  border: 1px solid rgba(218, 190, 145, .38);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, .13);
+}
+.radar-subscribe::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #d2ad70;
+}
+.radar-subscribe-copy,
+.radar-subscribe-action { min-width: 0; }
+.radar-subscribe-kicker {
+  margin: 0 0 12px;
+  color: #dfc18e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .19em;
+  line-height: 1.5;
+}
+.radar-subscribe h2 {
+  max-width: 720px;
+  margin: 0 0 14px;
+  color: #fff8ef;
+  font: 700 clamp(28px, 4vw, 46px)/1.08 'Playfair Display', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.radar-subscribe-copy > p:not(.radar-subscribe-kicker) {
+  max-width: 720px;
+  margin: 0 0 13px;
+  color: #e1d8ce;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.radar-subscribe-copy ul {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0;
+  padding-left: 19px;
+  color: #eee3d6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.radar-subscribe-copy .radar-subscribe-schedule {
+  margin: 16px 0 0;
+  color: #e3c68f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.radar-subscribe-action form { display: grid; gap: 9px; }
+.radar-subscribe-action label {
+  color: #f0dfc7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.radar-subscribe-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radar-subscribe-field input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: #182234;
+  background: #fffaf3;
+  border: 1px solid #d9c8b0;
+  border-radius: 2px;
+  font-size: 14px;
+}
+.radar-subscribe-field input:focus {
+  outline: 2px solid #d2ad70;
+  outline-offset: 2px;
+}
+.radar-subscribe-field button {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 12px 18px;
+  color: #1a2434;
+  background: #dfc18e;
+  border: 1px solid #dfc18e;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.radar-subscribe-field button:hover:not(:disabled) {
+  color: #fff;
+  background: #7b3045;
+  border-color: #7b3045;
+}
+.radar-subscribe-field button:disabled { opacity: .65; cursor: wait; }
+.radar-subscribe-privacy {
+  margin: 11px 0 0;
+  color: #c8c2bb;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.radar-subscribe-message {
+  margin: 12px 0 0;
+  color: #f6e5c6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.radar-subscribe-message.error,
+.radar-subscribe-message.capacity { color: #ffc0bc; }
+.radar-subscribe-message.success { color: #b9e6c9; }
+.radar-subscribe-credit {
+  grid-column: 1 / -1;
+  padding-top: 15px;
+  color: #c9bda9;
+  border-top: 1px solid rgba(255,255,255,.14);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.radar-subscribe-credit strong { color: #e6ca99; }
+.radar-subscribe-compact {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  gap: 18px 28px;
+  margin-top: 28px;
+  margin-bottom: 32px;
+  padding: 24px 28px;
+}
+.radar-subscribe-compact h2 { font-size: clamp(23px, 3vw, 31px); }
+.radar-subscribe-compact .radar-subscribe-copy > p:not(.radar-subscribe-kicker) {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.radar-subscribe-compact .radar-subscribe-schedule { font-size: 10px; }
+.radar-subscribe-compact .radar-subscribe-credit { font-size: 9px; }
+@media (max-width: 760px) {
+  .radar-subscribe,
+  .radar-subscribe.radar-subscribe-compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    width: min(100% - 28px, 620px);
+    margin: 24px auto 30px;
+    padding: 24px 20px;
+  }
+  .radar-subscribe h2 { font-size: clamp(27px, 8vw, 36px); }
+  .radar-subscribe-compact h2 { font-size: 27px; }
+  .radar-subscribe-field { flex-direction: column; }
+  .radar-subscribe-field input,
+  .radar-subscribe-field button { width: 100%; }
+  .radar-subscribe-credit { grid-column: 1; }
+}
