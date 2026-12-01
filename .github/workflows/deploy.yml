@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '0 10,18 * * *' # 07:00 y 15:00 en Argentina (UTC-3)
   push:
     branches: [main]
   workflow_dispatch:
@@ -47,6 +47,9 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+      - name: Refresh public media radar from RSS (no paid AI/API)
+        run: node scripts/update-media-radar.mjs
 
       - name: Build
         run: npm run build
