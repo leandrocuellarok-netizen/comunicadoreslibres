@@ -15,9 +15,25 @@ create table if not exists public.articles (
   "imageAlt" text,
   "imageCredit" text,
   sources jsonb not null default '[]'::jsonb,
+  seo_title text,
+  seo_description text,
+  slug text,
+  keywords text[] not null default '{}'::text[],
+  og_image text,
+  geo_region text,
+  geo_place text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Keep databases created from earlier versions compatible with the editorial upsert payload.
+alter table public.articles add column if not exists seo_title text;
+alter table public.articles add column if not exists seo_description text;
+alter table public.articles add column if not exists slug text;
+alter table public.articles add column if not exists keywords text[] not null default '{}'::text[];
+alter table public.articles add column if not exists og_image text;
+alter table public.articles add column if not exists geo_region text;
+alter table public.articles add column if not exists geo_place text;
 
 alter table public.articles enable row level security;
 
