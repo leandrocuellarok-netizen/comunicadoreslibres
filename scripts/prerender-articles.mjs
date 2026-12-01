@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { normalizeArticleSources } from '../src/lib/article-sources.js';
+import { imageExtensionForMimeType } from '../src/lib/image-validation.js';
 
 // Ensure embedded editorial images are emitted as local assets during each clean deployment.
 const SITE = 'https://libres.sbs';
@@ -60,13 +61,15 @@ for (const article of articles) {
   if (typeof article.image === 'string' && article.image.startsWith('data:image/')) {
     const match = article.image.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
     if (match) {
-      const extension = match[1] === 'image/webp' ? 'webp' : match[1] === 'image/png' ? 'png' : 'jpg';
-      const filename = `${slug}.${extension}`;
-      await fs.mkdir(path.join('dist', 'images'), { recursive: true });
-      await fs.writeFile(path.join('dist', 'images', filename), Buffer.from(match[2], 'base64'));
-      image = `${SITE}/images/${filename}`;
-      articleImage = `/images/${filename}`;
-      article.image = articleImage;
+      const extension = imageExtensionForMimeType(match[1]);
+      if (extension) {
+        const filename = `${slug}.${extension}`;
+        await fs.mkdir(path.join('dist', 'images'), { recursive: true });
+        await fs.writeFile(path.join('dist', 'images', filename), Buffer.from(match[2], 'base64'));
+        image = `${SITE}/images/${filename}`;
+        articleImage = `/images/${filename}`;
+        article.image = articleImage;
+      }
     }
   }
   const canonical = url;
