@@ -25,6 +25,7 @@ assert.ok(articleSourcesSource.includes('export function normalizeArticleSources
 assert.ok(articleSourcesTypes.includes('normalizeArticleSources(sources: unknown): NormalizedArticleSource[]'), 'The shared source normalizer must expose a TypeScript declaration for strict client compilation');
 assert.ok(prerenderSource.includes("import { imageExtensionForMimeType } from '../src/lib/image-validation.js';") && prerenderSource.includes('imageExtensionForMimeType(match[1])') && imageValidationSource.includes("'image/avif': 'avif'"), 'Prerendered embedded images must retain their MIME-matched file extension, including AVIF');
 assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editorial route must be recognized from #/admin');
+assert.ok(appSource.includes('window.location.href=`/${sectionSlug}/${articleSlug(a)}/`'), 'Opening an article must navigate to its clean, crawlable static URL instead of a hash URL');
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
