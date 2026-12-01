@@ -54,7 +54,7 @@ assert.ok(appSource.includes("const input=e.currentTarget;const file=input.files
 assert.ok(appSource.includes("supabase.storage.from('cl-article-images').upload"), 'Article images must use the configured storage bucket');
 assert.ok(appSource.includes("import { hasSupportedImageSignature } from './lib/image-validation.js';") && appSource.includes('hasSupportedImageSignature(file.type,signature)'), 'Image uploads must verify file signatures before sending bytes to public storage');
 assert.ok(appSource.includes('const uploadTargetId=form.id;') && appSource.includes('applyUploadedImage(old,uploadTargetId,data.publicUrl)'), 'An asynchronous image upload must only update the article form that started it');
-assert.ok(appSource.includes('<button disabled={uploadingImage} onClick={()=>setForm(a)}>EDITAR</button>'), 'Article switching must be disabled while an image upload is in progress');
+assert.ok(appSource.includes("<button disabled={uploadingImage} onClick={()=>{setForm(a);setEditorialError('')}}>EDITAR</button>"), 'Article switching must remain disabled while an image upload is in progress and clear stale validation feedback');
 assert.doesNotMatch(appSource, /desde el CMS/i, 'The interface must not describe the integrated editorial panel as a CMS');
 assert.match(home, /<link rel="canonical" href="https:\/\/libres\.sbs\/"\s*\/>/, 'Homepage canonical must be present');
 
