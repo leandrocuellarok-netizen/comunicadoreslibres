@@ -8,7 +8,7 @@ const referralUrl = 'https://www.hostinger.com/ar?REFERRALCODE=VAELEANDRHPT';
 
 test('shows the Hostinger referral only in the Technology and AI section', () => {
   assert.ok(app.includes("section==='Ciencia, tecnología e IA'&&<section className=\"hostinger-referral\""));
-  assert.ok(app.includes('SUMATE A HOSTINGER CON NUESTRO ENLACE DE REFERIDO'));
+  assert.ok(app.includes('SUMATE A HOSTINGER CON NUESTRO PROGRAMA DE REFERIDOS'));
   assert.ok(app.includes('Enlace de referido: Comunicadores Libres podría recibir una comisión'));
   assert.equal(app.split(referralUrl).length - 1, 2);
 });
