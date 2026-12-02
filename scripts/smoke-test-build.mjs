@@ -24,7 +24,10 @@ assert.ok(prerenderSource.includes("import { normalizeArticleSources } from '../
 assert.ok(articleSourcesSource.includes('export function normalizeArticleSources'), 'The source normalizer must be available to both renderers');
 assert.ok(articleSourcesTypes.includes('normalizeArticleSources(sources: unknown): NormalizedArticleSource[]'), 'The shared source normalizer must expose a TypeScript declaration for strict client compilation');
 assert.ok(prerenderSource.includes("import { imageExtensionForMimeType } from '../src/lib/image-validation.js';") && prerenderSource.includes('imageExtensionForMimeType(match[1])') && imageValidationSource.includes("'image/avif': 'avif'"), 'Prerendered embedded images must retain their MIME-matched file extension, including AVIF');
-assert.ok(appSource.includes("const isAdminRoute=parts[0]==='admin'"), 'Editorial route must be recognized from #/admin');
+assert.ok(appSource.includes("import { resolveEditorialRoute } from './lib/editorial-route.js';"), 'The app must use the shared editorial route resolver');
+assert.ok(appSource.includes('resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths)'), 'Clean article URLs and hash routes must be resolved from the current location');
+assert.ok(appSource.includes("window.addEventListener('popstate',sync)"), 'Browser back and forward navigation must resynchronize the route');
+assert.ok(appSource.includes('routeArticlePending'), 'An unresolved direct article route must not fall through to the homepage');
 assert.ok(appSource.includes('window.location.href=`/${sectionSlug}/${articleSlug(a)}/`'), 'Opening an article must navigate to its clean, crawlable static URL instead of a hash URL');
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
