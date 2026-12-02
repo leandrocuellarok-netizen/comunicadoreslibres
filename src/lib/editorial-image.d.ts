@@ -8,3 +8,6 @@ export function applyUploadedImage<T extends {
   imageUrl: string,
   imageAltAtUploadStart?: string
 ): T;
+
+
+export function createImageObjectPath(fileName: string, uniqueId: string): string;
