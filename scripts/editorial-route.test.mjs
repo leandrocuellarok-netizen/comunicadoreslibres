@@ -66,3 +66,22 @@ test('the React app uses pathname routing and handles browser history changes', 
   assert.ok(app.includes("window.addEventListener('popstate',sync)"));
   assert.ok(app.includes('routeArticlePending'));
 });
+
+test('clean public article URLs are not rewritten into hash routes before hydration', () => {
+  const entry = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  assert.match(
+    entry,
+    /const hasPrerenderedPage = Boolean\(root\?\.querySelector\('\.prerendered-article, \.prerendered-category'\)\)/,
+    'Prerendered article and category pages must be detected before the interactive app starts'
+  );
+  assert.match(
+    entry,
+    /if \(root && !hasPrerenderedPage\)/,
+    'The client app must not replace static public article content during hydration'
+  );
+  assert.doesNotMatch(
+    entry,
+    /window\.location\.hash\s*=/,
+    'Clean public URLs must never be rewritten into hash routes at startup'
+  );
+});
