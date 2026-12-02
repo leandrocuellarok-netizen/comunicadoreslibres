@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { normalizeArticleSources } from '../src/lib/article-sources.js';
 import { imageExtensionForMimeType } from '../src/lib/image-validation.js';
+import { canonicalArticleCategory } from '../src/lib/article-category.js';
 
 // Ensure embedded editorial images are emitted as local assets during each clean deployment.
 const SITE = 'https://libres.sbs';
@@ -13,7 +14,7 @@ const CATEGORY_PATHS = {
   'Ciencia, tecnología e IA': 'ciencia-ia',
   'Empresas y negocios': 'empresas-negocios',
   'Economía y finanzas': 'economia-finanzas',
-  'Comunicación, medios y redes': 'comunicacion-medios'
+  'Libertad de expresión': 'comunicacion-medios'
 };
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, char => ({
@@ -29,7 +30,8 @@ const isHiddenArticle = article => HIDDEN_ARTICLE_IDS.has(article.id) ||
   (article.slug || slugify(article.title)) === 'contacto-prensa-juan-carlos-giordano';
 
 const articleUrl = article => {
-  const category = CATEGORY_PATHS[article.category] || slugify(article.category);
+  const categoryName = canonicalArticleCategory(article.category);
+  const category = CATEGORY_PATHS[categoryName] || slugify(categoryName);
   const slug = article.slug || slugify(article.title);
   return { category, slug, url: `${SITE}/${category}/${slug}/` };
 };
@@ -193,7 +195,7 @@ await fs.writeFile('dist/index.html', homeHtml, 'utf8');
 const categoryUrls = [];
 for (const [category, categoryPath] of Object.entries(CATEGORY_PATHS)) {
   const categoryArticles = articles
-    .filter(article => article.category === category)
+    .filter(article => canonicalArticleCategory(article.category) === category)
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const url = SITE + '/' + categoryPath + '/';
   const description = 'Noticias, análisis y actualidad sobre ' + category.toLowerCase() + ' en Comunicadores Libres.';
