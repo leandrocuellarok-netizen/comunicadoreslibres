@@ -9,7 +9,7 @@ const id = 'bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez-2026-12-02
 test('la investigación de Bariloche se publica con imagen, crédito, fuentes y SEO/GEO', () => {
   const start = editorial.indexOf('"id": "' + id + '"');
   assert.notEqual(start, -1, 'la nota debe existir en el catálogo editorial');
-  const end = editorial.indexOf('  },', start);
+  const end = editorial.indexOf('\n  },\n\n  {', start);
   const article = editorial.slice(start, end > start ? end : undefined);
   for (const value of [
     'Gwynnie Maiale Lopez comparte en Comunicadores Libres',
