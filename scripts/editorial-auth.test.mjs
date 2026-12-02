@@ -124,3 +124,10 @@ test('public article requests are restricted to published records while editors 
     'Non-editor sessions must request only published article records'
   );
 });
+
+
+test('editorial login fields have explicit visible labels associated with their inputs', () => {
+  const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(appSource, /<label htmlFor="editorial-email">Correo electrónico<\/label><input id="editorial-email" type="email"/);
+  assert.match(appSource, /<label htmlFor="editorial-password">Contraseña<\/label><input id="editorial-password" type="password"/);
+});
