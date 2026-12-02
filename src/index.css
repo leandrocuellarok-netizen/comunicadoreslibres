@@ -87,8 +87,8 @@ footer .recommended-card p{margin:.7rem 0 0;font:400 13px/1.6 'DM Sans',sans-ser
 .radar-lane-title p{margin:3px 0 0;color:#7e7064;font:500 10px 'DM Sans',sans-serif}
 .radar-lane-count{margin-left:auto;color:#a17a4b;font:700 8px 'DM Sans',sans-serif;letter-spacing:.16em}
 .radar-marquee{width:100%;overflow:hidden;border:1px solid #d3c3ac}
-.radar-track{display:flex;width:max-content;animation:media-radar-scroll 55s linear infinite}
-.radar-streaming .radar-track{animation-duration:62s}
+.radar-track{display:flex;width:max-content;animation:media-radar-scroll 110s linear infinite}
+.radar-streaming .radar-track{animation-duration:124s}
 .radar-marquee:hover .radar-track{animation-play-state:paused}
 .radar-track-group{display:flex;align-items:stretch;width:max-content}
 .radar-term{display:flex;align-items:center;gap:10px;min-width:290px;padding:15px 17px;border-right:1px solid rgba(215,183,127,.35);white-space:nowrap}
