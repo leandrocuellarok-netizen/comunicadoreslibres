@@ -119,8 +119,8 @@ test('editorial login is a native form and submits through the sign-in handler',
 test('public article requests are restricted to published records while editors can load drafts', () => {
   const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(
-    appSource.includes("const articleQuery=supabase.from('articles').select('*').order('date',{ascending:false});") &&
-    appSource.includes("const {data,error}=isEditor?await articleQuery:await articleQuery.eq('published',true);"),
-    'Non-editor sessions must request only published articles; editor sessions may load drafts'
+    appSource.includes("resolveCmsQuery(()=>{const articleQuery=supabase.from('articles').select('*').order('date',{ascending:false});") &&
+    appSource.includes("return isEditor?articleQuery:articleQuery.eq('published',true)});"),
+    'Non-editor sessions must request only published article records'
   );
 });
