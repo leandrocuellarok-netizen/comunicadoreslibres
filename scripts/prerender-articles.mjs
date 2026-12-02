@@ -103,6 +103,10 @@ for (const article of articles) {
   const sourceLinks = normalizedSources.length
     ? `<section><h2>Fuentes</h2><ul>${normalizedSources.map(source => `<li><a href="${escapeHtml(source.url)}" rel="nofollow noopener">${escapeHtml(source.title)}</a></li>`).join('')}</ul></section>`
     : '';
+  const articleVideo = article.id === 'argentina-azul-traboulsi-gabriel-pollio-desarrollo-federal'
+    ? `<section class="article-video"><h2>El episodio en video</h2><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/TiR3hquQNp4?rel=0" title="Jorge Macri, cuestionado por estudiantes terciarios durante una presentación educativa" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=TiR3hquQNp4" target="_blank" rel="noopener noreferrer">Ver el video original en YouTube ↗</a></p></section>`
+    : '';
+
   const articleHtml = `<div id="root"><main class="prerendered-article">
     <header class="prerendered-header">
       <a class="prerendered-brand" href="/">COMUNICADORES <i>LIBRES</i></a>
