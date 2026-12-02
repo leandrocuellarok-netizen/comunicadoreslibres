@@ -24,6 +24,20 @@ test('resolves a clean category URL without selecting an article', () => {
   );
 });
 
+test('preserves a clean article route when the URL contains an ordinary fragment', () => {
+  assert.deepEqual(
+    resolveEditorialRoute('/agenda/nota-de-prueba/', '#fuentes', sectionPaths),
+    { admin: false, section: 'Agenda política', articleSlug: 'nota-de-prueba' }
+  );
+});
+
+test('preserves a clean category route when the URL contains an ordinary fragment', () => {
+  assert.deepEqual(
+    resolveEditorialRoute('/ciencia-ia/', '#contacto', sectionPaths),
+    { admin: false, section: 'Ciencia, tecnología e IA', articleSlug: '' }
+  );
+});
+
 test('preserves the hash-based editorial admin route', () => {
   assert.deepEqual(
     resolveEditorialRoute('/agenda/nota-de-prueba/', '#/admin', sectionPaths),
