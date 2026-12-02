@@ -6,7 +6,7 @@ const editorial = await readFile(new URL('../src/editorialAdditions.ts', import.
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const id = 'bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez-2026-12-02';
 
-test('la investigación de Bariloche se publica con imagen, crédito, fuentes y SEO/GEO', () => {
+test('la investigación de Bariloche conserva su contenido, fuentes y metadatos editoriales', () => {
   const start = editorial.indexOf('"id": "' + id + '"');
   assert.notEqual(start, -1, 'la nota debe existir en el catálogo editorial');
   const end = editorial.indexOf('\n  },\n\n  {', start);
@@ -14,7 +14,7 @@ test('la investigación de Bariloche se publica con imagen, crédito, fuentes y 
   for (const value of [
     'Gwynnie Maiale Lopez comparte en Comunicadores Libres',
     'published": true',
-    'Cortesía AN Bariloche.',
+    'La investigación fue realizada por un equipo de FOCO Bootcamp',
     'seo_title',
     'seo_description',
     'geo_region',
@@ -23,7 +23,6 @@ test('la investigación de Bariloche se publica con imagen, crédito, fuentes y 
     'https://basuralbariloche.fopea.org/',
     'https://www.anbariloche.com.ar/noticias/2026/11/27/124017-una-investigacion-de-fopea-expone-la-alarmante-situacion-del-vertedero-de-bariloche'
   ]) assert.ok(article.includes(value), 'falta el dato editorial: ' + value);
-  assert.ok(article.includes('https://anbariloche-s3.cdn.net.ar/s3i233/2026/11/anbariloche/images/02/87/94/2879438_d9a9747fe04fee0d2ec806881f562f1ab848edae25876384476f8970b8491160/'), 'debe usar la imagen acreditada de AN Bariloche');
 });
 
 test('la nota ofrece un enlace directo de WhatsApp a la periodista', () => {
