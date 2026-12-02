@@ -662,3 +662,17 @@ nav button,
 .editorial-stat strong{display:block;margin-top:8px;font:700 32px/1 'Playfair Display';font-variant-numeric:tabular-nums;color:#641f32}
 .editorial-dashboard-note{margin:16px 0 0;color:#5e5148;font-size:13px;line-height:1.6}
 @media(max-width:650px){.editorial-dashboard{padding:20px}.editorial-dashboard-heading{align-items:flex-start;flex-direction:column;gap:8px}.editorial-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-stat{padding:13px}.editorial-stat strong{font-size:28px}}
+
+
+/* Referencia comercial a Hostinger: enlace de referido, sin sugerir patrocinio. */
+.hostinger-referral{max-width:920px;margin:42px auto 18px;padding:25px 28px;background:#fffdf8;border:1px solid #ded4c7;border-left:3px solid #673de6}
+.hostinger-referral-wordmark{display:inline-block;color:#211c1b;font:800 13px 'DM Sans',sans-serif;letter-spacing:.1em}
+.hostinger-referral-wordmark sup,.hostinger-footer-referral sup{font-size:8px;vertical-align:super}
+.hostinger-referral h2{max-width:620px;margin:10px 0;font:700 clamp(22px,3vw,30px)/1.2 'Playfair Display',Georgia,serif;color:#641f32}
+.hostinger-referral p:not(.eyebrow){max-width:650px;margin:8px 0 16px;color:#62564e;font-size:13px;line-height:1.65}
+.hostinger-referral a{display:inline-block;color:#4d2ab5;font:700 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-underline-offset:4px}
+.hostinger-referral small{display:block;margin-top:12px;color:#81766d;font-size:10px;line-height:1.5}
+.hostinger-footer-referral{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;color:#c8bba9;text-decoration:none;font:700 9px 'DM Sans',sans-serif;letter-spacing:.06em;opacity:.82}
+footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;text-underline-offset:3px}
+.hostinger-footer-referral span{font:400 9px 'DM Sans',sans-serif;color:inherit}
+@media(max-width:650px){.hostinger-referral{margin:30px 0 12px;padding:21px 18px}.hostinger-referral a{line-height:1.6}}
