@@ -63,6 +63,9 @@ const findArticle = category => sitemapUrls.find(url => {
   return segments.length === 2 && segments[0] === category;
 });
 const apanneArticlePath = '/agenda/discapacidad-apanne-lla-escobar-milei/';
+const barilocheArticlePath = '/agenda/bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez/';
+const barilocheArticleUrl = canonical(barilocheArticlePath);
+assert.ok(sitemapUrls.includes(barilocheArticleUrl), 'Sitemap must include the newly published Bariloche investigation');
 const apanneArticleUrl = canonical(apanneArticlePath);
 assert.ok(sitemapUrls.includes(apanneArticleUrl), 'Sitemap must include the published APANNE article');
 const agendaArticle = findArticle('agenda');
@@ -77,6 +80,7 @@ const routeChecks = [
   { name: 'Ciencia e IA category', path: '/ciencia-ia/', type: 'category', expectEmpty: !scienceArticle },
   { name: 'Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
   { name: 'APANNE article direct', path: apanneArticlePath, type: 'article', titleContains: 'La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar', contains: 'APANNE' },
+  { name: 'Bariloche article direct', path: barilocheArticlePath, type: 'article', titleContains: 'Gwynnie Maiale Lopez comparte en Comunicadores Libres: Bariloche, la crisis ambiental detrás del paraíso turístico', contains: 'Cortesía AN Bariloche' },
   { name: 'Agenda article direct', path: new URL(agendaArticle).pathname, type: 'article' },
   { name: 'Agenda article refresh', path: new URL(agendaArticle).pathname, type: 'article' },
   { name: 'Empresas y negocios article', path: new URL(businessArticle).pathname, type: 'article' }

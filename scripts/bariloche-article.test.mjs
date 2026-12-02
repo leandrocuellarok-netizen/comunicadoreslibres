@@ -31,3 +31,11 @@ test('la nota ofrece un enlace directo de WhatsApp a la periodista', () => {
   assert.ok(app.includes('https://wa.me/5492664338135'));
   assert.ok(app.includes('Contactar a Gwynnie Maiale Lopez por WhatsApp'));
 });
+
+
+test('la verificación pública incluye la ruta directa de Bariloche en el sitemap', async () => {
+  const smoke = await readFile(new URL('./smoke-test-live.mjs', import.meta.url), 'utf8');
+  assert.ok(smoke.includes("/agenda/bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez/"));
+  assert.ok(smoke.includes('Sitemap must include the newly published Bariloche investigation'));
+  assert.ok(smoke.includes('Bariloche article direct'));
+});
