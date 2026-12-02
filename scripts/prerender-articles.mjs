@@ -45,6 +45,7 @@ const response = await fetch(
   { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
 );
 if (!response.ok) throw new Error(`Supabase articles query failed: ${response.status} ${await response.text()}`);
+// Rebuild public article routes from the current published CMS records on every deployment.
 const articles = (await response.json()).filter(article => !isHiddenArticle(article));
 const baseHtml = await fs.readFile('dist/index.html', 'utf8');
 const generatedUrls = [];
