@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const schema = readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-const payload = app.match(/const payload=\{([\s\S]*?)\};const \{error\}=await supabase\.from\('articles'\)\.upsert\(payload\)/);
+const payload = app.match(/const payload=\{([\s\S]*?)\};const \{error\}=await resolveEditorialMutation\(\(\)=>supabase\.from\('articles'\)\.upsert\(payload\)\)/);
 
 const persistedFields = ['seo_title', 'seo_description', 'slug', 'keywords', 'og_image', 'geo_region', 'geo_place'];
 
