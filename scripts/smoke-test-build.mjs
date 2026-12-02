@@ -28,7 +28,8 @@ assert.ok(appSource.includes("import { resolveEditorialRoute } from './lib/edito
 assert.ok(appSource.includes('resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths)'), 'Clean article URLs and hash routes must be resolved from the current location');
 assert.ok(appSource.includes("window.addEventListener('popstate',sync)"), 'Browser back and forward navigation must resynchronize the route');
 assert.ok(appSource.includes('routeArticlePending'), 'An unresolved direct article route must not fall through to the homepage');
-assert.ok(appSource.includes('window.location.href=`/${sectionSlug}/${articleSlug(a)}/`'), 'Opening an article must navigate to its clean, crawlable static URL instead of a hash URL');
+assert.ok(appSource.includes('const openArticle=(a:Article)=>{const sectionSlug=getArticleCategoryPath(a.category,sectionPaths,slugify);window.location.hash=`#/${sectionSlug}/${articleSlug(a)}`;}'), 'Opening an article must use the supported hash-based route');
+assert.ok(appSource.includes('resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths)'), 'Hash-based article navigation must resolve through the shared route resolver');
 assert.ok(appSource.includes("window.location.hash='#/admin'"), 'Editorial access must navigate to the persistent #/admin route');
 assert.ok(appSource.includes("const isEditor = session?.user?.app_metadata?.role === 'editor'"), 'Editorial controls must depend on the editor app_metadata role');
 assert.ok(appSource.includes('const persistArticle=async(item:Article)=>{if(!isEditor)'), 'Article persistence must reject non-editors');
