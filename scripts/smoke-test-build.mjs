@@ -52,7 +52,8 @@ assert.ok(appSource.includes('const deleteArticle=async(id:string)=>{if(!isEdito
 assert.ok(appSource.includes('const uploadArticleImage=async(file:File)=>{if(!isEditor)'), 'Image uploads must reject non-editors');
 assert.ok(appSource.includes('file.size>8*1024*1024'), 'Image uploads must enforce the 8 MB limit');
 assert.ok(appSource.includes("const input=e.currentTarget;const file=input.files?.[0];input.value='';if(file)void uploadArticleImage(file)"), 'Image picker must reset after selection so the same file can be retried');
-assert.ok(appSource.includes("supabase.storage.from('cl-article-images').upload"), 'Article images must use the configured storage bucket');
+assert.ok(appSource.includes("const storage=supabase.storage.from('cl-article-images');") && appSource.includes('storage.upload(path,file)'), 'Article images must use the configured storage bucket');
+assert.ok(appSource.includes('await verifyUploadedPublicImage(data.publicUrl,file.type,path,storage)') && appSource.includes('if(!verification.verified)'), 'Uploaded images must be publicly verified before they are attached to an article');
 assert.ok(appSource.includes("import { hasSupportedImageSignature } from './lib/image-validation.js';") && appSource.includes('hasSupportedImageSignature(file.type,signature)'), 'Image uploads must verify file signatures before sending bytes to public storage');
 assert.ok(appSource.includes("const uploadTargetId=form.id;const imageAltAtUploadStart=form.imageAlt??'';") && appSource.includes('applyUploadedImage(old,uploadTargetId,data.publicUrl,imageAltAtUploadStart)'), 'An asynchronous image upload must update only its originating article and preserve alt text edited during the upload');
 assert.ok(appSource.includes("const saveInProgress=useRef(false);") && appSource.includes('const save=()=>runExclusive(saveInProgress,async()=>{'), 'Editorial saves must ignore overlapping submissions');
