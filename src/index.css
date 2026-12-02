@@ -640,3 +640,13 @@ nav button,
   font-weight: 800;
   letter-spacing: .13em;
 }
+
+
+/* Keyboard accessibility: keep focus visible across public and editorial controls. */
+.site :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid #641f32;
+  outline-offset: 3px;
+}
+.site :where(.hero-art,footer) :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: #eadcc7;
+}
