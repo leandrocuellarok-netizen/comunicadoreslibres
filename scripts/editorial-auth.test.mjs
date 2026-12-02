@@ -128,6 +128,6 @@ test('public article requests are restricted to published records while editors 
 
 test('editorial login fields have explicit visible labels associated with their inputs', () => {
   const appSource = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.match(appSource, /<label htmlFor="editorial-email">Correo electrónico<\/label><input type="email" id="editorial-email"/);
-  assert.match(appSource, /<label htmlFor="editorial-password">Contraseña<\/label><input type="password" id="editorial-password"/);
+  assert.match(appSource, /<label htmlFor="editorial-email">Correo electrónico<\/label><input type="email" autoComplete="username" id="editorial-email"/);
+  assert.match(appSource, /<label htmlFor="editorial-password">Contraseña<\/label><input type="password" autoComplete="current-password" id="editorial-password"/);
 });
