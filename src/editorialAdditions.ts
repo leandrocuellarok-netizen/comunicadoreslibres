@@ -2,6 +2,61 @@ import martinFierro2026Image from "./assets/LEANDROCUELLAR-VILANOVAGROUP-MARTINF
 
 export const editorialAdditions = [
   {
+    "id": "bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez-2026-12-02",
+    "title": "Gwynnie Maiale Lopez comparte en Comunicadores Libres: Bariloche, la crisis ambiental detrás del paraíso turístico",
+    "excerpt": "Una investigación de FOCO Bootcamp y FOPEA expone la saturación del vertedero municipal, los reclamos vecinales, la falta de monitoreo ambiental y las promesas de remediación incumplidas.",
+    "category": "Agenda política",
+    "body": "La periodista Gwynnie Maiale Lopez comparte en Comunicadores Libres una investigación desarrollada en el marco de FOCO Bootcamp, iniciativa de la Fundación Transparencia Activa (FTA) y el Foro de Periodismo Argentino (FOPEA), que analiza una de las problemáticas ambientales más persistentes de San Carlos de Bariloche, en la provincia de Río Negro: el funcionamiento del vertedero municipal a cielo abierto y sus consecuencias sobre el ambiente y la vida cotidiana de los barrios cercanos.\n\nDetrás de las postales de lagos, montañas y cerros nevados existe una realidad que lleva más de cuatro décadas sin una solución integral. El Centro de Residuos Urbanos Municipal (CRUM), conocido popularmente como “el vertedero”, recibe alrededor de 200 toneladas de residuos por día, según estimaciones vecinales citadas en la investigación. El trabajo también calcula una acumulación cercana a las 500.000 toneladas.\n\nEl predio comenzó a funcionar aproximadamente en la década de 1980 sobre antiguas canteras de ripio próximas a la Ruta Nacional 40. Desde entonces, el crecimiento de la población, la actividad turística y la discontinuidad de las políticas públicas profundizaron un problema que hoy combina riesgos ambientales, reclamos sociales y dificultades de acceso a la información pública.\n\nEL AGUA Y LOS RIESGOS AMBIENTALES\n\nUno de los principales puntos de preocupación es la ubicación del vertedero sobre la divisoria de aguas de las cuencas del lago Gutiérrez y del arroyo Ñireco. La geóloga Silvia Uber advierte que los líquidos generados por la descomposición de los residuos —conocidos como lixiviados— podrían desplazarse por el terreno y alcanzar cursos de agua. La investigación señala que no existen pozos de monitoreo suficientes para determinar con precisión el estado de las napas y el alcance de una eventual afectación.\n\nEl trabajo recupera, además, un informe municipal de 2018 que había advertido sobre acumulación de lixiviados, presencia de plomo y cromo por encima de los límites legales y un riesgo elevado de incendios. La investigación distingue estas advertencias de la evidencia que todavía falta producir: no hay estudios oficiales actualizados que permitan medir integralmente el impacto sanitario sobre los habitantes de los barrios cercanos.\n\nTambién se analiza la situación del lago Nahuel Huapi. El equipo advierte que el vertedero no es la única presión ambiental sobre el lago y que los efluentes cloacales sin tratamiento constituyen una amenaza de especial gravedad.\n\nOBRAS, INVERSIONES Y PROMESAS INCUMPLIDAS\n\nLa investigación reconstruye los proyectos anunciados para transformar el sistema de residuos de Bariloche. El plan contemplaba separación en origen, una planta de clasificación, compostaje, una celda impermeabilizada, tratamiento de lixiviados y pozos de monitoreo. Sin embargo, varias de esas etapas no llegaron a funcionar de manera sostenida. La celda inaugurada en 2015, proyectada para una vida útil de hasta diez años, colapsó aproximadamente en 2018.\n\nEl recorrido incluye el programa financiado parcialmente por el Banco Interamericano de Desarrollo, los anuncios de remediación, las ordenanzas municipales y el amparo ambiental colectivo presentado por vecinos en enero de 2019. Pese a las distintas iniciativas, el vertedero continuó operando y los reclamos se multiplicaron.\n\nVECINOS, SALUD Y ACCESO A LA INFORMACIÓN\n\nLos testimonios de habitantes de barrios cercanos describen episodios de humo, incendios, malos olores y preocupación por la calidad del aire y del agua. En abril de 2026, vecinos participaron de una Comisión Especial de Participación Ciudadana en el Concejo Municipal para exponer sus experiencias y propuestas.\n\nUn relevamiento realizado en 2024 por profesionales de la Residencia de Medicina General del Hospital Zonal encuestó a 159 familias, unas 506 personas, de cuatro barrios. Nueve de cada diez encuestados consideraron que vivir cerca del vertedero podía afectar su salud o la de su familia. La propia investigación aclara que se trató de una consulta de percepción y no de un estudio clínico: esos resultados no constituyen diagnósticos médicos ni demuestran por sí solos una relación causal.\n\nEl equipo de FOCO Bootcamp también presentó 13 pedidos de acceso a la información pública. Según el balance publicado por ANBariloche, dos recibieron respuestas completas, cinco respuestas parciales y seis no fueron contestados. La falta de datos oficiales actualizados dificulta evaluar la dimensión del problema y diseñar políticas públicas eficaces.\n\nUNA CRISIS AMBIENTAL QUE TAMBIÉN INTERPELA AL TURISMO\n\nBariloche recibió alrededor de 1,5 millones de visitantes durante 2025, de acuerdo con las cifras citadas por la investigación. La actividad turística es central para la economía local, pero el deterioro ambiental también puede afectar la imagen del destino y la calidad de vida de quienes viven allí durante todo el año.\n\nEntre las novedades posteriores a la publicación original, ANBariloche informó que el 30 de octubre de 2026 el gobernador de Río Negro anunció una iniciativa para desarrollar un sistema regional de gestión de residuos, con una inversión prevista superior a los 1.400 millones de pesos y apoyo de la Agencia Francesa de Desarrollo. Se trata de un anuncio: su alcance dependerá de las decisiones, los plazos y la ejecución efectiva del proyecto.\n\nLa investigación deja planteados tres desafíos: resolver la emergencia del predio actual, producir información ambiental y sanitaria confiable y construir una política regional de residuos que tenga continuidad más allá de los cambios de gobierno.\n\nDetrás del paisaje turístico, los vecinos siguen esperando respuestas. La pregunta permanece abierta: ¿quién asumirá la responsabilidad por el vertedero y cuándo llegará una solución definitiva?\n\nLa investigación fue realizada por un equipo de FOCO Bootcamp de FTA y FOPEA. En los créditos del proyecto, Gwyneth-Anne Maiale Lopez figura como integrante del equipo de investigación.",
+    "author": "Gwynnie Maiale Lopez · FOCO Bootcamp / FOPEA",
+    "date": "2026-12-02",
+    "published": true,
+    "featured": true,
+    "image": "https://anbariloche-s3.cdn.net.ar/s3i233/2026/11/anbariloche/images/02/87/94/2879438_d9a9747fe04fee0d2ec806881f562f1ab848edae25876384476f8970b8491160/",
+    "imageAlt": "Montaña de residuos del vertedero municipal de Bariloche, con una persona caminando sobre la basura y cerros nevados al fondo.",
+    "imageCredit": "Cortesía AN Bariloche.",
+    "sources": [
+      {
+        "url": "https://fopea.org/un-basural-a-cielo-abierto-en-bariloche-una-investigacion-ambiental-sobre-este-destino-turistico-clave/",
+        "title": "FOPEA: presentación de la investigación"
+      },
+      {
+        "url": "https://basuralbariloche.fopea.org/",
+        "title": "Micrositio de la investigación y visualizaciones"
+      },
+      {
+        "url": "https://www.anbariloche.com.ar/noticias/2026/11/27/124017-una-investigacion-de-fopea-expone-la-alarmante-situacion-del-vertedero-de-bariloche",
+        "title": "ANBariloche: cobertura y contexto de la investigación"
+      },
+      {
+        "url": "https://anbariloche-s3.cdn.net.ar/s3i233/2026/11/anbariloche/files/03/71/37142/4c28d74d268261c6d5c93aa118cdb2520126db510d72c00a1a87ab69eee5bc25.pdf",
+        "title": "Descargar la investigación completa en PDF"
+      }
+    ],
+    "seo_title": "Gwynnie Maiale Lopez comparte investigación sobre el vertedero de Bariloche",
+    "seo_description": "La periodista Gwynnie Maiale Lopez comparte en Comunicadores Libres una investigación de FOPEA sobre el basural de Bariloche, los reclamos vecinales y la crisis ambiental.",
+    "slug": "bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez",
+    "keywords": [
+      "Gwynnie Maiale Lopez",
+      "Gwyneth-Anne Maiale Lopez",
+      "Comunicadores Libres",
+      "Bariloche",
+      "vertedero municipal",
+      "CRUM",
+      "basural a cielo abierto",
+      "contaminación ambiental",
+      "Río Negro",
+      "Patagonia argentina",
+      "residuos urbanos",
+      "lago Gutiérrez",
+      "arroyo Ñireco",
+      "FOCO Bootcamp",
+      "FOPEA"
+    ],
+    "geo_region": "Río Negro, Patagonia, Argentina",
+    "geo_place": "San Carlos de Bariloche; vertedero municipal CRUM; lago Gutiérrez; arroyo Ñireco; lago Nahuel Huapi"
+  },
+
+  {
     id: "agenda-argentina-italia-defensa-2026-11-18",
     title: "Argentina e Italia abren una nueva agenda de cooperación en defensa",
     excerpt: "Los ministros Carlos Presti y Guido Crosetto firmaron en Roma una Carta de Intención que contempla adiestramiento conjunto, cooperación marítima e intercambios entre industrias.",
