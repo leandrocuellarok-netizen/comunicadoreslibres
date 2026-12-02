@@ -676,3 +676,15 @@ nav button,
 footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;text-underline-offset:3px}
 .hostinger-footer-referral span{font:400 9px 'DM Sans',sans-serif;color:inherit}
 @media(max-width:650px){.hostinger-referral{margin:30px 0 12px;padding:21px 18px}.hostinger-referral a{line-height:1.6}}
+
+
+/* Selector de idiomas: español original, inglés y chino simplificado automáticos. */
+.language-switcher{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:116px}
+.language-switcher label{color:#986e42;font:700 8px 'DM Sans',sans-serif;letter-spacing:.16em}
+.language-switcher select{max-width:150px;padding:7px 24px 7px 9px;color:#641f32;background:#fffdf8;border:1px solid #cbbda9;border-radius:2px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.language-switcher-note{color:#8a7b6b;font:400 8px 'DM Sans',sans-serif}
+.google-translate-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+@media(max-width:980px){header{height:auto;min-height:94px;flex-wrap:wrap;gap:12px;padding:16px 5%}header nav{order:4;width:100%;flex-wrap:wrap;gap:12px 18px}.language-switcher{margin-left:auto}}
+@media(max-width:520px){header nav{gap:10px 14px}header nav button{font-size:10px}.language-switcher select{max-width:128px}}
