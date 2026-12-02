@@ -11,3 +11,12 @@ export function applyUploadedImage(current, expectedArticleId, imageUrl, imageAl
     ...(shouldUpdateOgImage ? { og_image: imageUrl } : {})
   };
 }
+
+
+/** Build a collision-resistant, sanitized object path for an uploaded image. */
+export function createImageObjectPath(fileName, uniqueId) {
+  const safeId = String(uniqueId ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+  if (!safeId) throw new TypeError('A unique upload id is required');
+  const safeName = String(fileName ?? '').replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 180) || 'image';
+  return `${safeId}-${safeName}`;
+}
