@@ -12,7 +12,7 @@ test('does not wait for a stalled response-body cancellation', async () => {
       return { status: 206, ok: true, headers: { get: () => 'image/png' }, body: { getReader: () => ({
         read: async () => ({ done: false, value: new Uint8Array([1]) }),
         cancel: () => { cancelled = true; return new Promise(() => {}); }
-      }) };
+      }) } };
     }, 1000),
     new Promise(resolve => { timeoutId = setTimeout(() => resolve('timeout'), 250); })
   ]);
