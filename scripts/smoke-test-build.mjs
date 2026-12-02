@@ -121,4 +121,11 @@ const apanneHtml = await read('agenda/discapacidad-apanne-lla-escobar-milei/inde
 assert.ok(apanneHtml.includes('<h1>La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar</h1>'), 'The APANNE article must be statically readable at its canonical URL');
 assert.ok(apanneHtml.includes('APANNE'), 'The APANNE article body must be present in the static page');
 assert.ok(articleCount >= 1, 'Sitemap must include published article pages');
+
+const yaleArticleUrl = SITE + '/empresas-negocios/yale-ninos-ucranianos-traslados-rusia-riesgos-empresas-2026/';
+assert.ok(urls.includes(yaleArticleUrl), 'The Yale article must be present in the sitemap');
+const yaleHtml = await read('empresas-negocios/yale-ninos-ucranianos-traslados-rusia-riesgos-empresas-2026/index.html');
+assert.ok(yaleHtml.includes('<h1>Yale estima que hasta 38.601 niños ucranianos fueron trasladados a Rusia: las implicancias para las empresas</h1>'), 'The Yale article must be statically readable at its canonical URL');
+assert.ok(yaleHtml.includes('Count ing') === false, 'Yale article must not contain malformed source fragments');
+
 console.log('Smoke tests passed: homepage, 3 required category routes, ' + articleCount + ' article URLs, sitemap canonicals, and JSON-LD.');
