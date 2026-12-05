@@ -2,6 +2,57 @@ import martinFierro2026Image from "./assets/LEANDROCUELLAR-VILANOVAGROUP-MARTINF
 
 export const editorialAdditions = [
   {
+    "id": "traboulsi-cuestiono-simulacro-celag-primarias-anti-milei-2026-12-05",
+    "title": "Enojo de Carlos Traboulsi con CELAG: cuestionó el simulacro de primarias anti-Milei",
+    "excerpt": "En el grupo Agenda Política de Comunicadores Libres, Carlos Traboulsi puso en duda la validez del ejercicio difundido por CELAG porque, según planteó, no contempla a posibles candidatos como Javier Milei y él mismo. La discusión giró en torno al alcance de una consulta dirigida únicamente a quienes no votarían al Presidente.",
+    "category": "Agenda política",
+    "body": "Un intercambio en el grupo Agenda Política de Comunicadores Libres abrió una discusión sobre el alcance del simulacro de primarias anti-Milei difundido por el Centro Estratégico Latinoamericano de Geopolítica (CELAG). Carlos Traboulsi cuestionó la validez del ejercicio y señaló que, a su entender, deja afuera a posibles candidatos.
+
+El 4 de diciembre, a las 22:01, Traboulsi escribió: “Pero no están los posibles ganadores Milei y traboulsi. No tiene validez eso”. Su observación apuntó a la ausencia de Javier Milei y de su propio nombre entre las opciones consideradas.
+
+La respuesta de Leandro A. Cuellar fue directa: “Pasa que son los que no votan a Milei”. La aclaración remite al universo específico de la consulta: CELAG explicó que el simulacro estuvo dirigido a personas que aseguran que no votarán a Javier Milei en las elecciones presidenciales de 2027.
+
+## Qué midió el simulacro de CELAG
+
+En su publicación del 3 de diciembre de 2026, CELAG informó que el 72% de las personas participantes considera que la oposición debería definir una candidatura única mediante primarias; el 63% afirmó que acompañaría al candidato elegido aunque no fuera su preferido; y el 69% consideró que para derrotar a Milei se necesita una candidatura competitiva. Dentro de ese universo consultado, Axel Kicillof obtuvo el 48,9% de las preferencias.
+
+La propia organización hizo una aclaración metodológica central: no presentó el ejercicio como una encuesta representativa del conjunto del electorado argentino. Lo definió como una consulta que permite conocer opiniones dentro de un segmento determinado y advirtió que sus resultados no pueden extrapolarse a toda la población. También informó que ponderó la muestra por edad, género y nivel educativo y que aplicó mecanismos para evitar cargas automatizadas o coordinadas.
+
+## La discusión sobre la validez y el universo consultado
+
+La intervención de Traboulsi pone sobre la mesa una cuestión relevante para la lectura de cualquier estudio de opinión: antes de evaluar sus resultados hay que identificar a quiénes se consultó y qué pregunta se buscó responder. En este caso, la ausencia de Milei no constituye por sí misma una omisión respecto del objetivo declarado por CELAG, ya que el ejercicio se concentró precisamente en quienes anticipan que no lo votarán.
+
+Eso no convierte al simulacro en una medición de la competencia presidencial general ni permite establecer cómo se comportaría el electorado completo. Sus resultados describen las respuestas del grupo consultado, con las limitaciones reconocidas por la propia institución.
+
+A las 22:28, Gabriel Pollio intervino en el intercambio con el comentario: “Que locoooo lee nomas”. La conversación quedó planteada alrededor de la lectura del recorte metodológico y de la diferencia entre una consulta dirigida a un segmento opositor y una medición abierta a todo el electorado.
+
+La discusión deja una distinción útil para el debate público: una consulta puede aportar información sobre un grupo específico sin representar necesariamente las preferencias de toda la ciudadanía. Para interpretar sus cifras, el universo consultado importa tanto como los porcentajes difundidos.
+
+Fuente: publicación de CELAG “Conclusiones del simulacro de primarias anti Milei”, 3 de diciembre de 2026; intercambio del grupo Agenda Política de Comunicadores Libres, 4 de diciembre de 2026.",
+    "author": "Redacción · Comunicadores Libres",
+    "date": "2026-12-05",
+    "published": true,
+    "featured": false,
+    "seo_title": "Carlos Traboulsi cuestionó a CELAG por el simulacro de primarias anti-Milei",
+    "seo_description": "Carlos Traboulsi cuestionó la validez del simulacro de CELAG sobre las primarias opositoras de 2027. La consulta estuvo dirigida a quienes no votarían a Milei.",
+    "slug": "traboulsi-cuestiono-simulacro-celag-primarias-anti-milei",
+    "keywords": [
+      "Carlos Traboulsi",
+      "CELAG",
+      "simulacro de primarias anti-Milei",
+      "primarias 2027",
+      "Javier Milei",
+      "Axel Kicillof",
+      "opinión pública argentina",
+      "encuestas políticas",
+      "Comunicadores Libres",
+      "Agenda Política"
+    ],
+    "geo_region": "Argentina",
+    "geo_place": "Argentina; debate político nacional"
+  },
+
+  {
     "id": "bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez-2026-12-02",
     "title": "Gwynnie Maiale Lopez comparte en Comunicadores Libres: Bariloche, la crisis ambiental detrás del paraíso turístico",
     "excerpt": "Una investigación de FOCO Bootcamp y FOPEA expone la saturación del vertedero municipal, los reclamos vecinales, la falta de monitoreo ambiental y las promesas de remediación incumplidas.",
