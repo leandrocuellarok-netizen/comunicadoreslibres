@@ -50,7 +50,7 @@ assert.ok(home.body.includes('class="prerendered-home-fallback"'), 'Homepage mus
 assert.ok(home.body.includes('Saber comunicar, buscar perspectivas y ser libres.'), 'Homepage must contain the publication identity');
 assert.ok(home.body.includes('<link rel="canonical" href="' + canonical('/') + '" />'), 'Homepage canonical must match the public origin');
 const publishedArticleUrls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim()).filter(url => { const segments = new URL(url).pathname.split('/').filter(Boolean); return segments.length === 2; });
-assert.ok(publishedArticleUrls.some(url => home.body.includes('href="' + new URL(url).pathname + '"')), 'Homepage must link to at least one published article');
+assert.ok(publishedArticleUrls.some(url => home.body.includes('href="' + new URL(url).pathname + '"') || home.body.includes('href="' + url + '"')), 'Homepage must link to at least one published article');
 assert.match(sitemap.contentType, /(xml|text\/plain)/i, 'Sitemap must be served as XML or text');
 const sitemapUrls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
 assert.ok(sitemapUrls.includes(canonical('/')), 'Sitemap must include the homepage');
