@@ -1400,7 +1400,7 @@ Material de prensa: Grupo Liderazgo / Majoloss PR, “Restaurantes de la Ruta Tr
     "title": "María Eugenia Talerico asume la presidencia de Republicanos Unidos en CABA y reabre el debate sobre la transparencia en Argentina",
     "excerpt": "La dirigente anunció que conducirá Republicanos Unidos en la Ciudad de Buenos Aires. Su trayectoria en la UIF y su agenda de integridad institucional vuelven a poner en discusión la posibilidad de una representación republicana alternativa frente a la polarización.",
     "category": "Agenda política",
-    "body": "La política porteña suma un movimiento que merece atención más allá de la reorganización interna de un partido. María Eugenia Talerico anunció que asume la presidencia de Republicanos Unidos en la Ciudad Autónoma de Buenos Aires, una decisión que vuelve a colocar en el centro de la conversación pública tres asuntos de alcance nacional: transparencia institucional, integridad en el ejercicio del poder y construcción de una representación política alternativa.
+    `body`: `La política porteña suma un movimiento que merece atención más allá de la reorganización interna de un partido. María Eugenia Talerico anunció que asume la presidencia de Republicanos Unidos en la Ciudad Autónoma de Buenos Aires, una decisión que vuelve a colocar en el centro de la conversación pública tres asuntos de alcance nacional: transparencia institucional, integridad en el ejercicio del poder y construcción de una representación política alternativa.
 
 La Junta Electoral de Republicanos Unidos CABA publicó en el sitio oficial del partido una comunicación sobre la proclamación de nuevas autoridades partidarias. En paralelo, Talerico expresó públicamente que asumía la conducción porteña y que afrontaba el desafío de liderar una alternativa con ideas y equipos preparados para gobernar. El movimiento se suma a su actividad política en la provincia de Buenos Aires, donde impulsa el espacio Potencia.
 
@@ -1448,7 +1448,7 @@ Frente a una política frecuentemente atrapada en la confrontación, la construc
 
 La pregunta de fondo permanece abierta: ¿puede consolidarse una representación política que haga de la transparencia, la integridad pública y la calidad institucional sus compromisos permanentes, más allá de la polarización?
 
-Fuentes consultadas: sitio oficial de Republicanos Unidos CABA, comunicación de la Junta Electoral sobre la proclamación de nuevas autoridades; antecedentes curriculares de María Eugenia Talerico publicados por el Estado argentino; Informe de Gestión 2016 de la Oficina Anticorrupción; entrevistas periodísticas sobre su trayectoria y el espacio Potencia. Esta publicación distingue los antecedentes documentados del análisis sobre sus proyecciones políticas.",
+Fuentes consultadas: sitio oficial de Republicanos Unidos CABA, comunicación de la Junta Electoral sobre la proclamación de nuevas autoridades; antecedentes curriculares de María Eugenia Talerico publicados por el Estado argentino; Informe de Gestión 2016 de la Oficina Anticorrupción; entrevistas periodísticas sobre su trayectoria y el espacio Potencia. Esta publicación distingue los antecedentes documentados del análisis sobre sus proyecciones políticas.`,
     "author": "Redacción · Comunicadores Libres",
     "date": "2026-12-06",
     "published": true,
