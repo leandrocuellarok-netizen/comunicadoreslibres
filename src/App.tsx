@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import './index.css';
-import { editorialAdditions } from './editorialAdditions';
 import { supabase } from './lib/supabase';
 import { applyUploadedImage, createImageObjectPath } from './lib/editorial-image.js';
 import { verifyUploadedPublicImage } from './lib/public-image-upload.js';
