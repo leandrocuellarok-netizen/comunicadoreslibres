@@ -4,7 +4,8 @@ import { normalizeArticleSources } from '../src/lib/article-sources.js';
 import { imageExtensionForMimeType } from '../src/lib/image-validation.js';
 import { canonicalArticleCategory } from '../src/lib/article-category.js';
 
-// Ensure embedded editorial images are emitted as local assets during each clean deployment.
+// Render social metadata into static HTML so link previews work for crawlers
+// that do not execute the client-side React application.
 const SITE = 'https://libres.sbs';
 const SUPABASE_URL = 'https://mwnvsquprizeolucggod.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_R0uFamr_nC6XkcQ7gnRhDw_564yMB-C';
@@ -40,12 +41,16 @@ const paragraphHtml = body => String(body || '').replace(/\\n/g, '\n').split(/\n
   .map(part => part.trim()).filter(Boolean)
   .map(part => `<p>${escapeHtml(part)}</p>`).join('\n');
 
+const absoluteImageUrl = value => {
+  if (typeof value !== 'string' || !value.trim()) return `${SITE}/comunicadores-libres.png`;
+  return /^https?:\/\//i.test(value) ? value : `${SITE}/${value.replace(/^\/+/, '')}`;
+};
+
 const response = await fetch(
   `${SUPABASE_URL}/rest/v1/articles?select=id,title,category,author,date,excerpt,body,published,featured,image,imageAlt,imageCredit,sources,seo_title,seo_description,slug,keywords,og_image,geo_region,geo_place&published=eq.true&order=date.desc`,
   { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
 );
 if (!response.ok) throw new Error(`Supabase articles query failed: ${response.status} ${await response.text()}`);
-// Rebuild public article routes from the current published CMS records on every deployment.
 const articles = (await response.json()).filter(article => !isHiddenArticle(article));
 const baseHtml = await fs.readFile('dist/index.html', 'utf8');
 const generatedUrls = [];
@@ -59,8 +64,7 @@ for (const article of articles) {
   if (!slug) continue;
   const title = article.seo_title || article.title;
   const description = article.seo_description || article.excerpt || article.title;
-  let image = article.og_image || article.image || `${SITE}/comunicadores-libres.png`;
-  if (!/^https?:\/\//i.test(image)) image = `${SITE}/${String(image).replace(/^\/+/, '')}`;
+  let image = absoluteImageUrl(article.og_image || article.image);
   let articleImage = article.image || '';
   if (typeof article.image === 'string' && article.image.startsWith('data:image/')) {
     const match = article.image.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
@@ -72,12 +76,12 @@ for (const article of articles) {
         await fs.writeFile(path.join('dist', 'images', filename), Buffer.from(match[2], 'base64'));
         image = `${SITE}/images/${filename}`;
         articleImage = `/images/${filename}`;
-        article.image = articleImage;
       }
     }
   }
   const canonical = url;
   const published = article.date ? new Date(`${article.date}T12:00:00Z`).toISOString() : undefined;
+  const imageAlt = article.imageAlt || article.title;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -118,9 +122,10 @@ for (const article of articles) {
       <h1>${escapeHtml(article.title)}</h1>
       <p>Por ${escapeHtml(article.author || 'Redacción')}</p>
       <p><strong>${escapeHtml(article.excerpt || '')}</strong></p>
-      ${articleImage ? `<figure><img src="${escapeHtml(articleImage)}" alt="${escapeHtml(article.imageAlt || article.title)}"><figcaption>${escapeHtml(article.imageCredit || '')}</figcaption></figure>` : ''}
+      ${articleImage ? `<figure><img src="${escapeHtml(articleImage)}" alt="${escapeHtml(imageAlt)}"><figcaption>${escapeHtml(article.imageCredit || '')}</figcaption></figure>` : ''}
       <div>${paragraphHtml(article.body)}</div>
       ${sourceLinks}
+      ${articleVideo}
     </article>
   </main></div>`;
 
@@ -138,8 +143,8 @@ for (const article of articles) {
     '<meta name="twitter:title" content="' + escapeHtml(title) + '" />\n' +
     '<meta name="twitter:description" content="' + escapeHtml(description) + '" />\n' +
     '<meta name="twitter:image" content="' + escapeHtml(image) + '" />\n' +
-    '<meta name="twitter:image:alt" content="' + escapeHtml(article.imageAlt || article.title) + '" />\n' +
-    '<meta property="og:image:alt" content="' + escapeHtml(article.imageAlt || article.title) + '" />\n' +
+    '<meta name="twitter:image:alt" content="' + escapeHtml(imageAlt) + '" />\n' +
+    '<meta property="og:image:alt" content="' + escapeHtml(imageAlt) + '" />\n' +
     '<meta property="og:image:width" content="1200" />\n' +
     '<meta property="og:image:height" content="630" />\n' +
     (published ? '<meta property="article:published_time" content="' + published + '" />\n' : '') +
@@ -153,14 +158,13 @@ for (const article of articles) {
   generatedUrls.push({ url, date: article.date });
 }
 
-
 const renderHomeCards = list => list.map(article => {
-  const { category, slug } = articleUrl(article);
+  const { category, url } = articleUrl(article);
   const image = article.image
     ? '<img src="' + escapeHtml(article.image) + '" alt="' + escapeHtml(article.imageAlt || article.title) + '" loading="lazy" decoding="async">'
     : '';
   return '<article class="prerendered-card">' +
-    '<a class="prerendered-card__link" href="/' + category + '/' + slug + '/">' +
+    '<a class="prerendered-card__link" href="' + escapeHtml(url) + '">' +
     image +
     '<div class="prerendered-card__copy">' +
     '<p class="prerendered-card__meta">' + escapeHtml(article.date || '') + ' · ' + escapeHtml(article.author || 'Redacción') + '</p>' +
@@ -260,6 +264,13 @@ for (const [category, categoryPath] of Object.entries(CATEGORY_PATHS)) {
   categoryHtml = categoryHtml.replace(/<meta property="og:title" content="[^"]*"\s*\/>/, '<meta property="og:title" content="' + escapeHtml(category) + ' | Comunicadores Libres" />');
   categoryHtml = categoryHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/>/, '<meta property="og:description" content="' + escapeHtml(description) + '" />');
   categoryHtml = categoryHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/>/, '<meta property="og:url" content="' + url + '" />');
+  categoryHtml = categoryHtml.replace(/<meta property="og:image" content="[^"]*"\s*\/>/, '<meta property="og:image" content="' + SITE + '/comunicadores-libres.png" />');
+  categoryHtml = categoryHtml.replace(/<meta name="twitter:card" content="[^"]*"\s*\/>/, '<meta name="twitter:card" content="summary_large_image" />');
+  categoryHtml = categoryHtml.replace('</head>',
+    '<meta name="twitter:title" content="' + escapeHtml(category) + ' | Comunicadores Libres" />\n' +
+    '<meta name="twitter:description" content="' + escapeHtml(description) + '" />\n' +
+    '<meta name="twitter:image" content="' + SITE + '/comunicadores-libres.png" />\n' +
+    '<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n</head>');
   categoryHtml = categoryHtml.replace(
     '</head>',
     '<script type="application/ld+json">' + JSON.stringify(categorySchema).replace(/</g, '\\u003c') + '</script>\n  </head>'
@@ -276,5 +287,5 @@ const sitemapEntries = [
   ...generatedUrls.map(item => '  <url><loc>' + item.url + '</loc>' + (item.date ? '<lastmod>' + item.date + '</lastmod>' : '') + '</url>')
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`;
-await fs.writeFile('dist/sitemap.xml', sitemap, 'utf8');
+await fs.writeFile(path.join('dist', 'sitemap.xml'), sitemap, 'utf8');
 console.log(`Prerendered ${generatedUrls.length} published article pages and updated sitemap.xml.`);
