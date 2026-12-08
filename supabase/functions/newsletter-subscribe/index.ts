@@ -12,7 +12,7 @@ function json(data: unknown, status = 200, origin: string | null = null) {
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
-      "Access-Control-Allow-Origin": origin ?? "https://libres.sbs",
+      ...(origin && allowedOrigins.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Vary": "Origin",
@@ -28,20 +28,32 @@ function escapeHtml(value: string) {
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
-  if (origin && !allowedOrigins.has(origin)) {
+  if (!origin || !allowedOrigins.has(origin)) {
     return json({ ok: false, code: "origin_not_allowed" }, 403);
   }
   if (req.method === "OPTIONS") return json({ ok: true }, 200, origin);
   if (req.method !== "POST") return json({ ok: false, code: "method_not_allowed" }, 405, origin);
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return json({ ok: false, code: "unsupported_media_type" }, 415, origin);
+  }
 
   try {
+    const declaredLength = Number(req.headers.get("content-length") ?? 0);
+    if (declaredLength > 4096) return json({ ok: false, code: "payload_too_large" }, 413, origin);
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 4096) {
+      return json({ ok: false, code: "payload_too_large" }, 413, origin);
+    }
+    const body = JSON.parse(rawBody);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ ok: false, code: "invalid_payload" }, 400, origin);
+    }
     const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
     const expectedPublishableKey = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY");
     if (!expectedPublishableKey || req.headers.get("apikey") !== expectedPublishableKey) {
       return json({ ok: false, code: "unauthorized" }, 401, origin);
     }
 
-    const body = await req.json();
     const email = String(body?.email ?? "").trim().toLowerCase();
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return json({ ok: false, code: "invalid_email" }, 200, origin);
