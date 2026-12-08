@@ -676,3 +676,18 @@ nav button,
 footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;text-underline-offset:3px}
 .hostinger-footer-referral span{font:400 9px 'DM Sans',sans-serif;color:inherit}
 @media(max-width:650px){.hostinger-referral{margin:30px 0 12px;padding:21px 18px}.hostinger-referral a{line-height:1.6}}
+
+/* Página pública de contacto */
+.site.contact-mode > *:not(header):not(.contact-page){display:none!important}
+.contact-page{width:100%;min-height:calc(100vh - 90px);padding:clamp(36px,7vw,82px) 22px;background:#f4eee5;color:#211c1b}
+.contact-page-inner{width:min(100%,900px);margin:0 auto}
+.contact-page .eyebrow{color:#986e42;font-weight:800;letter-spacing:.16em}
+.contact-page h1{max-width:780px;margin:12px 0 38px;color:#641f32;font:700 clamp(34px,6vw,58px)/1.08 'Playfair Display',Georgia,serif}
+.contact-bio{max-width:780px;padding:0 0 28px;border-bottom:1px solid #d8cbb9}
+.contact-bio h2,.contact-details h2{margin:0 0 15px;color:#641f32;font:700 25px 'Playfair Display',Georgia,serif}
+.contact-bio p{color:#51483f;font:400 16px/1.8 'DM Sans',sans-serif}
+.contact-details{display:grid;gap:12px;max-width:620px;padding:28px 0}
+.contact-details h2{margin-bottom:4px}
+.contact-details a{width:fit-content;color:#641f32;font:600 15px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact-back{padding:12px 16px;border:1px solid #641f32;background:transparent;color:#641f32;font:700 11px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer}
+@media(max-width:650px){.contact-page{padding:34px 20px}.contact-page h1{margin-bottom:28px}.contact-bio p{font-size:15px}}
