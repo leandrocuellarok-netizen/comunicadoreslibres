@@ -42,6 +42,7 @@ jobs:
           max_total_size = 100 * 1024 * 1024
           max_file_size = 20 * 1024 * 1024
           total_size = 0
+          seen_paths = set()
 
           with zipfile.ZipFile(archive_path) as archive:
               entries = archive.infolist()
@@ -52,15 +53,28 @@ jobs:
                   name = entry.filename
                   path = pathlib.PurePosixPath(name)
                   mode = entry.external_attr >> 16
+                  file_type = stat.S_IFMT(mode)
+                  normalized_name = path.as_posix().rstrip("/")
 
+                  if entry.flag_bits & 0x1:
+                      raise SystemExit(f"Encrypted entries are not allowed: {name!r}")
+                  if "\\" in name or ":" in name or "\\x00" in name:
+                      raise SystemExit(f"Non-portable archive path: {name!r}")
                   if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
                       raise SystemExit(f"Unsafe archive path: {name!r}")
+                  if normalized_name in seen_paths:
+                      raise SystemExit(f"Duplicate archive path: {name!r}")
+                  seen_paths.add(normalized_name)
                   if path.parts[0] != "comunicadores-libres":
                       raise SystemExit(f"Unexpected top-level directory: {name!r}")
-                  if any(part in (".git", ".github", "node_modules", "dist") or part == ".env" or part.startswith(".env.") for part in path.parts):
+                  if any(part.lower() in (".git", ".github", "node_modules", "dist") or part.lower() == ".env" or part.lower().startswith(".env.") for part in path.parts):
                       raise SystemExit(f"Protected path is not allowed in archive: {name!r}")
-                  if stat.S_ISLNK(mode):
-                      raise SystemExit(f"Symbolic links are not allowed: {name!r}")
+                  if stat.S_ISLNK(mode) or file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+                      raise SystemExit(f"Unsupported special file type: {name!r}")
+                  if entry.is_dir() and file_type not in (0, stat.S_IFDIR):
+                      raise SystemExit(f"Invalid directory entry: {name!r}")
+                  if not entry.is_dir() and file_type == stat.S_IFDIR:
+                      raise SystemExit(f"Invalid file entry: {name!r}")
                   if entry.file_size > max_file_size:
                       raise SystemExit(f"File exceeds size limit: {name!r}")
                   total_size += entry.file_size
