@@ -1,6 +1,6 @@
 # Comunicadores Libres security notes
 
-Last reviewed: 2026-12-09
+Last reviewed: 2026-12-09 (review 7)
 
 ## Application and data controls
 
@@ -19,7 +19,7 @@ Last reviewed: 2026-12-09
 
 - The repository includes an `_headers` file, but this repository's current deployment workflow publishes to GitHub Pages. Do not assume that a platform-specific `_headers` file is applied by GitHub Pages. Verify response headers on the live host or configure them at a supported CDN/proxy.
 - No enforced Content Security Policy has been verified. Build a report-only policy from the actual production resource inventory before enforcement.
-- The ZIP expansion workflow runs on pushes of root-level ZIP files and needs `contents: write` to commit extracted files. Treat ZIP uploads as trusted repository changes; review them before pushing. Consider replacing this workflow with a manually approved, path-validated extraction process and narrowly scoped write access.
+- The ZIP expansion workflow runs on pushes of root-level ZIP files and needs `contents: write` to commit extracted files. It now rejects traversal/absolute and non-portable paths, duplicate names, encrypted entries, symlinks and other special file types; it also blocks protected directories and environment files and enforces entry/file/total-size limits. The workflow still has repository write permission because it commits extracted files. Treat ZIP uploads as trusted repository changes and review the resulting commit; consider a manually approved extraction flow if ZIP uploads will be accepted from less-trusted contributors.
 - Supabase project settings, Auth configuration, storage policies, edge-function secrets, DNS, and hosting headers are external to this repository. Verify them in their respective control panels; never expose secrets in reports.
 
 ## Safe verification
