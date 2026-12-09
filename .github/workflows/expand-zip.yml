@@ -7,27 +7,91 @@ on:
       - "*.zip"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: expand-site-zip
+  cancel-in-progress: false
 
 jobs:
   expand:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Extract site files
+
+      - name: Validate and extract site archive
+        shell: bash
         run: |
+          set -euo pipefail
           ZIP_FILE="$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)"
           test -n "$ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d extracted
-          test -f extracted/comunicadores-libres/package.json
+          python3 - "$ZIP_FILE" <<'PY'
+          import pathlib
+          import shutil
+          import stat
+          import sys
+          import zipfile
+
+          archive_path = pathlib.Path(sys.argv[1])
+          destination = pathlib.Path("extracted")
+          max_entries = 5000
+          max_total_size = 100 * 1024 * 1024
+          max_file_size = 20 * 1024 * 1024
+          total_size = 0
+
+          with zipfile.ZipFile(archive_path) as archive:
+              entries = archive.infolist()
+              if not entries or len(entries) > max_entries:
+                  raise SystemExit("Archive is empty or exceeds the entry limit")
+
+              for entry in entries:
+                  name = entry.filename
+                  path = pathlib.PurePosixPath(name)
+                  mode = entry.external_attr >> 16
+
+                  if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
+                      raise SystemExit(f"Unsafe archive path: {name!r}")
+                  if path.parts[0] != "comunicadores-libres":
+                      raise SystemExit(f"Unexpected top-level directory: {name!r}")
+                  if any(part in (".git", ".github", "node_modules", "dist") or part == ".env" or part.startswith(".env.") for part in path.parts):
+                      raise SystemExit(f"Protected path is not allowed in archive: {name!r}")
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Symbolic links are not allowed: {name!r}")
+                  if entry.file_size > max_file_size:
+                      raise SystemExit(f"File exceeds size limit: {name!r}")
+                  total_size += entry.file_size
+                  if total_size > max_total_size:
+                      raise SystemExit("Archive exceeds the total uncompressed size limit")
+
+              if not any(entry.filename == "comunicadores-libres/package.json" for entry in entries):
+                  raise SystemExit("Required package.json is missing")
+
+              destination.mkdir(exist_ok=True)
+              archive.extractall(destination)
+
+          extracted_root = destination / "comunicadores-libres"
+          if not (extracted_root / "package.json").is_file():
+              raise SystemExit("Extracted package.json is missing")
+          PY
+
           cp -a extracted/comunicadores-libres/. .
           rm -rf extracted "$ZIP_FILE"
+
       - name: Commit extracted project
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git reset -q -- .github/workflows/deploy.yml || true
+          git reset -q -- .github/workflows/deploy.yml .github/workflows/expand-zip.yml || true
+          if git diff --cached --quiet; then
+            echo "No project changes to commit."
+            exit 0
+          fi
           git commit -m "Extract Comunicadores Libres site source"
           git push
