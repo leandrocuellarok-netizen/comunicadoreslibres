@@ -63,11 +63,11 @@ jobs:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       pages: write
       id-token: write
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
