@@ -22,7 +22,7 @@ test('GitHub workflows pin verified Node 24-compatible action releases to immuta
       .map(line => line.trim())
       .filter(line => line.startsWith('uses: actions/'))
       .map(line => {
-        const match = line.slice('uses: '.length).match(/^([^@]+)@([a-f0-9]{40})\\s+#\\s+v(\\d+)\\b/i);
+        const match = line.slice('uses: '.length).match(/^([^@]+)@([a-f0-9]{40})\s+#\s+v(\d+)\b/i);
         return { action: match?.[1], sha: match?.[2], major: Number(match?.[3]), file: file.pathname };
       });
   });
