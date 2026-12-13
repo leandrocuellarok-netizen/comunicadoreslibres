@@ -24,6 +24,17 @@ test('maps the legacy communication label to the current public section', () => 
   assert.equal(canonicalArticleCategory('Agenda política'), 'Agenda política');
 });
 
+test('matches section labels despite accents, case and extra whitespace', () => {
+  const articles = [
+    { id: 'agenda-1', category: '  AGENDA   POLITICA ' },
+    { id: 'other-1', category: 'Economía y finanzas' }
+  ];
+  assert.deepEqual(
+    getArticlesForSection(articles, 'Agenda política').map(article => article.id),
+    ['agenda-1']
+  );
+});
+
 test('includes legacy-category records in the current section feed', () => {
   const articles = [
     { id: 'legacy-1', category: 'Comunicación, medios y redes' },
