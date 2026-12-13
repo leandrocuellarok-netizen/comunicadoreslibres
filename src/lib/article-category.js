@@ -1,16 +1,34 @@
-const CATEGORY_ALIASES = new Map([
-  ['Comunicación, medios y redes', 'Libertad de expresión']
+const normalizeCategoryKey = value => String(value ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .trim()
+  .replace(/\s+/g, ' ')
+  .toLocaleLowerCase('es');
+
+const CANONICAL_CATEGORIES = new Map([
+  ['inicio', 'Inicio'],
+  ['agenda politica', 'Agenda política'],
+  ['turismo, estilo de vida y gastronomia', 'Turismo, estilo de vida y gastronomía'],
+  ['ciencia, tecnologia e ia', 'Ciencia, tecnología e IA'],
+  ['empresas y negocios', 'Empresas y negocios'],
+  ['economia y finanzas', 'Economía y finanzas'],
+  ['libertad de expresion', 'Libertad de expresión']
 ]);
 
-/** Resolve legacy editorial labels to the current public section name. */
+const CATEGORY_ALIASES = new Map([
+  ['comunicacion, medios y redes', 'Libertad de expresión']
+]);
+
+/** Resolve category spelling, accents, whitespace and legacy labels consistently. */
 export function canonicalArticleCategory(category) {
-  return CATEGORY_ALIASES.get(category) ?? category;
+  const key = normalizeCategoryKey(category);
+  return CATEGORY_ALIASES.get(key) ?? CANONICAL_CATEGORIES.get(key) ?? String(category ?? '').trim();
 }
 
 /** Return articles whose current or legacy category belongs to a section. */
 export function getArticlesForSection(articles, section) {
-  const canonicalSection = canonicalArticleCategory(section);
-  return articles.filter(article => canonicalArticleCategory(article.category) === canonicalSection);
+  const canonicalSection = normalizeCategoryKey(canonicalArticleCategory(section));
+  return articles.filter(article => normalizeCategoryKey(canonicalArticleCategory(article.category)) === canonicalSection);
 }
 
 /** Build the public category path using the canonical section, never the legacy label. */
