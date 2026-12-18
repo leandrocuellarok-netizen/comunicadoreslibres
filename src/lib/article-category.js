@@ -14,11 +14,12 @@ const CANONICAL_CATEGORIES = new Map([
   ['ciencia, tecnologia e ia', 'Ciencia, tecnología e IA'],
   ['empresas y negocios', 'Empresas y negocios'],
   ['economia y finanzas', 'Economía y finanzas'],
-  ['libertad de expresion', 'Libertad de expresión']
+  ['libertad de expresion', 'Libres'],
+  ['libres', 'Libres']
 ]);
 
 const CATEGORY_ALIASES = new Map([
-  ['comunicacion, medios y redes', 'Libertad de expresión']
+  ['comunicacion, medios y redes', 'Libres']
 ]);
 
 /** Resolve category spelling, accents, whitespace and legacy labels consistently. */
