@@ -22,10 +22,10 @@ const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
 const isHiddenArticle = (a:Article) => HIDDEN_ARTICLE_IDS.has(a.id) || articleSlug(a) === 'contacto-prensa-juan-carlos-giordano';
 const isLifestyleCabaArticle = (a:Article) => {
- const identity = `${a.id} ${articleSlug(a)} ${a.title}`.normalize('NFD').replace(/\\p{M}/g,'').toLowerCase();
+ const identity = `${a.id} ${articleSlug(a)} ${a.title}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  if (identity.includes('dina-micozzi') || identity.includes('dina micozzi')) return true;
- const location = `${a.geo_place||''} ${a.geo_region||''}`.normalize('NFD').replace(/\\p{M}/g,'').toLowerCase();
- const editorial = `${a.title} ${a.excerpt} ${a.body}`.normalize('NFD').replace(/\\p{M}/g,'').toLowerCase();
+ const location = `${a.geo_place||''} ${a.geo_region||''}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const editorial = `${a.title} ${a.excerpt} ${a.body}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const explicitLocation = /\\b(caba|ciudad autonoma de buenos aires|ciudad de buenos aires|capital federal|recoleta|palermo|belgrano|caballito|san telmo|puerto madero|villa devoto|villa crespo|barracas|boedo|nunez|colegiales|monserrat|retiro|microcentro)\\b/;
  return explicitLocation.test(location) || explicitLocation.test(editorial);
 };
