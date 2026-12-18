@@ -691,3 +691,12 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .contact-details a{width:fit-content;color:#641f32;font:600 15px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .contact-back{padding:12px 16px;border:1px solid #641f32;background:transparent;color:#641f32;font:700 11px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer}
 @media(max-width:650px){.contact-page{padding:34px 20px}.contact-page h1{margin-bottom:28px}.contact-bio p{font-size:15px}}
+
+
+/* Figura destacada permanente de Estilo de vida / CABA. */
+.section-spotlight{max-width:920px;margin:48px auto 24px;padding:25px 28px;background:#eee5d9;border-top:2px solid #a77a42;border-bottom:1px solid #d8cabb}
+.section-spotlight .eyebrow{margin:0 0 9px;color:#986e42;font:800 9px/1.5 'DM Sans',sans-serif;letter-spacing:.17em}
+.section-spotlight h2{margin:0 0 10px;color:#641f32;font:700 clamp(24px,3vw,32px)/1.2 'Playfair Display',Georgia,serif}
+.section-spotlight p:not(.eyebrow){max-width:760px;margin:0 0 17px;color:#51483f;font:400 13px/1.75 'DM Sans',sans-serif}
+.section-spotlight a{display:inline-block;color:#641f32;font:800 10px 'DM Sans',sans-serif;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.section-spotlight{margin:32px 0 18px;padding:21px 18px}}
