@@ -16,7 +16,7 @@ import { requestPasswordSession, restoreStoredSession } from './lib/editorial-au
 import type { Session } from '@supabase/supabase-js';
 
 type Article = { id: string; title: string; category: string; author: string; date: string; excerpt: string; body: string; published: boolean; featured?: boolean; image?: string; imageAlt?: string; imageCredit?: string; sources?: Array<string | { url: string; title?: string }>; seo_title?: string; seo_description?: string; slug?: string; keywords?: string[]; og_image?: string; geo_region?: string; geo_place?: string };
-const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Estilo de vida / CABA':'turismo-estilo-gourmet','Editorial IA':'editorial-ia','Empresas y negocios':'empresas-negocios','Libertad de expresión':'comunicacion-medios'};
+const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Lifestyle Bs. As.':'turismo-estilo-gourmet','Editorial IA':'editorial-ia','Empresas y negocios':'empresas-negocios','Libertad de expresión':'comunicacion-medios'};
 const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
@@ -37,7 +37,7 @@ const readKnownCmsArticleIds = (): string[] => {
   return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
  } catch { return []; }
 };
-const categories = ['Libertad de expresión','Agenda política','Estilo de vida / CABA','Editorial IA','Empresas y negocios'];
+const categories = ['Libertad de expresión','Agenda política','Lifestyle Bs. As.','Editorial IA','Empresas y negocios'];
 const seed: Article[] = [
  { id:'a1', title:'La agenda pública también se construye desde las preguntas', category:'Agenda política', author:'Redacción', date:'2026-11-16', excerpt:'Ideas, decisiones y debates que marcan la conversación política en Argentina y la región.', body:'La agenda pública no es solamente una sucesión de anuncios. También es el espacio donde se discuten prioridades, se contrastan perspectivas y se exige responsabilidad a quienes toman decisiones. Comunicar política requiere contexto, pluralidad y capacidad de escuchar.', published:true },
  { id:'a2', title:'Inteligencia artificial: de la novedad a la herramienta de trabajo', category:'Ciencia, tecnología e IA', author:'Equipo editorial', date:'2026-11-15', excerpt:'La IA empieza a transformar procesos, modelos de negocio y formas de comunicar.', body:'La inteligencia artificial ya no es una promesa lejana. Su impacto depende de cómo las organizaciones la integran en sus procesos, de la formación de sus equipos y de la capacidad de evaluar resultados. La adopción tecnológica necesita criterio, estrategia y responsabilidad.', published:true },
@@ -212,7 +212,7 @@ export default function App() {
  const editorialDashboardStats=useMemo(()=>getEditorialDashboardStats(articles,cmsArticleIds),[articles,cmsArticleIds]);
  const currentRoute=resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths);
  const routeArticlePending=Boolean(currentRoute.articleSlug&&!selected);
- const bySection = (name:string) => { const items=getArticlesForSection(visible,name).filter(a=>name!=='Estilo de vida / CABA'||isLifestyleCabaArticle(a)); return {featured:items.filter(a=>a.featured).slice(0,4),latest:items.filter(a=>!a.featured).slice(0,4),rest:items.filter(a=>!a.featured).slice(4)}; };
+ const bySection = (name:string) => { const items=getArticlesForSection(visible,name).filter(a=>name!=='Lifestyle Bs. As.'||isLifestyleCabaArticle(a)); return {featured:items.filter(a=>a.featured).slice(0,4),latest:items.filter(a=>!a.featured).slice(0,4),rest:items.filter(a=>!a.featured).slice(4)}; };
  const openAdmin=()=>{setSection('Administración');setAdmin(true);setSelected(null);if(window.location.hash!=='#/admin')window.location.hash='#/admin';};
  const go=(x:string)=>{const category=canonicalArticleCategory(x);setSection(category);setAdmin(false);setSelected(null);const slug=sectionPaths[category]??'';const hash=slug?`#/${slug}`:'#/';if(window.location.hash!==hash)window.location.hash=hash;};
  const openArticle=(a:Article)=>{const sectionSlug=getArticleCategoryPath(a.category,sectionPaths,slugify);window.location.hash=`#/${sectionSlug}/${articleSlug(a)}`;};
