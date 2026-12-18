@@ -10,7 +10,7 @@ import {
 const sectionPaths = {
   'Inicio': '',
   'Agenda política': 'agenda',
-  'Libertad de expresión': 'comunicacion-medios'
+  'Libres': 'libres'
 };
 const slugify = value => value.normalize('NFD')
   .replace(/[\\u0300-\\u036f]/g, '')
@@ -19,8 +19,8 @@ const slugify = value => value.normalize('NFD')
   .replace(/^-|-$/g, '');
 
 test('maps the legacy communication label to the current public section', () => {
-  assert.equal(canonicalArticleCategory('Comunicación, medios y redes'), 'Libertad de expresión');
-  assert.equal(canonicalArticleCategory('Libertad de expresión'), 'Libertad de expresión');
+  assert.equal(canonicalArticleCategory('Comunicación, medios y redes'), 'Libres');
+  assert.equal(canonicalArticleCategory('Libertad de expresión'), 'Libres');
   assert.equal(canonicalArticleCategory('Agenda política'), 'Agenda política');
 });
 
@@ -38,11 +38,11 @@ test('matches section labels despite accents, case and extra whitespace', () => 
 test('includes legacy-category records in the current section feed', () => {
   const articles = [
     { id: 'legacy-1', category: 'Comunicación, medios y redes' },
-    { id: 'current-1', category: 'Libertad de expresión' },
+    { id: 'current-1', category: 'Libres' },
     { id: 'other-1', category: 'Agenda política' }
   ];
   assert.deepEqual(
-    getArticlesForSection(articles, 'Libertad de expresión').map(article => article.id),
+    getArticlesForSection(articles, 'Libres').map(article => article.id),
     ['legacy-1', 'current-1']
   );
 });
@@ -50,7 +50,7 @@ test('includes legacy-category records in the current section feed', () => {
 test('builds article links with the canonical section path', () => {
   assert.equal(
     getArticleCategoryPath('Comunicación, medios y redes', sectionPaths, slugify),
-    'comunicacion-medios'
+    'libres'
   );
 });
 
@@ -72,5 +72,5 @@ test('the client and prerenderer share canonical category filtering and URLs', (
   assert.ok(prerender.includes("import { canonicalArticleCategory } from '../src/lib/article-category.js';"));
   assert.ok(prerender.includes('canonicalArticleCategory(article.category)'));
   assert.ok(prerender.includes('canonicalArticleCategory(article.category) === category'));
-  assert.ok(prerender.includes("'Libertad de expresión': 'comunicacion-medios'"));
+  assert.ok(prerender.includes("'Libres': 'libres'"));
 });
