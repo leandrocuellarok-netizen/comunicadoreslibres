@@ -16,7 +16,7 @@ import { requestPasswordSession, restoreStoredSession } from './lib/editorial-au
 import type { Session } from '@supabase/supabase-js';
 
 type Article = { id: string; title: string; category: string; author: string; date: string; excerpt: string; body: string; published: boolean; featured?: boolean; image?: string; imageAlt?: string; imageCredit?: string; sources?: Array<string | { url: string; title?: string }>; seo_title?: string; seo_description?: string; slug?: string; keywords?: string[]; og_image?: string; geo_region?: string; geo_place?: string };
-const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Estilo de vida / CABA':'estilo-vida-caba','Ciencia, tecnología e IA':'ciencia-ia','Editorial IA':'editorial-ia','Empresas y negocios':'empresas-negocios','Economía y finanzas':'economia-finanzas','Libertad de expresión':'comunicacion-medios'};
+const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Estilo de vida / CABA':'turismo-estilo-gourmet','Ciencia, tecnología e IA':'ciencia-ia','Editorial IA':'editorial-ia','Empresas y negocios':'empresas-negocios','Economía y finanzas':'economia-finanzas','Libertad de expresión':'comunicacion-medios'};
 const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
