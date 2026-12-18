@@ -15,7 +15,7 @@ const CATEGORY_PATHS = {
   'Ciencia, tecnología e IA': 'ciencia-ia',
   'Empresas y negocios': 'empresas-negocios',
   'Economía y finanzas': 'economia-finanzas',
-  'Libertad de expresión': 'comunicacion-medios'
+  'Libres': 'libres'
 };
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, char => ({
