@@ -26,7 +26,7 @@ const isLifestyleCabaArticle = (a:Article) => {
  if (identity.includes('dina-micozzi') || identity.includes('dina micozzi')) return true;
  const location = `${a.geo_place||''} ${a.geo_region||''}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const editorial = `${a.title} ${a.excerpt} ${a.body}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- const explicitLocation = /\\b(caba|ciudad autonoma de buenos aires|ciudad de buenos aires|capital federal|recoleta|palermo|belgrano|caballito|san telmo|puerto madero|villa devoto|villa crespo|barracas|boedo|nunez|colegiales|monserrat|retiro|microcentro)\\b/;
+ const explicitLocation = /\b(caba|ciudad autonoma de buenos aires|ciudad de buenos aires|capital federal|recoleta|palermo|belgrano|caballito|san telmo|puerto madero|villa devoto|villa crespo|barracas|boedo|nunez|colegiales|monserrat|retiro|microcentro)\b/;
  return explicitLocation.test(location) || explicitLocation.test(editorial);
 };
 const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids';
