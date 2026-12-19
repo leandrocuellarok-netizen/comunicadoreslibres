@@ -13,6 +13,8 @@ const CANONICAL_CATEGORIES = new Map([
   ['turismo, estilo de vida y gastronomia', 'Lifestyle Bs. As.'],
   ['ciencia, tecnologia e ia', 'Ciencia, tecnología e IA'],
   ['empresas y negocios', 'Empresas y negocios'],
+  ['ia y comunicacion', 'IA y comunicación'],
+  ['cultura y literatura', 'Cultura y literatura'],
   ['economia y finanzas', 'Economía y finanzas'],
   ['libertad de expresion', 'Libres'],
   ['libres', 'Libres']
