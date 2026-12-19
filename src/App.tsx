@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import './index.css';
 import { supabase } from './lib/supabase';
 import { applyUploadedImage, createImageObjectPath } from './lib/editorial-image.js';
