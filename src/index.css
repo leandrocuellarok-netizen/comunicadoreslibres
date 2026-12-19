@@ -706,9 +706,8 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .rondanini-role{margin:0 0 16px;color:#e4c58f;font:600 clamp(17px,2vw,22px)/1.4 'DM Sans',sans-serif}
 .rondanini-profile-copy>p:not(.eyebrow):not(.rondanini-role){max-width:760px;color:#e5ded5;font:400 15px/1.8 'DM Sans',sans-serif}
 .rondanini-primary-link{display:inline-block;margin-top:16px;padding:13px 17px;background:#dfc18e;color:#172237;text-decoration:none;font:800 10px 'DM Sans',sans-serif;letter-spacing:.1em}
-.rondanini-profile-mark{display:grid;place-items:center;align-content:center;min-height:190px;border:1px solid rgba(223,193,142,.5);color:#dfc18e}
-.rondanini-profile-mark span{font:italic 130px/.9 'Playfair Display',Georgia,serif}
-.rondanini-profile-mark small{text-align:center;font:800 9px/1.5 'DM Sans',sans-serif;letter-spacing:.2em}
+.rondanini-profile-mark{display:flex;align-items:center;justify-content:center;min-height:190px;overflow:hidden;border:1px solid rgba(223,193,142,.5);background:rgba(255,255,255,.04)}
+.rondanini-profile-mark img{display:block;width:100%;max-width:260px;max-height:280px;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:2px}
 .rondanini-work,.rondanini-authors{margin-top:48px}
 .rondanini-page .eyebrow{color:#986e42;font-weight:800;letter-spacing:.15em}
 .rondanini-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
