@@ -54,7 +54,7 @@ Usá búsqueda web en vivo. Cada artículo debe incluir al menos dos fuentes fia
 PRIORIDAD EDITORIAL PERMANENTE PARA CULTURA, LIBROS Y ECONOMÍA DEL SECTOR: monitoreá y priorizá noticias, anuncios, convocatorias, informes, actividades, lanzamientos y oportunidades vinculadas con: Cámara Argentina del Libro; Fundación El Libro; Feria Internacional del Libro de Buenos Aires; Feria Internacional del Libro de Guadalajara; Feria Internacional del Libro de Bogotá; editoriales independientes; universidades y bibliotecas; revistas literarias y organizaciones culturales; agentes literarios y profesionales del sector audiovisual. Consultá primero sus sitios y canales oficiales cuando sean pertinentes, y complementá con medios especializados y fuentes primarias. No fuerces una noticia de cada institución todos los días: seleccioná lo más reciente, relevante y verificable, y evitá duplicados o anuncios vencidos. Esta prioridad debe orientar especialmente las noticias culturales/editoriales, los lanzamientos de libros y la búsqueda de convocatorias, sin desplazar la distribución general de seis artículos.\nNo copies textos de fuentes ni reproduzcas cuentos, letras o fragmentos extensos protegidos. Escribí resúmenes periodísticos propios, claros y útiles.
 No escribas como Leandro A. Cuellar ni imites su voz. Autor: "Redacción · Comunicadores Libres".
 Todos deben quedar como publicaciones recientes normales (el programa los insertará con featured=false).
-Categorías permitidas: "Agenda política", "Cultura y literatura", "Economía y finanzas", "Empresas y negocios", "Editorial IA", "IA y comunicación", "Libres", "Lifestyle Bs. As.".
+Categorías permitidas: "Agenda política", "Cultura y literatura", "Economía y finanzas", "Empresas y negocios", "Comunicación e IA", "IA y comunicación", "Libres", "Lifestyle Bs. As.".
 
 Distribución obligatoria:
 A) 2 noticias actuales de interés público para Argentina o argentinos. Priorizar hechos de las últimas 24-72 horas; evitar rumores, opinión o contenido meramente promocional.
@@ -93,7 +93,7 @@ def main():
         if len(sources)<1 or any(not s.get("url","").startswith("https://") for s in sources):
             raise RuntimeError(f"Missing verifiable https source for: {a.get('title')}")
         category=a.get("category","")
-        if category not in {"Agenda política","Cultura y literatura","Economía y finanzas","Empresas y negocios","Editorial IA","IA y comunicación","Libres","Lifestyle Bs. As."}:
+        if category not in {"Agenda política","Cultura y literatura","Economía y finanzas","Empresas y negocios","Comunicación e IA","IA y comunicación","Libres","Lifestyle Bs. As."}:
             raise RuntimeError(f"Invalid category: {category}")
         slug=slugify(a.get("slug") or a["title"])
         article_id=f"auto-{TODAY}-{slug}"[:180]
