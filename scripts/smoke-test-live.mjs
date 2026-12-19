@@ -71,14 +71,23 @@ assert.ok(sitemapUrls.includes(apanneArticleUrl), 'Sitemap must include the publ
 const agendaArticle = findArticle('agenda');
 const scienceArticle = findArticle('ciencia-ia');
 const businessArticle = findArticle('empresas-negocios');
+const cultureArticle = findArticle('cultura-literatura');
+const iaCommunicationArticle = findArticle('ia-comunicacion');
+const luigiArticlePath = '/cultura-literatura/luigi-pascal-rondanini-trayectoria-obra-rondanini-publishing/';
 assert.ok(agendaArticle, 'Sitemap must include a real Agenda política article');
-assert.ok(businessArticle, 'Sitemap must include a real Empresas y negocios article');
+assert.ok(businessArticle, 'Legacy Empresas y negocios articles must remain reachable');
+assert.ok(cultureArticle, 'Sitemap must include a real Cultura y literatura article');
+assert.ok(sitemapUrls.includes(canonical(luigiArticlePath)), 'Sitemap must include the featured Luigi Rondanini profile');
 if (!scienceArticle) console.warn('SKIP Ciencia e IA article: no published article URL is present in the sitemap; the category page will be checked as an empty section.');
+if (!iaCommunicationArticle) console.warn('SKIP IA y comunicación article: no published article URL is present in the sitemap; the category page will be checked as an empty section.');
 
 const routeChecks = [
   { name: 'Agenda category', path: '/agenda/', type: 'category' },
   { name: 'Ciencia e IA category', path: '/ciencia-ia/', type: 'category', expectEmpty: !scienceArticle },
-  { name: 'Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
+  { name: 'Legacy Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
+  { name: 'IA y comunicación category', path: '/ia-comunicacion/', type: 'category', expectEmpty: !iaCommunicationArticle },
+  { name: 'Cultura y literatura category', path: '/cultura-literatura/', type: 'category' },
+  { name: 'Luigi Rondanini profile', path: luigiArticlePath, type: 'article', titleContains: 'Luigi Pascal Rondanini: literatura, música y edición en una trayectoria internacional', contains: 'Rondanini Publishing' },
   { name: 'APANNE article direct', path: apanneArticlePath, type: 'article', titleContains: 'La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar', contains: 'APANNE' },
   { name: 'Bariloche article direct', path: barilocheArticlePath, type: 'article', titleContains: 'Gwynnie Maiale Lopez comparte en Comunicadores Libres: Bariloche, la crisis ambiental detrás del paraíso turístico', contains: 'La investigación fue realizada por un equipo de FOCO Bootcamp' },
   { name: 'Agenda article direct', path: new URL(agendaArticle).pathname, type: 'article' },
@@ -86,6 +95,8 @@ const routeChecks = [
   { name: 'Empresas y negocios article', path: new URL(businessArticle).pathname, type: 'article' }
 ];
 if (scienceArticle) routeChecks.push({ name: 'Ciencia e IA article', path: new URL(scienceArticle).pathname, type: 'article' });
+if (iaCommunicationArticle) routeChecks.push({ name: 'IA y comunicación article', path: new URL(iaCommunicationArticle).pathname, type: 'article' });
+if (cultureArticle) routeChecks.push({ name: 'Cultura y literatura article', path: new URL(cultureArticle).pathname, type: 'article' });
 console.log('PASS homepage: HTTP ' + home.status + '; final=' + home.finalUrl + '; redirected=' + home.redirected);
 console.log('PASS sitemap: HTTP ' + sitemap.status + '; URLs=' + sitemapUrls.length + '; final=' + sitemap.finalUrl);
 const results = await Promise.all(routeChecks.map(async check => ({ check, page: await getPage(check.path) })));
