@@ -16,7 +16,7 @@ import { requestPasswordSession, restoreStoredSession } from './lib/editorial-au
 import type { Session } from '@supabase/supabase-js';
 
 type Article = { id: string; title: string; category: string; author: string; date: string; excerpt: string; body: string; published: boolean; featured?: boolean; image?: string; imageAlt?: string; imageCredit?: string; sources?: Array<string | { url: string; title?: string }>; seo_title?: string; seo_description?: string; slug?: string; keywords?: string[]; og_image?: string; geo_region?: string; geo_place?: string };
-const sectionPaths: Record<string,string> = {'Inicio':'','Agenda política':'agenda','Lifestyle Bs. As.':'turismo-estilo-gourmet','Comunicación e IA':'editorial-ia','Cultura y literatura':'cultura-literatura','Rondanini Publishing Ltd.':'rondanini','Empresas y negocios':'empresas-negocios','Libres':'libres'};
+const sectionPaths: Record<string,string> = {'Inicio':'','Actualidad':'actualidad','Agenda política':'agenda','Lifestyle Bs. As.':'turismo-estilo-gourmet','Comunicación e IA':'editorial-ia','Cultura y literatura':'cultura-literatura','Rondanini Publishing Ltd.':'rondanini','Empresas y negocios':'empresas-negocios','Libres':'libres'};
 const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
@@ -37,7 +37,7 @@ const readKnownCmsArticleIds = (): string[] => {
   return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
  } catch { return []; }
 };
-const categories = ['Libres','Agenda política','Lifestyle Bs. As.','Comunicación e IA','Cultura y literatura','Rondanini Publishing Ltd.'];
+const categories = ['Actualidad','Libres','Agenda política','Lifestyle Bs. As.','Comunicación e IA','Cultura y literatura','Rondanini Publishing Ltd.'];
 const seed: Article[] = [
  { id:'a1', title:'La agenda pública también se construye desde las preguntas', category:'Agenda política', author:'Redacción', date:'2026-11-16', excerpt:'Ideas, decisiones y debates que marcan la conversación política en Argentina y la región.', body:'La agenda pública no es solamente una sucesión de anuncios. También es el espacio donde se discuten prioridades, se contrastan perspectivas y se exige responsabilidad a quienes toman decisiones. Comunicar política requiere contexto, pluralidad y capacidad de escuchar.', published:true },
  { id:'a2', title:'Inteligencia artificial: de la novedad a la herramienta de trabajo', category:'Ciencia, tecnología e IA', author:'Equipo editorial', date:'2026-11-15', excerpt:'La IA empieza a transformar procesos, modelos de negocio y formas de comunicar.', body:'La inteligencia artificial ya no es una promesa lejana. Su impacto depende de cómo las organizaciones la integran en sus procesos, de la formación de sus equipos y de la capacidad de evaluar resultados. La adopción tecnológica necesita criterio, estrategia y responsabilidad.', published:true },
