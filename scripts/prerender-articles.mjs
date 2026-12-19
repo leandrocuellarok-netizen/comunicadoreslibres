@@ -14,6 +14,8 @@ const CATEGORY_PATHS = {
   'Turismo, estilo de vida y gastronomía': 'turismo-estilo-gourmet',
   'Ciencia, tecnología e IA': 'ciencia-ia',
   'Empresas y negocios': 'empresas-negocios',
+  'IA y comunicación': 'ia-comunicacion',
+  'Cultura y literatura': 'cultura-literatura',
   'Economía y finanzas': 'economia-finanzas',
   'Libres': 'libres'
 };
