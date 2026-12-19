@@ -176,7 +176,7 @@ export default function App() {
  const editorialDashboardStats=useMemo(()=>getEditorialDashboardStats(articles,cmsArticleIds),[articles,cmsArticleIds]);
  const currentRoute=resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths);
  const routeArticlePending=Boolean(currentRoute.articleSlug&&!selected);
- const bySection = (name:string) => { const items=getArticlesForSection(visible,name).filter(a=>name!=='Lifestyle Bs. As.'||isLifestyleCabaArticle(a)); return {featured:items.filter(a=>a.featured).slice(0,4),latest:items.filter(a=>!a.featured).slice(0,4),rest:items.filter(a=>!a.featured).slice(4)}; };
+ const bySection = (name:string) => { const items=getArticlesForSection(visible,name).filter(a=>name!=='Lifestyle Bs. As.'||isLifestyleCabaArticle(a)); const latest=items.filter(a=>!a.featured); const visibleLatest=name==='Actualidad'?latest.slice(0,20):latest.slice(0,4); const rest=name==='Actualidad'?latest.slice(20):latest.slice(4); return {featured:items.filter(a=>a.featured).slice(0,4),latest:visibleLatest,rest}; };
  const openAdmin=()=>{setSection('Administración');setAdmin(true);setSelected(null);if(window.location.hash!=='#/admin')window.location.hash='#/admin';};
  const go=(x:string)=>{const category=canonicalArticleCategory(x);setSection(category);setAdmin(false);setSelected(null);const slug=sectionPaths[category]??'';const hash=slug?`#/${slug}`:'#/';if(window.location.hash!==hash)window.location.hash=hash;};
  const openArticle=(a:Article)=>{const sectionSlug=getArticleCategoryPath(a.category,sectionPaths,slugify);window.location.hash=`#/${sectionSlug}/${articleSlug(a)}`;};
