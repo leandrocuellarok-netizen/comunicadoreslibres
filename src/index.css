@@ -773,3 +773,10 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .rondanini-publisher-logo{min-height:150px;padding:16px;background:rgba(255,255,255,.96)}
 .rondanini-publisher-logo img{width:100%;max-width:320px;max-height:190px;aspect-ratio:auto;object-fit:contain;border-radius:0}
 @media(max-width:680px){.libres-home-callout{width:calc(100% - 28px);align-items:flex-start;flex-direction:column;margin:24px auto 30px;padding:24px 20px}.libres-home-callout button{width:100%}.rondanini-publisher-logo{min-height:110px}}
+
+/* Video destacado en el footer */
+.youtube-featured-video{display:flex;align-items:center;gap:10px;width:min(100%,240px);text-decoration:none;color:#e9d9c0;font:700 9px 'DM Sans',sans-serif;letter-spacing:.14em}
+.youtube-featured-video img{display:block;width:132px;aspect-ratio:16/9;object-fit:cover;border:1px solid rgba(233,217,192,.35)}
+.youtube-featured-video span{color:#e9d9c0}
+.youtube-featured-video:hover img{opacity:.82}
+@media(max-width:650px){.youtube-featured-video{width:100%}.youtube-featured-video img{width:150px}}
