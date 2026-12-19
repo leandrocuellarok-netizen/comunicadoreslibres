@@ -733,3 +733,19 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 @media(max-width:680px){.rondanini-news-grid{grid-template-columns:1fr}.rondanini-news-grid h3{font-size:22px}}
 .rondanini-editorial-note{max-width:850px;color:#786b60;font:400 11px/1.65 'DM Sans',sans-serif;margin-top:16px}
 @media(max-width:680px){.rondanini-profile{grid-template-columns:1fr;padding:26px 22px}.rondanini-profile-mark{display:none}.rondanini-work-grid{grid-template-columns:1fr}.rondanini-work-grid h3,.rondanini-author-note h3{font-size:24px}.rondanini-page{padding:0 16px 24px}}
+
+
+/* Rocola compacta persistente en todas las páginas */
+.cl-jukebox{position:fixed;right:22px;bottom:20px;z-index:1000;width:260px;color:#f5eee5;background:linear-gradient(145deg,#111d31,#26334a);border:1px solid rgba(223,193,142,.65);border-radius:12px;box-shadow:0 12px 34px rgba(8,15,27,.28);font-family:"DM Sans",sans-serif;overflow:hidden}
+.cl-jukebox summary{display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer;list-style:none;min-height:54px}
+.cl-jukebox summary::-webkit-details-marker{display:none}
+.cl-jukebox-disc{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid #dfc18e;color:#dfc18e;font:20px Georgia,serif;background:radial-gradient(circle,#33435c 0 28%,#101827 30% 100%)}
+.cl-jukebox summary b{display:block;color:#f4dfb7;font-size:10px;letter-spacing:.16em}
+.cl-jukebox summary small{display:block;margin-top:3px;color:#d7dce5;font-size:10px}
+.cl-jukebox-chevron{margin-left:auto;color:#dfc18e;font-size:18px;transition:transform .2s}
+.cl-jukebox[open] .cl-jukebox-chevron{transform:rotate(180deg)}
+.cl-jukebox-player{padding:0 12px 12px}
+.cl-jukebox-player p{margin:0 0 8px;color:#dfc18e;font-size:8px;font-weight:800;letter-spacing:.14em}
+.cl-jukebox-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#080d16}
+.cl-jukebox-player>a{display:inline-block;margin-top:9px;color:#f4dfb7;font-size:9px;font-weight:800;letter-spacing:.1em;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.cl-jukebox{right:12px;bottom:12px;width:226px}.cl-jukebox summary{padding:9px 11px}.cl-jukebox[open]{width:min(290px,calc(100vw - 24px))}}
