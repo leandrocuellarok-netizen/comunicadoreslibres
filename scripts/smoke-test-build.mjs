@@ -72,7 +72,7 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]
 assert.ok(urls.includes(SITE + '/'), 'Sitemap must include the homepage');
 assert.equal(new Set(urls).size, urls.length, 'Sitemap must not contain duplicate URLs');
 
-for (const category of ['agenda', 'ciencia-ia', 'empresas-negocios']) {
+for (const category of ['agenda', 'ciencia-ia', 'empresas-negocios', 'ia-comunicacion', 'cultura-literatura']) {
   const url = SITE + '/' + category + '/';
   const html = await read(category + '/index.html');
   assert.match(html, /class="prerendered-category"/, category + ' must have a static category page');
