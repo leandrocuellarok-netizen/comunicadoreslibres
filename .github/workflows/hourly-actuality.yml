@@ -1,0 +1,33 @@
+name: Hourly Argentina actuality
+
+on:
+  schedule:
+    # 09:00 through 15:00 Argentina (UTC-3), every day.
+    - cron: "0 12-18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hourly-argentina-actuality
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Research, write and publish one verified actuality article
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-6.3-astra
+          SUPABASE_URL: https://mwnvsquprizeolucggod.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/hourly_actuality.py
