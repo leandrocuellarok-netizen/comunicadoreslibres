@@ -7,6 +7,7 @@ const normalizeCategoryKey = value => String(value ?? '')
 
 const CANONICAL_CATEGORIES = new Map([
   ['inicio', 'Inicio'],
+  ['actualidad', 'Actualidad'],
   ['agenda politica', 'Agenda política'],
   ['estilo de vida / caba', 'Lifestyle Bs. As.'],
   ['estilo de vida caba', 'Lifestyle Bs. As.'],
