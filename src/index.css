@@ -762,3 +762,14 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .cooperation-link:hover{background:#d8b885;color:#07172c;transform:translateY(-2px)}
 .cooperation-link span{font-size:17px}
 @media(max-width:640px){.cooperation-callout{width:calc(100% - 28px);margin:24px auto 30px;border-radius:13px}.cooperation-callout-inner{padding:25px 21px 27px}.cooperation-partners{line-height:1.8}.cooperation-link{width:100%;justify-content:space-between;box-sizing:border-box}}
+
+
+/* Acceso editorial a Libres desde el inicio */
+.libres-home-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;width:min(1120px,calc(100% - 48px));margin:34px auto 42px;padding:clamp(24px,4vw,38px);box-sizing:border-box;border:1px solid #d8c9b5;border-left:4px solid #8e263e;border-radius:12px;background:linear-gradient(115deg,#f6f0e7,#fffdfa);box-shadow:0 12px 32px rgba(32,27,24,.07)}
+.libres-home-callout .eyebrow{margin:0 0 8px;color:#8e263e;font-size:9px;font-weight:800;letter-spacing:.16em}
+.libres-home-callout h2{margin:0 0 7px;color:#17243a;font:700 clamp(28px,3vw,38px)/1.1 Georgia,serif}
+.libres-home-callout p:not(.eyebrow){margin:0;color:#5e5a55;font:400 14px/1.65 'DM Sans',sans-serif}
+.libres-home-callout button{flex:0 0 auto;padding:13px 18px;border:1px solid #8e263e;background:#8e263e;color:#fff;font:800 10px 'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer}
+.rondanini-publisher-logo{min-height:150px;padding:16px;background:rgba(255,255,255,.96)}
+.rondanini-publisher-logo img{width:100%;max-width:320px;max-height:190px;aspect-ratio:auto;object-fit:contain;border-radius:0}
+@media(max-width:680px){.libres-home-callout{width:calc(100% - 28px);align-items:flex-start;flex-direction:column;margin:24px auto 30px;padding:24px 20px}.libres-home-callout button{width:100%}.rondanini-publisher-logo{min-height:110px}}
