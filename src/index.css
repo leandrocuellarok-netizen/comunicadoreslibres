@@ -719,5 +719,17 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .rondanini-work-grid b,.rondanini-author-note a{display:inline-block;margin:12px 16px 0 0;color:#641f32;font:800 9px 'DM Sans',sans-serif;letter-spacing:.1em;text-underline-offset:4px}
 .rondanini-authors>h2{margin:8px 0 20px;color:#641f32;font:700 clamp(28px,4vw,40px)/1.15 'Playfair Display',Georgia,serif}
 .rondanini-author-note{max-width:850px;padding:28px;background:#f4eee5;border-left:3px solid #a77a42}
+.rondanini-news{margin-top:58px;padding-top:34px;border-top:1px solid #d9cabb}
+.rondanini-news>h2{margin:8px 0 12px;color:#641f32;font:700 clamp(28px,4vw,40px)/1.15 'Playfair Display',Georgia,serif}
+.rondanini-news-intro{max-width:760px;margin:0 0 24px;color:#665b50;font:400 14px/1.75 'DM Sans',sans-serif}
+.rondanini-news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rondanini-news-grid>a{display:flex;flex-direction:column;align-items:flex-start;min-height:240px;padding:25px;background:#f4eee5;border:1px solid #d8cabb;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.rondanini-news-grid>a:hover{transform:translateY(-3px);border-color:#986e42}
+.rondanini-news-grid span{color:#986e42;font:800 9px 'DM Sans',sans-serif;letter-spacing:.13em}
+.rondanini-news-grid h3{margin:13px 0 8px;color:#641f32;font:700 23px/1.2 'Playfair Display',Georgia,serif}
+.rondanini-news-grid p{margin:0 0 14px;color:#51483f;font:400 13px/1.7 'DM Sans',sans-serif}
+.rondanini-news-grid b{margin-top:auto;color:#641f32;font:800 9px 'DM Sans',sans-serif;letter-spacing:.08em;text-underline-offset:4px}
+.rondanini-news-source{margin-top:18px;color:#786b60;font:400 10px/1.6 'DM Sans',sans-serif}
+@media(max-width:680px){.rondanini-news-grid{grid-template-columns:1fr}.rondanini-news-grid h3{font-size:22px}}
 .rondanini-editorial-note{max-width:850px;color:#786b60;font:400 11px/1.65 'DM Sans',sans-serif;margin-top:16px}
 @media(max-width:680px){.rondanini-profile{grid-template-columns:1fr;padding:26px 22px}.rondanini-profile-mark{display:none}.rondanini-work-grid{grid-template-columns:1fr}.rondanini-work-grid h3,.rondanini-author-note h3{font-size:24px}.rondanini-page{padding:0 16px 24px}}
