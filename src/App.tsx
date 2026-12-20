@@ -173,7 +173,7 @@ export default function App() {
  const visible = useMemo(()=>articles.filter(a=>a.published&&!isHiddenArticle(a)).sort((a,b)=>b.date.localeCompare(a.date)),[articles]);
  const featuredArticles = useMemo(()=>visible.filter(a=>a.featured),[visible]);
  const latestArticles = useMemo(()=>visible.filter(a=>!a.featured),[visible]);
- const homeLatestArticles = useMemo(()=>{const selectedIds=new Set([...latestArticles.slice(0,4),...latestArticles.filter(a=>canonicalArticleCategory(a.category)==='Actualidad').slice(0,20)].map(a=>a.id));return latestArticles.filter(a=>selectedIds.has(a.id));},[latestArticles]);
+ const homeLatestArticles = useMemo(()=>{const recentNonFeatured=latestArticles.slice(0,4);const actuality=visible.filter(a=>canonicalArticleCategory(a.category)==='Actualidad').slice(0,20);const selectedIds=new Set([...recentNonFeatured,...actuality].map(a=>a.id));return visible.filter(a=>selectedIds.has(a.id));},[visible,latestArticles]);
  const editorialDashboardStats=useMemo(()=>getEditorialDashboardStats(articles,cmsArticleIds),[articles,cmsArticleIds]);
  const currentRoute=resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths);
  const routeArticlePending=Boolean(currentRoute.articleSlug&&!selected);
