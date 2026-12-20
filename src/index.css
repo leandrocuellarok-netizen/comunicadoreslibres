@@ -882,3 +882,15 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .goog-te-banner-frame,.skiptranslate iframe,.goog-te-gadget,.goog-logo-link{display:none!important}
 body{top:0!important}
 @media(max-width:760px){.language-switcher{margin:8px 0 8px auto;order:3}.language-switcher select{max-width:125px;min-width:82px;min-height:30px}}
+
+
+/* Marquesina institucional: desplazamiento lento de derecha a izquierda */
+.cl-institutional-marquee{width:100%;overflow:hidden;background:#101d32;border-top:1px solid rgba(223,193,142,.65);border-bottom:1px solid rgba(223,193,142,.65);color:#f6ead4;padding:15px 0}
+.cl-marquee-track{display:flex;width:max-content;animation:cl-marquee-scroll 52s linear infinite;will-change:transform}
+.cl-marquee-track p{display:flex;flex:0 0 auto;align-items:center;gap:54px;margin:0;white-space:nowrap;font:700 12px/1.5 'DM Sans',sans-serif;letter-spacing:.105em}
+.cl-marquee-track span{display:inline-flex;align-items:center;gap:24px;padding-left:30px}
+.cl-marquee-track i{color:#dfc18e;font-style:normal}
+.cl-institutional-marquee:hover .cl-marquee-track{animation-play-state:paused}
+@keyframes cl-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cl-marquee-track{animation:none;transform:none}.cl-marquee-track span[aria-hidden="true"]{display:none}}
+@media(max-width:600px){.cl-institutional-marquee{padding:13px 0}.cl-marquee-track p{font-size:10px;letter-spacing:.08em;gap:28px}}
