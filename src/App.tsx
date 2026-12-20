@@ -136,11 +136,51 @@ function CooperationCallout() {
  </section>;
 }
 
+type SiteLanguage = 'es' | 'en';
+type GoogleTranslateApi = {
+ translate?: {
+  TranslateElement?: new (options: {pageLanguage:string;includedLanguages:string;autoDisplay:boolean}, elementId:string) => unknown;
+ };
+};
+declare global {
+ interface Window {
+  google?: GoogleTranslateApi;
+  googleTranslateElementInit?: () => void;
+ }
+}
+function setGoogleLanguage(next:SiteLanguage,attempt=0):void {
+ const combo=document.querySelector('.goog-te-combo') as HTMLSelectElement|null;
+ if(combo){
+  combo.value=next==='en'?'en':'';
+  combo.dispatchEvent(new Event('change'));
+  try{localStorage.setItem('cl_language',next)}catch{return}
+  return;
+ }
+ if(attempt<24)window.setTimeout(()=>setGoogleLanguage(next,attempt+1),250);
+}
 function LanguageSwitcher(){
- const [language,setLanguage]=useState<'es'|'en'>(()=>{try{return localStorage.getItem('cl_language')==='en'?'en':'es'}catch{return 'es'}});
- const applyLanguage=(next:'es'|'en',attempt=0)=>{const combo=document.querySelector('.goog-te-combo') as HTMLSelectElement|null;if(combo){combo.value=next==='en'?'en':'';combo.dispatchEvent(new Event('change'));setLanguage(next);try{localStorage.setItem('cl_language',next)}catch{}return;}if(attempt<24)window.setTimeout(()=>applyLanguage(next,attempt+1),250);};
- useEffect(()=>{(window as any).googleTranslateElementInit=()=>{const google=(window as any).google;if(google?.translate?.TranslateElement){new google.translate.TranslateElement({pageLanguage:'es',includedLanguages:'en',autoDisplay:false},'google_translate_element');const preferred=(()=>{try{return localStorage.getItem('cl_language')==='en'?'en':'es'}catch{return 'es'}})();window.setTimeout(()=>applyLanguage(preferred),500);}};if(!document.querySelector('script[data-cl-google-translate]')){const script=document.createElement('script');script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';script.async=true;script.dataset.clGoogleTranslate='true';document.body.appendChild(script);}else if((window as any).google?.translate?.TranslateElement){(window as any).googleTranslateElementInit();}},[]);
- return <div className="language-switcher" aria-label="Language selector"><button type="button" className={language==='es'?'active':''} aria-pressed={language==='es'} onClick={()=>applyLanguage('es')}>ES</button><span aria-hidden="true">|</span><button type="button" className={language==='en'?'active':''} aria-pressed={language==='en'} onClick={()=>applyLanguage('en')}>EN</button><div id="google_translate_element" aria-hidden="true" /></div>;
+ const [language,setLanguage]=useState<SiteLanguage>(()=>{try{return localStorage.getItem('cl_language')==='en'?'en':'es'}catch{return 'es'}});
+ useEffect(()=>{
+  window.googleTranslateElementInit=()=>{
+   const TranslateElement=window.google?.translate?.TranslateElement;
+   if(TranslateElement){
+    new TranslateElement({pageLanguage:'es',includedLanguages:'en',autoDisplay:false},'google_translate_element');
+    const preferred:SiteLanguage=(()=>{try{return localStorage.getItem('cl_language')==='en'?'en':'es'}catch{return 'es'}})();
+    window.setTimeout(()=>setGoogleLanguage(preferred),500);
+   }
+  };
+  if(!document.querySelector('script[data-cl-google-translate]')){
+   const script=document.createElement('script');
+   script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+   script.async=true;
+   script.dataset.clGoogleTranslate='true';
+   document.body.appendChild(script);
+  }else if(window.google?.translate?.TranslateElement){
+   window.googleTranslateElementInit();
+  }
+ },[]);
+ const choose=(next:SiteLanguage)=>{setLanguage(next);setGoogleLanguage(next)};
+ return <div className="language-switcher" aria-label="Language selector"><button type="button" className={language==='es'?'active':''} aria-pressed={language==='es'} onClick={()=>choose('es')}>ES</button><span aria-hidden="true">|</span><button type="button" className={language==='en'?'active':''} aria-pressed={language==='en'} onClick={()=>choose('en')}>EN</button><div id="google_translate_element" aria-hidden="true" /></div>;
 }
 
 export default function App() {
