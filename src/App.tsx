@@ -191,14 +191,22 @@ function readPreferredLanguage():SiteLanguage {
  } catch { return 'es'; }
 }
 function setGoogleLanguage(next:SiteLanguage,attempt=0):void {
+ try{localStorage.setItem('cl_language',next)}catch{}
+ if(next==='es'){
+  document.cookie='googtrans=;path=/;max-age=0;SameSite=Lax';
+  document.cookie='googtrans=;path=/;domain=libres.sbs;max-age=0;SameSite=Lax';
+ }else{
+  const value=encodeURIComponent(`/es/${next}`);
+  document.cookie=`googtrans=${value};path=/;max-age=31536000;SameSite=Lax`;
+  document.cookie=`googtrans=${value};path=/;domain=libres.sbs;max-age=31536000;SameSite=Lax`;
+ }
  const combo=document.querySelector('.goog-te-combo') as HTMLSelectElement|null;
  if(combo){
   combo.value=next==='es'?'':next;
-  combo.dispatchEvent(new Event('change'));
-  try{localStorage.setItem('cl_language',next)}catch{return}
+  combo.dispatchEvent(new Event('change',{bubbles:true}));
   return;
  }
- if(attempt<24)window.setTimeout(()=>setGoogleLanguage(next,attempt+1),250);
+ if(attempt<80)window.setTimeout(()=>setGoogleLanguage(next,attempt+1),250);
 }
 function LanguageSwitcher(){
  const [language,setLanguage]=useState<SiteLanguage>(readPreferredLanguage);
