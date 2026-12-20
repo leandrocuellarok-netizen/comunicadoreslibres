@@ -780,3 +780,63 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 .youtube-featured-video span{color:#e9d9c0}
 .youtube-featured-video:hover img{opacity:.82}
 @media(max-width:650px){.youtube-featured-video{width:100%}.youtube-featured-video img{width:150px}}
+
+
+/* Rocola responsive: controles cómodos y reproductor adaptable en móviles */
+.cl-jukebox{
+  width:min(320px,calc(100vw - 32px));
+  right:16px;
+  bottom:max(16px,env(safe-area-inset-bottom));
+}
+.cl-jukebox summary{
+  min-width:0;
+  gap:10px;
+  padding:12px 14px;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.cl-jukebox summary>span:nth-child(2){min-width:0;flex:1}
+.cl-jukebox summary small{line-height:1.35}
+.cl-jukebox-player{min-width:0;padding:0 12px 13px}
+.cl-jukebox-player iframe{
+  width:100%;
+  max-width:100%;
+  aspect-ratio:16/9;
+  min-height:150px;
+}
+.cl-jukebox-player>a{
+  display:block;
+  width:100%;
+  padding:12px 10px;
+  text-align:center;
+  line-height:1.4;
+  border:1px solid rgba(244,223,183,.55);
+  border-radius:6px;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+@media(max-width:600px){
+  .cl-jukebox{
+    right:10px;
+    bottom:max(10px,env(safe-area-inset-bottom));
+    width:min(300px,calc(100vw - 20px));
+    max-width:calc(100vw - 20px);
+  }
+  .cl-jukebox[open]{
+    width:min(360px,calc(100vw - 20px));
+    max-width:calc(100vw - 20px);
+    max-height:min(72dvh,620px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .cl-jukebox summary{
+    min-height:58px;
+    padding:11px 12px;
+  }
+  .cl-jukebox-disc{flex-basis:36px;width:36px;height:36px}
+  .cl-jukebox-player iframe{min-height:0}
+}
+@media(max-width:380px){
+  .cl-jukebox{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 16px)}
+  .cl-jukebox[open]{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}
+}
