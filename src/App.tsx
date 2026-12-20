@@ -191,7 +191,7 @@ function readPreferredLanguage():SiteLanguage {
  } catch { return 'es'; }
 }
 function setGoogleLanguage(next:SiteLanguage,attempt=0):void {
- try{localStorage.setItem('cl_language',next)}catch{}
+ try{localStorage.setItem('cl_language',next)}catch{/* Storage may be unavailable; keep the language change in memory. */}
  if(next==='es'){
   document.cookie='googtrans=;path=/;max-age=0;SameSite=Lax';
   document.cookie='googtrans=;path=/;domain=libres.sbs;max-age=0;SameSite=Lax';
