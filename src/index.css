@@ -873,12 +873,12 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 @media(max-width:680px){.doxing-alert{width:calc(100% - 28px);margin:22px auto 28px;padding:22px 18px;border-left-width:4px}.doxing-alert-impacts{grid-template-columns:1fr;gap:7px}.doxing-alert-impacts p{padding:10px 12px}}
 
 
-/* Selector bilingüe ES / EN y widget de traducción */
-.language-switcher{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;margin-left:12px;padding:7px 10px;border:1px solid rgba(142,38,62,.35);border-radius:5px;background:#fffdf8;color:#641f32;font:800 10px 'DM Sans',sans-serif;letter-spacing:.08em}
-.language-switcher button{padding:3px 2px;border:0;background:transparent;color:#756b66;font:800 10px 'DM Sans',sans-serif;cursor:pointer}
-.language-switcher button.active{color:#8e263e;text-decoration:underline;text-underline-offset:4px}
-.language-switcher>span{color:#b7a99a}
+/* Selector multilingüe y widget de traducción */
+.language-switcher{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;margin-left:12px;padding:6px 9px;border:1px solid rgba(142,38,62,.35);border-radius:5px;background:#fffdf8;color:#641f32;font:800 10px 'DM Sans',sans-serif;letter-spacing:.06em}
+.language-switcher label{white-space:nowrap}
+.language-switcher select{max-width:145px;min-width:88px;padding:4px 20px 4px 6px;border:0;border-radius:3px;background:#fffdf8;color:#641f32;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.language-switcher select:focus-visible{outline:2px solid #8e263e;outline-offset:2px}
 #google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 .goog-te-banner-frame,.skiptranslate iframe,.goog-te-gadget,.goog-logo-link{display:none!important}
 body{top:0!important}
-@media(max-width:760px){.language-switcher{margin:8px 0 8px auto;order:3}.language-switcher button{min-width:26px;min-height:28px}}
+@media(max-width:760px){.language-switcher{margin:8px 0 8px auto;order:3}.language-switcher select{max-width:125px;min-width:82px;min-height:30px}}
