@@ -857,3 +857,17 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
   .cl-jukebox-player iframe{width:100%;aspect-ratio:16/9}
   .cl-jukebox-hint{font-size:10px}
 }
+
+
+/* Alerta editorial sobre doxing */
+.doxing-alert{width:min(1120px,calc(100% - 48px));margin:28px auto 38px;padding:clamp(22px,3.5vw,34px);box-sizing:border-box;border:1px solid rgba(142,38,62,.28);border-left:5px solid #8e263e;border-radius:12px;background:linear-gradient(120deg,#fff9f7 0%,#f7f0ed 100%);color:#202b3c;box-shadow:0 12px 30px rgba(48,24,30,.07)}
+.doxing-alert-kicker{display:flex;align-items:center;gap:9px;margin:0 0 11px;color:#8e263e;font:800 9px/1.5 'DM Sans',sans-serif;letter-spacing:.14em}
+.doxing-alert-kicker span{display:grid;place-items:center;width:21px;height:21px;border:1px solid #8e263e;border-radius:50%;font:800 13px Georgia,serif}
+.doxing-alert h2{margin:0 0 10px;color:#17243a;font:700 clamp(24px,3vw,31px)/1.15 Georgia,'Times New Roman',serif}
+.doxing-alert>p{max-width:930px;margin:0;color:#494a4d;font:400 13px/1.7 'DM Sans',sans-serif}
+.doxing-alert-impacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.doxing-alert-impacts p{margin:0;padding:12px 13px;border:1px solid #e5d7d3;border-radius:7px;background:rgba(255,255,255,.7);color:#51505a;font:400 11px/1.6 'DM Sans',sans-serif}
+.doxing-alert-impacts strong{display:block;margin-bottom:3px;color:#76243a;font-size:10px;letter-spacing:.03em}
+.doxing-alert .doxing-alert-close{padding-top:12px;border-top:1px solid #e3d2ce;color:#263449;font-size:12px}
+.doxing-alert-close strong{color:#8e263e}
+@media(max-width:680px){.doxing-alert{width:calc(100% - 28px);margin:22px auto 28px;padding:22px 18px;border-left-width:4px}.doxing-alert-impacts{grid-template-columns:1fr;gap:7px}.doxing-alert-impacts p{padding:10px 12px}}
