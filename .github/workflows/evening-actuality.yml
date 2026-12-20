@@ -1,4 +1,4 @@
-name: Evening actuality - five verified stories
+name: Three latest Argentina news - rotating editorial desk
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: evening-argentina-actuality
+  group: three-latest-argentina-news
   cancel-in-progress: false
 
 jobs:
@@ -24,10 +24,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Research, write and publish five verified actuality stories
+      - name: Validate automation script
+        run: python -m py_compile scripts/three_latest_argentina.py
+      - name: Research, write and publish three rotating verified stories
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-6.3-astra
           SUPABASE_URL: https://mwnvsquprizeolucggod.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/evening_actuality.py
+        run: python scripts/three_latest_argentina.py
