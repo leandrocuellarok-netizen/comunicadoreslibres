@@ -62,6 +62,9 @@ const findArticle = category => sitemapUrls.find(url => {
   const segments = new URL(url).pathname.split('/').filter(Boolean);
   return segments.length === 2 && segments[0] === category;
 });
+const vaninaArticlePath = '/lifestyle-bs-as/vanina-suarez-envejecimiento-longevidad-silver-economy/';
+const vaninaArticleUrl = canonical(vaninaArticlePath);
+assert.ok(sitemapUrls.includes(vaninaArticleUrl), 'Sitemap must include the published Vanina Suárez article in Lifestyle Bs. As.');
 const apanneArticlePath = '/agenda/discapacidad-apanne-lla-escobar-milei/';
 const barilocheArticlePath = '/agenda/bariloche-vertedero-crisis-ambiental-gwynnie-maiale-lopez/';
 const barilocheArticleUrl = canonical(barilocheArticlePath);
@@ -82,12 +85,14 @@ if (!scienceArticle) console.warn('SKIP Ciencia e IA article: no published artic
 if (!iaCommunicationArticle) console.warn('SKIP IA y comunicación article: no published article URL is present in the sitemap; the category page will be checked as an empty section.');
 
 const routeChecks = [
+  { name: 'Lifestyle Bs. As. category', path: '/lifestyle-bs-as/', type: 'category', contains: 'Discursos, estilo de vida y silver economy: ‘Envejecer pareciera que está mal’, explica Vanina Suárez' },
   { name: 'Agenda category', path: '/agenda/', type: 'category' },
   { name: 'Ciencia e IA category', path: '/ciencia-ia/', type: 'category', expectEmpty: !scienceArticle },
   { name: 'Legacy Empresas y negocios category', path: '/empresas-negocios/', type: 'category' },
   { name: 'IA y comunicación category', path: '/ia-comunicacion/', type: 'category', expectEmpty: !iaCommunicationArticle },
   { name: 'Cultura y literatura category', path: '/cultura-literatura/', type: 'category' },
   { name: 'Luigi Rondanini profile', path: luigiArticlePath, type: 'article', titleContains: 'Luigi Pascal Rondanini: literatura, música y edición en una trayectoria internacional', contains: 'Rondanini Publishing' },
+  { name: 'Vanina Suárez article direct', path: vaninaArticlePath, type: 'article', titleContains: 'Discursos, estilo de vida y silver economy: ‘Envejecer pareciera que está mal’, explica Vanina Suárez', contains: 'La llamada silver economy reúne actividades, productos y servicios vinculados con las necesidades' },
   { name: 'APANNE article direct', path: apanneArticlePath, type: 'article', titleContains: 'La discapacidad en agenda periodística: Milei y La Libertad Avanza en Escobar', contains: 'APANNE' },
   { name: 'Bariloche article direct', path: barilocheArticlePath, type: 'article', titleContains: 'Gwynnie Maiale Lopez comparte en Comunicadores Libres: Bariloche, la crisis ambiental detrás del paraíso turístico', contains: 'La investigación fue realizada por un equipo de FOCO Bootcamp' },
   { name: 'Agenda article direct', path: new URL(agendaArticle).pathname, type: 'article' },
@@ -108,6 +113,7 @@ for (const result of results) {
     assert.ok(page.body.includes('class="prerendered-category"'), check.name + ' must have static category markup');
     assert.ok(page.body.includes('<link rel="canonical" href="' + canonical(check.path) + '" />'), check.name + ' canonical must match its URL');
     if (check.expectEmpty) assert.ok(page.body.includes('Esta sección todavía no tiene publicaciones disponibles.'), check.name + ' must disclose that no published articles are currently available');
+    if (check.contains) assert.ok(page.body.includes(check.contains), check.name + ' must contain the expected published article');
   } else {
     assert.ok(page.body.includes('class="prerendered-article"'), check.name + ' must have static article markup');
     assert.ok(page.body.includes('<link rel="canonical" href="' + canonical(check.path) + '" />'), check.name + ' canonical must match its URL');
