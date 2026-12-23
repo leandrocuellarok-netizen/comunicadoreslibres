@@ -16,7 +16,7 @@ import { requestPasswordSession, restoreStoredSession } from './lib/editorial-au
 import type { Session } from '@supabase/supabase-js';
 
 type Article = { id: string; title: string; category: string; author: string; date: string; excerpt: string; body: string; published: boolean; featured?: boolean; image?: string; imageAlt?: string; imageCredit?: string; sources?: Array<string | { url: string; title?: string }>; seo_title?: string; seo_description?: string; slug?: string; keywords?: string[]; og_image?: string; geo_region?: string; geo_place?: string };
-const sectionPaths: Record<string,string> = {'Inicio':'','Actualidad':'actualidad','Agenda política':'agenda','Lifestyle Bs. As.':'turismo-estilo-gourmet','Comunicación e IA':'editorial-ia','Cultura y literatura':'cultura-literatura','Rondanini Publishing Ltd.':'rondanini','Empresas y negocios':'empresas-negocios','Libres':'libres'};
+const sectionPaths: Record<string,string> = {'Inicio':'','Actualidad':'actualidad','Agenda política':'agenda','Lifestyle Bs. As.':'lifestyle-bs-as','Comunicación e IA':'editorial-ia','Cultura y literatura':'cultura-literatura','Rondanini Publishing Ltd.':'rondanini','Empresas y negocios':'empresas-negocios','Libres':'libres'};
 const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
@@ -272,7 +272,7 @@ export default function App() {
  const editorialDashboardStats=useMemo(()=>getEditorialDashboardStats(articles,cmsArticleIds),[articles,cmsArticleIds]);
  const currentRoute=resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths);
  const routeArticlePending=Boolean(currentRoute.articleSlug&&!selected);
- const bySection = (name:string) => { const items=getArticlesForSection(visible,name); const latest=items.filter(a=>!a.featured); const visibleLatest=name==='Actualidad'?latest.slice(0,20):latest.slice(0,4); const rest=name==='Actualidad'?latest.slice(20):latest.slice(4); return {featured:items.filter(a=>a.featured).slice(0,4),latest:visibleLatest,rest}; };
+ const bySection = (name:string) => { const items=getArticlesForSection(visible,name); if(name==='Lifestyle Bs. As.'){ const vanina=items.filter(a=>a.id==='vanina-suarez-silver-economy-envejecimiento-2026-12-23').slice(0,1); const remaining=items.filter(a=>a.id!=='vanina-suarez-silver-economy-envejecimiento-2026-12-23'); return {featured:vanina,latest:remaining.slice(0,4),rest:remaining.slice(4)}; } const latest=items.filter(a=>!a.featured); const visibleLatest=name==='Actualidad'?latest.slice(0,20):latest.slice(0,4); const rest=name==='Actualidad'?latest.slice(20):latest.slice(4); return {featured:items.filter(a=>a.featured).slice(0,4),latest:visibleLatest,rest}; };
  const openAdmin=()=>{setSection('Administración');setAdmin(true);setSelected(null);if(window.location.hash!=='#/admin')window.location.hash='#/admin';};
  const go=(x:string)=>{const category=canonicalArticleCategory(x);setSection(category);setAdmin(false);setSelected(null);const slug=sectionPaths[category]??'';const hash=slug?`#/${slug}`:'#/';if(window.location.hash!==hash)window.location.hash=hash;};
  const openArticle=(a:Article)=>{const sectionSlug=getArticleCategoryPath(a.category,sectionPaths,slugify);window.location.hash=`#/${sectionSlug}/${articleSlug(a)}`;};
