@@ -72,7 +72,7 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]
 assert.ok(urls.includes(SITE + '/'), 'Sitemap must include the homepage');
 assert.equal(new Set(urls).size, urls.length, 'Sitemap must not contain duplicate URLs');
 
-for (const category of ['agenda', 'ciencia-ia', 'empresas-negocios', 'ia-comunicacion', 'cultura-literatura']) {
+for (const category of ['agenda', 'lifestyle-bs-as', 'ciencia-ia', 'empresas-negocios', 'ia-comunicacion', 'cultura-literatura']) {
   const url = SITE + '/' + category + '/';
   const html = await read(category + '/index.html');
   assert.match(html, /class="prerendered-category"/, category + ' must have a static category page');
@@ -116,6 +116,15 @@ for (const url of urls) {
     assert.ok(schemas.some(schema => schema['@type'] === 'CollectionPage'), 'CollectionPage schema must exist: ' + url);
   }
 }
+const lifestyleCategoryHtml = await read('lifestyle-bs-as/index.html');
+assert.ok(lifestyleCategoryHtml.includes('<h2>Últimas noticias</h2>'), 'Lifestyle Bs. As. must show its Últimas noticias feed');
+assert.ok(lifestyleCategoryHtml.includes('Discursos, estilo de vida y silver economy: ‘Envejecer pareciera que está mal’, explica Vanina Suárez'), 'Lifestyle Bs. As. must list the Vanina article');
+const vaninaArticleUrl = SITE + '/lifestyle-bs-as/vanina-suarez-envejecimiento-longevidad-silver-economy/';
+assert.ok(urls.includes(vaninaArticleUrl), 'The Vanina article must be present in the sitemap');
+const vaninaHtml = await read('lifestyle-bs-as/vanina-suarez-envejecimiento-longevidad-silver-economy/index.html');
+assert.ok(vaninaHtml.includes('<h1>Discursos, estilo de vida y silver economy: ‘Envejecer pareciera que está mal’, explica Vanina Suárez</h1>'), 'The Vanina article must be statically readable at its canonical URL');
+assert.ok(vaninaHtml.includes('La llamada silver economy reúne actividades, productos y servicios vinculados con las necesidades'), 'The Vanina article body must be present in the static page');
+
 const apanneArticleUrl = SITE + '/agenda/discapacidad-apanne-lla-escobar-milei/';
 assert.ok(urls.includes(apanneArticleUrl), 'The published APANNE article must be present in the sitemap');
 const apanneHtml = await read('agenda/discapacidad-apanne-lla-escobar-milei/index.html');
