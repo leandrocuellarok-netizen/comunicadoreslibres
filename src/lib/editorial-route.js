@@ -18,7 +18,8 @@ export function resolveEditorialRoute(pathname, hash, sectionPaths) {
   const admin = hasHashRoute && parts[0] === 'admin';
   const categoryPath = admin ? '' : parts[0] || '';
   const section = Object.entries(sectionPaths)
-    .find(([, path]) => path === categoryPath)?.[0] || 'Inicio';
+    .find(([, path]) => path === categoryPath)?.[0]
+    || (categoryPath === 'turismo-estilo-gourmet' ? 'Lifestyle Bs. As.' : 'Inicio');
 
   return {
     admin,
