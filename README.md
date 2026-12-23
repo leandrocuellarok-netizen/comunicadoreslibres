@@ -5,7 +5,7 @@ Plataforma editorial independiente. Sitio público: https://libres.sbs/
 ## Secciones públicas
 
 - Agenda política
-- Turismo, estilo de vida y gastronomía
+- Lifestyle Bs. As.
 - Ciencia, tecnología e IA
 - Empresas y negocios
 - Economía y finanzas
