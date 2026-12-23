@@ -11,7 +11,7 @@ const SUPABASE_URL = 'https://mwnvsquprizeolucggod.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_R0uFamr_nC6XkcQ7gnRhDw_564yMB-C';
 const CATEGORY_PATHS = {
   'Agenda política': 'agenda',
-  'Turismo, estilo de vida y gastronomía': 'turismo-estilo-gourmet',
+  'Lifestyle Bs. As.': 'lifestyle-bs-as',
   'Ciencia, tecnología e IA': 'ciencia-ia',
   'Empresas y negocios': 'empresas-negocios',
   'IA y comunicación': 'ia-comunicacion',
@@ -206,7 +206,7 @@ await fs.writeFile('dist/index.html', homeHtml, 'utf8');
 const categoryUrls = [];
 for (const [category, categoryPath] of Object.entries(CATEGORY_PATHS)) {
   const categoryArticles = articles
-    .filter(article => canonicalArticleCategory(article.category) === category)
+    .filter(article => canonicalArticleCategory(article.category) === canonicalArticleCategory(category))
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const url = SITE + '/' + categoryPath + '/';
   const description = 'Noticias, análisis y actualidad sobre ' + category.toLowerCase() + ' en Comunicadores Libres.';
@@ -253,9 +253,9 @@ for (const [category, categoryPath] of Object.entries(CATEGORY_PATHS)) {
     '<h1>' + escapeHtml(category) + '</h1>' +
     '<p>' + escapeHtml(description) + '</p>' +
     '</section>' +
-    '<section class="prerendered-category__grid" aria-label="Publicaciones">' +
+    '<section class="prerendered-category__latest" aria-label="Últimas noticias">' + '<h2>Últimas noticias</h2>' + '<div class="prerendered-category__grid">' +
     (cards || emptyState) +
-    '</section>' +
+    '</div></section>' +
     '<footer class="prerendered-footer"><a href="/">Volver a Comunicadores Libres</a></footer>' +
     '</main></div>';
   let categoryHtml = baseHtml.replace('<div id="root"></div>', categoryMarkup);
