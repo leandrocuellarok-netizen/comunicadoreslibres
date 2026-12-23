@@ -10,6 +10,7 @@ import {
 const sectionPaths = {
   'Inicio': '',
   'Agenda política': 'agenda',
+  'Lifestyle Bs. As.': 'lifestyle-bs-as',
   'Libres': 'libres'
 };
 const slugify = value => value.normalize('NFD')
@@ -22,6 +23,23 @@ test('maps the legacy communication label to the current public section', () => 
   assert.equal(canonicalArticleCategory('Comunicación, medios y redes'), 'Libres');
   assert.equal(canonicalArticleCategory('Libertad de expresión'), 'Libres');
   assert.equal(canonicalArticleCategory('Agenda política'), 'Agenda política');
+});
+
+test('normalizes Lifestyle Bs. As. and includes records with legacy lifestyle labels', () => {
+  const articles = [
+    { id: 'current-1', category: 'Lifestyle Bs. As.' },
+    { id: 'legacy-1', category: 'Turismo, estilo de vida y gastronomía' },
+    { id: 'other-1', category: 'Agenda política' }
+  ];
+  assert.equal(canonicalArticleCategory('Lifestyle Bs. As.'), 'Lifestyle Bs. As.');
+  assert.deepEqual(
+    getArticlesForSection(articles, 'Lifestyle Bs. As.').map(article => article.id),
+    ['current-1', 'legacy-1']
+  );
+  assert.equal(
+    getArticleCategoryPath('Lifestyle Bs. As.', sectionPaths, slugify),
+    'lifestyle-bs-as'
+  );
 });
 
 test('matches section labels despite accents, case and extra whitespace', () => {
@@ -71,6 +89,6 @@ test('the client and prerenderer share canonical category filtering and URLs', (
 
   assert.ok(prerender.includes("import { canonicalArticleCategory } from '../src/lib/article-category.js';"));
   assert.ok(prerender.includes('canonicalArticleCategory(article.category)'));
-  assert.ok(prerender.includes('canonicalArticleCategory(article.category) === category'));
+  assert.ok(prerender.includes('canonicalArticleCategory(article.category) === canonicalArticleCategory(category)'));
   assert.ok(prerender.includes("'Libres': 'libres'"));
 });
