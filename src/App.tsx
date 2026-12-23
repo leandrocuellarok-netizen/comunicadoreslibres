@@ -21,15 +21,7 @@ const slugify = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f
 const articleSlug = (a:Article) => a.slug || slugify(a.title);
 const HIDDEN_ARTICLE_IDS = new Set(['izquierda-socialista-contacto-juan-carlos-giordano-2026']);
 const isHiddenArticle = (a:Article) => HIDDEN_ARTICLE_IDS.has(a.id) || articleSlug(a) === 'contacto-prensa-juan-carlos-giordano';
-const isLifestyleCabaArticle = (a:Article) => {
- const identity = `${a.id} ${articleSlug(a)} ${a.title}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- if (identity.includes('dina-micozzi') || identity.includes('dina micozzi')) return true;
- if (identity.includes('vanina-suarez-silver-economy-envejecimiento-2026-12-23')) return true;
- const location = `${a.geo_place||''} ${a.geo_region||''}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- const editorial = `${a.title} ${a.excerpt} ${a.body}`.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- const explicitLocation = /\b(caba|ciudad autonoma de buenos aires|ciudad de buenos aires|capital federal|recoleta|palermo|belgrano|caballito|san telmo|puerto madero|villa devoto|villa crespo|barracas|boedo|nunez|colegiales|monserrat|retiro|microcentro)\b/;
- return explicitLocation.test(location) || explicitLocation.test(editorial);
-};
+
 const CMS_ARTICLE_IDS_KEY = 'cl_cms_article_ids';
 const readKnownCmsArticleIds = (): string[] => {
  try {
@@ -280,7 +272,7 @@ export default function App() {
  const editorialDashboardStats=useMemo(()=>getEditorialDashboardStats(articles,cmsArticleIds),[articles,cmsArticleIds]);
  const currentRoute=resolveEditorialRoute(window.location.pathname,window.location.hash,sectionPaths);
  const routeArticlePending=Boolean(currentRoute.articleSlug&&!selected);
- const bySection = (name:string) => { const items=getArticlesForSection(visible,name).filter(a=>name!=='Lifestyle Bs. As.'||isLifestyleCabaArticle(a)); const latest=items.filter(a=>!a.featured); const visibleLatest=name==='Actualidad'?latest.slice(0,20):latest.slice(0,4); const rest=name==='Actualidad'?latest.slice(20):latest.slice(4); return {featured:items.filter(a=>a.featured).slice(0,4),latest:visibleLatest,rest}; };
+ const bySection = (name:string) => { const items=getArticlesForSection(visible,name); const latest=items.filter(a=>!a.featured); const visibleLatest=name==='Actualidad'?latest.slice(0,20):latest.slice(0,4); const rest=name==='Actualidad'?latest.slice(20):latest.slice(4); return {featured:items.filter(a=>a.featured).slice(0,4),latest:visibleLatest,rest}; };
  const openAdmin=()=>{setSection('Administración');setAdmin(true);setSelected(null);if(window.location.hash!=='#/admin')window.location.hash='#/admin';};
  const go=(x:string)=>{const category=canonicalArticleCategory(x);setSection(category);setAdmin(false);setSelected(null);const slug=sectionPaths[category]??'';const hash=slug?`#/${slug}`:'#/';if(window.location.hash!==hash)window.location.hash=hash;};
  const openArticle=(a:Article)=>{const sectionSlug=getArticleCategoryPath(a.category,sectionPaths,slugify);window.location.hash=`#/${sectionSlug}/${articleSlug(a)}`;};
