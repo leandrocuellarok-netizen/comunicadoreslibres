@@ -9,6 +9,7 @@ const CANONICAL_CATEGORIES = new Map([
   ['inicio', 'Inicio'],
   ['actualidad', 'Actualidad'],
   ['agenda politica', 'Agenda política'],
+  ['lifestyle bs. as.', 'Lifestyle Bs. As.'],
   ['estilo de vida / caba', 'Lifestyle Bs. As.'],
   ['estilo de vida caba', 'Lifestyle Bs. As.'],
   ['turismo, estilo de vida y gastronomia', 'Lifestyle Bs. As.'],
