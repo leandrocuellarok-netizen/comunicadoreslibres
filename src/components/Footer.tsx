@@ -105,6 +105,14 @@ export default function Footer() {
           <p className="text-gray-500 text-xs tracking-wide">
             © {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.
           </p>
+          <div className="mt-3 max-w-4xl mx-auto text-[10px] sm:text-xs leading-relaxed text-gray-500">
+            <p>
+              COMUNICADORES LIBRES y sus variantes denominativas, gráficas e institucionales identifican un proyecto fundado e impulsado por Leandro A. Cuellar. Su pertenencia a la comunidad no transfiere derechos de titularidad ni autoriza a representarla, registrar signos confundibles o utilizar su identidad institucional sin autorización expresa. Esta declaración no sustituye el registro de marca ni implica exclusividad jurídica mundial; los derechos se ejercerán conforme a la legislación aplicable en cada país.
+            </p>
+            <p className="mt-2 text-gray-400">
+              Fundador y responsable de la identidad fundacional: Leandro A. Cuellar.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
