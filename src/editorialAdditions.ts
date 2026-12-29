@@ -1476,4 +1476,23 @@ Material de prensa: Grupo Liderazgo / Majoloss PR, “Restaurantes de la Ruta Tr
   }
 
 
+  ,
+  {
+    id: "unidiplomatica-cuba-ataque-eeuu-analisis-2026-12-28",
+    title: "Cuba: el ataque de Estados Unidos abre un nuevo escenario de tensión internacional",
+    excerpt: "Un episodio especial de Unidiplomatica examina las implicaciones jurídicas, históricas y geopolíticas de la ofensiva estadounidense contra Cuba y los escenarios que se abren para la región.",
+    category: "Actualidad",
+    author: "Redacción · Comunicadores Libres",
+    body: "El ataque militar de Estados Unidos contra instalaciones militares en La Habana, ocurrido el 28 de diciembre de 2026, abre un nuevo capítulo de tensión en la relación entre Washington y La Habana y plantea interrogantes sobre el uso de la fuerza en las relaciones internacionales.\\n\\nUn episodio especial de Unidiplomatica propone un análisis de las dimensiones jurídicas, históricas y geopolíticas de la crisis. Entre sus ejes se encuentra la distinción entre capacidad militar, intención y preparación inminente de un ataque, una cuestión central para evaluar los argumentos de legítima defensa.\\n\\nEl programa examina los artículos 2(4) y 51 de la Carta de las Naciones Unidas, junto con los criterios de necesidad y proporcionalidad, y aborda el debate interno estadounidense sobre las atribuciones del Congreso para autorizar una operación militar.\\n\\nEl recorrido histórico recupera la Doctrina Monroe, la Crisis de los Misiles y otros episodios de la relación entre Estados Unidos y América Latina. También distingue las críticas al sistema político cubano de la discusión sobre la legalidad de una intervención militar y advierte sobre los efectos que las sanciones, la escasez energética y una eventual escalada pueden tener sobre la población civil.\\n\\nEn el plano internacional, el episodio considera las reacciones de Brasil, Francia, Rusia y China, además de las consecuencias que este precedente podría tener para la credibilidad del orden internacional. Entre los escenarios abiertos aparecen la negociación diplomática, una mayor presión sobre Cuba o una escalada del conflicto.\\n\\nLa reflexión final plantea una cuestión que excede la relación bilateral: el poder militar no equivale por sí mismo a legitimidad jurídica.\\n\\n## Mirá el episodio completo\\n\\nUnidiplomatica desarrolla estos argumentos en un programa especial disponible en YouTube. El reproductor está incorporado a continuación para consultar el análisis completo desde esta misma página.\\n\\n<iframe width=\\"100%\\" height=\\"420\\" src=\\"https://www.youtube.com/embed/quRRDZZ_5Jg\\" title=\\"Unidiplomatica: análisis especial sobre Cuba y Estados Unidos\\" frameborder=\\"0\\" allow=\\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\\" referrerpolicy=\\"strict-origin-when-cross-origin\\" allowfullscreen></iframe>\\n\\nComunicadores Libres recomienda visitar Unidiplomatica y seguir sus contenidos dedicados a las relaciones internacionales, la diplomacia y la geopolítica.",
+    date: "2026-12-28",
+    published: true,
+    featured: false,
+    seo_title: "Cuba y Estados Unidos: análisis jurídico y geopolítico del ataque | Unidiplomatica",
+    seo_description: "Un episodio especial de Unidiplomatica analiza el ataque de Estados Unidos contra Cuba, el derecho internacional y los posibles escenarios geopolíticos.",
+    slug: "cuba-ataque-estados-unidos-analisis-unidiplomatica",
+    keywords: ["Cuba", "Estados Unidos", "Unidiplomatica", "derecho internacional", "Carta de las Naciones Unidas", "soberanía", "geopolítica", "América Latina"],
+    geo_region: "América Latina",
+    geo_place: "Cuba; Estados Unidos"
+  }
+
 ];
