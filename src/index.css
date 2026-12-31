@@ -933,3 +933,9 @@ body{top:0!important}
 .rondanini-accordion[open] .rondanini-accordion-icon{transform:rotate(45deg)}
 .rondanini-accordion .rondanini-page{margin:0 auto;padding:0 26px 30px}
 @media(max-width:680px){.rondanini-accordion{margin:22px 0 38px}.rondanini-accordion>summary{padding:18px 16px}.rondanini-accordion .rondanini-page{padding:0 12px 20px}}
+
+
+/* Ajuste visual: eliminar la franja clara del acceso a Rondanini */
+.rondanini-accordion{background:#123b69!important;border:1px solid #123b69!important;box-shadow:0 10px 24px rgba(12,43,78,.18)!important}
+.rondanini-accordion>summary.rondanini-visit-summary{background:#123b69!important;border-color:#123b69!important}
+.rondanini-accordion .rondanini-page{background:#123b69!important}
