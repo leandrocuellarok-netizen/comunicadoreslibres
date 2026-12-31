@@ -914,3 +914,15 @@ body{top:0!important}
 .realpolitik-video-grid strong{font-family:Georgia,serif;font-size:1rem;line-height:1.35;font-weight:500}
 .realpolitik-video-grid small{margin-top:.4rem;color:#d7bd8c}
 @media(max-width:640px){.realpolitik-portfolio{padding:1.25rem;margin:2.5rem 0 1.5rem}.realpolitik-grid,.realpolitik-video-grid{grid-template-columns:1fr}.realpolitik-card{min-height:155px}.realpolitik-heading h2{font-size:2rem}}
+
+
+/* Apartado desplegable de Rondanini dentro de Cultura y literatura */
+.rondanini-accordion{max-width:1180px;margin:28px auto 48px;border:1px solid #d8c9b5;border-left:4px solid #8e263e;background:#fffdfa;box-shadow:0 10px 28px rgba(32,27,24,.06);overflow:hidden}
+.rondanini-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;cursor:pointer;list-style:none;color:#17243a}
+.rondanini-accordion>summary::-webkit-details-marker{display:none}
+.rondanini-accordion>summary b{display:block;font:700 clamp(20px,2.4vw,27px)/1.2 'Playfair Display',Georgia,serif}
+.rondanini-accordion>summary small{display:block;margin-top:6px;color:#786b60;font:500 11px/1.5 'DM Sans',sans-serif;letter-spacing:.04em}
+.rondanini-accordion-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #8e263e;border-radius:50%;color:#8e263e;font:400 23px/1 'DM Sans',sans-serif;transition:transform .2s}
+.rondanini-accordion[open] .rondanini-accordion-icon{transform:rotate(45deg)}
+.rondanini-accordion .rondanini-page{margin:0 auto;padding:0 26px 30px}
+@media(max-width:680px){.rondanini-accordion{margin:22px 0 38px}.rondanini-accordion>summary{padding:18px 16px}.rondanini-accordion .rondanini-page{padding:0 12px 20px}}
