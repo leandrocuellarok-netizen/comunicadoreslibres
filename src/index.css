@@ -939,3 +939,11 @@ body{top:0!important}
 .rondanini-accordion{background:#123b69!important;border:1px solid #123b69!important;box-shadow:0 10px 24px rgba(12,43,78,.18)!important}
 .rondanini-accordion>summary.rondanini-visit-summary{background:#123b69!important;border-color:#123b69!important}
 .rondanini-accordion .rondanini-page{background:#123b69!important}
+
+
+/* Corrección definitiva: el bloque completo, incluidos sus márgenes, queda azul */
+.feed .rondanini-accordion{display:block;width:100%;max-width:none;margin:0;padding:30px 8% 38px;background:#123b69!important;border:0!important;border-radius:0;box-shadow:none!important;overflow:visible}
+.feed .rondanini-accordion>summary.rondanini-visit-summary{margin:0 auto;background:#123b69!important;border:1px solid #d8c7a5!important}
+.feed .rondanini-accordion[open]>summary.rondanini-visit-summary{margin:0 auto 26px}
+.feed .rondanini-accordion .rondanini-page{background:#123b69!important;padding:0 0 12px}
+@media(max-width:680px){.feed .rondanini-accordion{padding:24px 7% 30px;margin:0}.feed .rondanini-accordion .rondanini-page{padding:0 0 10px}}
