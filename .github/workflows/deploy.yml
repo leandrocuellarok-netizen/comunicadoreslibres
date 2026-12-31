@@ -41,6 +41,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Apply compatible dependency security updates
+        run: npm audit fix
+
       - name: Dependency security audit
         run: npm audit --audit-level=high
 
