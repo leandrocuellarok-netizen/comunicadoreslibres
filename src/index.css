@@ -871,6 +871,20 @@ footer .hostinger-footer-referral:hover{color:#f0d7a7;text-decoration:underline;
 @media(max-width:680px){.doxing-alert{width:calc(100% - 28px);margin:22px auto 28px;padding:22px 18px;border-left-width:4px}.doxing-alert-impacts{grid-template-columns:1fr;gap:7px}.doxing-alert-impacts p{padding:10px 12px}}
 
 
+.cl-correspondents{position:relative;overflow:hidden;margin:24px 0 42px;border:1px solid rgba(191,166,122,.42);border-radius:15px;background:linear-gradient(128deg,#07172d 0%,#102b49 58%,#183a58 100%);color:#f7f4ed;box-shadow:0 18px 42px rgba(5,20,38,.14)}
+.cl-correspondents:after{content:"";position:absolute;width:260px;height:260px;right:-110px;top:-155px;border:1px solid rgba(216,184,133,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(216,184,133,.035),0 0 0 58px rgba(216,184,133,.025);pointer-events:none}
+.cl-correspondents-inner{position:relative;z-index:1;padding:clamp(24px,4vw,42px)}
+.cl-correspondents-kicker{margin:0 0 10px;color:#d8b885;font-size:9px;font-weight:800;letter-spacing:.2em}
+.cl-correspondents h2{margin:0;color:#fff;font:500 clamp(27px,3.5vw,38px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.cl-correspondents-intro{margin:12px 0 24px;color:rgba(247,244,237,.75);font-size:13px;line-height:1.65}
+.cl-correspondents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cl-correspondents-grid article{padding:17px 18px;border:1px solid rgba(216,184,133,.22);border-radius:8px;background:rgba(255,255,255,.055)}
+.cl-correspondents-grid article>span{display:block;margin-bottom:8px;color:#d8b885;font-size:9px;font-weight:800;letter-spacing:.17em}
+.cl-correspondents-grid h3{margin:0 0 8px;color:#fff;font:500 17px/1.3 Georgia,"Times New Roman",serif}
+.cl-correspondents-grid a{color:#dce8f3;font-size:13px;text-decoration:none;letter-spacing:.025em}
+.cl-correspondents-grid a:hover{color:#e6c99a;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.cl-correspondents{margin:20px 0 32px}.cl-correspondents-grid{grid-template-columns:1fr}.cl-correspondents-inner{padding:24px 19px}}
+
 /* Selector multilingüe y widget de traducción */
 .language-switcher{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;margin-left:12px;padding:6px 9px;border:1px solid rgba(142,38,62,.35);border-radius:5px;background:#fffdf8;color:#641f32;font:800 10px 'DM Sans',sans-serif;letter-spacing:.06em}
 .language-switcher label{white-space:nowrap}
